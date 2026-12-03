@@ -130,7 +130,7 @@ function SidebarButton({ icon, label, count, active, onClick }: { icon: string; 
 
 function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
   return <article className="place-card">
-    <div className="card-top"><span className={`category cat-${categoryTone(place.category)}`}>{place.category}</span><button className={saved ? "save-place saved" : "save-place"} type="button" aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></button><span className="source-id">{place.id}</span></div>
+    <div className="card-top"><span className={`category cat-${categoryTone(place.category)}`}>{place.category}</span><button className={saved ? "save-place saved" : "save-place"} type="button" aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></button></div>
     <h3>{place.name}</h3>
     <p className="hook">{place.description}</p>
     <p className="status"><span className="status-dot" />Source hours: {place.openingHours || "Not listed"}</p>
