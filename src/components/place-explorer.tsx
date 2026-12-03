@@ -91,7 +91,11 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
     <div className="explorer-layout">
       <aside className="guide-sidebar" aria-label="Guide navigation">
         <p className="sidebar-city">HYDERABAD <span>FIELD GUIDE</span></p>
-        <SidebarHeading>Discover</SidebarHeading>
+        <SidebarHeading>Plan</SidebarHeading>
+        <nav className="sidebar-nav" aria-label="Trip planning">
+          <SidebarLink icon="▤" label="Your itinerary" count={tripStopIds.length} href="#itinerary" />
+        </nav>
+        <SidebarHeading>Explore</SidebarHeading>
         <nav className="sidebar-nav" aria-label="Discover places">
           <SidebarButton icon="⌕" label="All places" count={data.places.length} active={!savedOnly && category === "All places" && area === "All areas"} onClick={clearFilters} />
           <SidebarButton icon="♡" label="Saved places" count={savedIds.length} active={savedOnly} onClick={() => setSavedOnly((current) => !current)} />
@@ -131,6 +135,12 @@ function SidebarButton({ icon, label, count, active, onClick }: { icon: string; 
   return <Button variant={active ? "secondary" : "ghost"} className={active ? "sidebar-item active" : "sidebar-item"} aria-current={active ? "page" : undefined} onClick={onClick}>
     <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
   </Button>;
+}
+
+function SidebarLink({ icon, label, count, href }: { icon: string; label: string; count: number; href: string }) {
+  return <a className="sidebar-item sidebar-link" href={href}>
+    <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
+  </a>;
 }
 
 function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
