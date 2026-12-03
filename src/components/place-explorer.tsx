@@ -2,6 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import data from "@/data/hyderabad.json";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 
 type Place = (typeof data.places)[number];
 const savedStorageKey = "wayfound-hyderabad-saved";
@@ -104,15 +109,15 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
 
       <div className="explorer-content">
         <div className="controls">
-          <label className="search"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, moods, neighborhoods" aria-label="Search places, neighborhoods, descriptions and tags" /></label>
-          <label className="sort-label">Sort places <select className="sort-button" value={sort} onChange={(event) => setSort(event.target.value)}><option value="curated">Workbook order</option><option value="alphabetical">Alphabetical</option></select></label>
+          <label className="search"><span aria-hidden="true">⌕</span><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, moods, neighborhoods" aria-label="Search places, neighborhoods, descriptions and tags" /></label>
+          <label className="sort-label">Sort places <NativeSelect className="sort-button" value={sort} onChange={(event) => setSort(event.target.value)}><option value="curated">Workbook order</option><option value="alphabetical">Alphabetical</option></NativeSelect></label>
         </div>
         <div className="chip-wrap"><div className="chips" role="group" aria-label="Filter places by category">
-          <button type="button" className={category === "All places" && area === "All areas" && !savedOnly ? "chip active" : "chip"} aria-pressed={category === "All places" && area === "All areas" && !savedOnly} onClick={clearFilters}>All places <span>{data.places.length}</span></button>
-          {categories.map((item) => <button key={item} type="button" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></button>)}
+          <Button variant="outline" className={category === "All places" && area === "All areas" && !savedOnly ? "chip active" : "chip"} aria-pressed={category === "All places" && area === "All areas" && !savedOnly} onClick={clearFilters}>All places <span>{data.places.length}</span></Button>
+          {categories.map((item) => <Button key={item} variant="outline" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></Button>)}
         </div></div>
         <p className="result-line" aria-live="polite">Showing <strong>{places.length}</strong> of {data.places.length} places <span>·</span> All source details are unverified</p>
-        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} inTrip={tripStopIds.includes(place.id)} activeDay={activeDay} onToggleSaved={() => toggleSaved(place.id)} onAddToTrip={() => onAddToTrip(place.id, activeDay)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><button type="button" className="reset-button" onClick={clearFilters}>Show all places</button></div>}
+        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} inTrip={tripStopIds.includes(place.id)} activeDay={activeDay} onToggleSaved={() => toggleSaved(place.id)} onAddToTrip={() => onAddToTrip(place.id, activeDay)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
       </div>
     </div>
   </section>;
@@ -123,16 +128,16 @@ function SidebarHeading({ children }: { children: React.ReactNode }) {
 }
 
 function SidebarButton({ icon, label, count, active, onClick }: { icon: string; label: string; count: number; active: boolean; onClick: () => void }) {
-  return <button type="button" className={active ? "sidebar-item active" : "sidebar-item"} aria-current={active ? "page" : undefined} onClick={onClick}>
+  return <Button variant={active ? "secondary" : "ghost"} className={active ? "sidebar-item active" : "sidebar-item"} aria-current={active ? "page" : undefined} onClick={onClick}>
     <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
-  </button>;
+  </Button>;
 }
 
 function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
-  return <article className="place-card">
-    <div className="card-top"><span className={`category cat-${categoryTone(place.category)}`}>{place.category}</span><button className={saved ? "save-place saved" : "save-place"} type="button" aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></button></div>
-    <h3>{place.name}</h3>
-    <p className="hook">{place.description}</p>
+  return <Card as="article" className="place-card">
+    <CardHeader className="card-top"><Badge variant="secondary" className={`category cat-${categoryTone(place.category)}`}>{place.category}</Badge><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
+    <CardTitle>{place.name}</CardTitle>
+    <CardDescription className="hook">{place.description}</CardDescription>
     <p className="status"><span className="status-dot" />Source hours: {place.openingHours || "Not listed"}</p>
     <div className="place-details">
       <p><span>Neighborhood</span><strong>{place.neighborhood || "Not listed"}</strong></p>
@@ -140,8 +145,8 @@ function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip
       <p><span>Best time</span><strong>{place.bestTimeOfDay || "Not listed"}</strong></p>
       <p><span>Closed day / access note</span><strong>{place.closedDay || "Not listed"}</strong></p>
     </div>
-    <div className="tag-list" aria-label="Place tags">{place.tags.map((tag) => <span className="place-tag" key={tag}>{tag}</span>)}</div>
+    <div className="tag-list" aria-label="Place tags">{place.tags.map((tag) => <Badge variant="outline" className="place-tag" key={tag}>{tag}</Badge>)}</div>
     <p className="verification">Unverified source listing · Price not provided</p>
-    <button type="button" className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? `Added to your trip` : `+ Add to Day ${activeDay}`}</button>
-  </article>;
+    <CardFooter><Button variant={inTrip ? "secondary" : "default"} className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? `Added to your trip` : `+ Add to Day ${activeDay}`}</Button></CardFooter>
+  </Card>;
 }

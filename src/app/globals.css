@@ -27,3 +27,102 @@ body{background:var(--bg-canvas);color:var(--text-primary);font-family:Inter,Man
 @media(max-width:1199px){.trip-panes{grid-template-columns:170px minmax(0,1fr)}.route-pane{grid-column:1/-1}.schematic-map{min-height:210px}}
 @media(max-width:767px){.trip-workspace{padding:24px 16px}.trip-header{align-items:start;flex-direction:column}.trip-header h2{font-size:29px}.trip-actions{width:100%}.trip-actions label{flex:1}.trip-panes{grid-template-columns:minmax(0,1fr);min-height:0}.trip-rail{position:static;display:flex;gap:7px;max-height:none;overflow-x:auto;padding:8px}.trip-rail>.rail-label,.rail-footer{display:none}.day-nav{flex:none;width:auto;min-width:112px;margin:0}.timeline-pane{padding:15px}.route-pane{grid-column:auto}.schematic-map{min-height:180px}.discovery-heading{align-items:start;flex-direction:column}.discovery-heading>p{max-width:none}}
 @media print{.site-header,.hero,.trip-actions,.trip-rail,.route-pane,.discovery-heading,.explorer-layout,.guide-note,footer,.stop-controls,.group-button{display:none!important}.trip-workspace{width:100%;margin:0;padding:0;border:0}.trip-panes{display:block}.timeline-pane{border:0;box-shadow:none}.stop-card{break-inside:avoid}.trip-header h2{font-size:26px}}
+
+/* Focused, project-themed shadcn/ui primitives */
+.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.ui-button:disabled{cursor:not-allowed;opacity:.55}
+.ui-button--default{border:1px solid var(--accent-primary);border-radius:8px;background:var(--accent-primary);color:#fff;font-weight:600}
+.ui-button--default:hover:not(:disabled){background:var(--accent-primary-hover)}
+.ui-button--secondary{border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-surface-subtle);color:var(--text-primary)}
+.ui-button--outline{border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-surface);color:var(--text-primary)}
+.ui-button--ghost{border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary)}
+.ui-button--ghost:hover:not(:disabled){background:var(--bg-surface-subtle)}
+.ui-button--destructive{border:1px solid #b91c1c;border-radius:8px;background:#b91c1c;color:white}
+.ui-button--link{border:0;background:transparent;color:var(--accent-primary);text-decoration:underline;text-underline-offset:4px}
+.ui-button--default{min-height:40px;padding:0 14px;font-size:12px}
+.ui-button--sm{min-height:32px;padding:0 10px;font-size:11px}
+.ui-button--icon{width:40px;height:40px;padding:0}
+.ui-card{min-width:0}
+.ui-card-header{display:flex;align-items:center;gap:8px}
+.ui-card-title{color:inherit}
+.ui-card-description{color:var(--text-secondary)}
+.ui-card-footer{display:flex;align-items:center;gap:8px}
+.ui-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:999px;padding:4px 8px;font-size:10px;line-height:1.35;white-space:nowrap}
+.ui-badge--default{background:var(--accent-primary);color:#fff}
+.ui-badge--secondary{background:var(--bg-surface-subtle);color:var(--text-secondary)}
+.ui-badge--outline{border-color:var(--border-hairline);background:transparent;color:var(--text-secondary)}
+.ui-badge--success{background:var(--status-open-bg);color:var(--status-open-text)}
+.ui-badge--warning{background:var(--status-closed-bg);color:var(--status-closed-text)}
+.ui-input,.ui-native-select{min-width:0;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-surface);color:var(--text-primary)}
+.ui-input:focus-visible,.ui-native-select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ui-tabs-list{display:flex}
+.ui-tab-trigger{font:inherit}
+.day-tabs,.day-tabs>.ui-tabs-list{display:contents}
+.place-tag.ui-badge{padding:5px 8px;border-color:transparent;background:var(--bg-surface-subtle);color:var(--text-muted);font-size:9px}
+.category.ui-badge{padding:0;border-color:transparent;background:transparent}
+.closure-warning.ui-badge,.full-day-badge.ui-badge{border:0;padding:4px 7px}
+.route-count.ui-badge{padding:6px 8px;font:10px "IBM Plex Mono",monospace}
+.chip.ui-button{border-radius:24px}
+.reset-button.ui-button{border-radius:12px}
+.add-trip-button.ui-button{min-height:34px;border-radius:999px;font-size:11px}
+.save-place.ui-button{border-radius:18px}
+.sidebar-item.ui-button--ghost{border:0;border-radius:10px}
+.theme-toggle.ui-button{width:44px;height:44px;border-radius:50%}
+
+/* Shared colors used by the guide, itinerary, maps, and UI controls */
+:root{
+  --map-grid-a:#f3f2ee;
+  --map-grid-b:#f9f8f5;
+  --map-stop-surface:rgba(255,255,255,.93);
+  --route-tip-bg:#fffaf0;
+  --route-tip-border:#f2d2a6;
+  --status-full-day-bg:#fff7ed;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#171512;
+  --card:#211e1a;
+  --ink:#f3ede4;
+  --muted:#b7aa9a;
+  --brown:#d2ad83;
+  --red:#f08e83;
+  --green:#8cd3a7;
+  --border:#40382f;
+  --shadow:0 12px 34px #0007;
+  --focus:#ffb096;
+  --bg-canvas:#171614;
+  --bg-surface:#211f1b;
+  --bg-surface-subtle:#2c2924;
+  --bg-surface-hover:#38332d;
+  --bg-dark-band:#0e0d0c;
+  --text-primary:#f3eee6;
+  --text-secondary:#c5bdb2;
+  --text-muted:#a79e92;
+  --text-inverse:#171512;
+  --accent-primary:#b94149;
+  --accent-primary-hover:#a63841;
+  --accent-secondary:#60b8aa;
+  --cat-heritage:#e5ad68;
+  --cat-museum:#aaa4ff;
+  --cat-spiritual:#f39a79;
+  --cat-bazaar:#ed9cbd;
+  --border-hairline:#403b34;
+  --status-open-bg:#1d352b;
+  --status-open-text:#a8e2bd;
+  --status-closed-bg:#3a2525;
+  --status-closed-text:#ffb9b2;
+  --map-grid-a:#262521;
+  --map-grid-b:#2d2c27;
+  --map-stop-surface:rgba(34,32,28,.96);
+  --route-tip-bg:#30291d;
+  --route-tip-border:#59462c;
+  --status-full-day-bg:#382d20;
+}
+body,.trip-workspace,.site-header,.place-card,.guide-note,.trip-rail,.timeline-pane,.route-pane,.empty-state{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.schematic-map{background:linear-gradient(135deg,var(--map-grid-a) 25%,var(--map-grid-b) 25%,var(--map-grid-b) 50%,var(--map-grid-a) 50%,var(--map-grid-a) 75%,var(--map-grid-b) 75%);background-size:34px 34px}
+.map-stop>span:nth-child(2){background:var(--map-stop-surface)}
+.route-tip{border-color:var(--route-tip-border);background:var(--route-tip-bg)}
+.full-day-badge{background:var(--status-full-day-bg)}
+.brand-mark{color:var(--paper)}
