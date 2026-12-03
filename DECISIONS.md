@@ -6,4 +6,5 @@
 - **M0 sample:** Render a compact Hyderabad guide preview to establish the reference visual language. Every timing and price is explicitly unverified; interactive data flows arrive in their milestones.
 - **Hyderabad source data:** Import all 53 unique POIs and seven routing-cluster notes from the user-provided workbook into `src/data/hyderabad.json`. Preserve workbook-provided wording and metadata. Treat every listing as unverified; no coordinates, ticket prices, or external verification sources were supplied.
 - **Guide behavior:** Search covers names, descriptions, category, neighborhood, route cluster, best-time text and tags. Category filtering and alphabetical ordering operate on the imported dataset. Distance and ticket price are not fabricated when absent from the source.
+- **Navigation and saves:** Use a project-native sidebar rather than adding the supplied admin UI library. The sidebar filters by the workbook's categories and 16 routing clusters. Saved place IDs persist in browser local storage, supporting anonymous use without an account.
 - **CI:** Run lint, typecheck, license validation, and production build on Node 20.
