@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint src scripts",
     "typecheck": "tsc --noEmit",
     "licenses": "tsx scripts/check-licenses.ts"
   },

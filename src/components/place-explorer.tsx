@@ -6,7 +6,22 @@ import data from "@/data/hyderabad.json";
 type Place = (typeof data.places)[number];
 const savedStorageKey = "wayfound-hyderabad-saved";
 
-export function PlaceExplorer() {
+type PlaceExplorerProps = {
+  activeDay: number;
+  tripStopIds: string[];
+  onAddToTrip: (placeId: string, day: number) => void;
+};
+
+function categoryTone(category: string) {
+  if (category.startsWith("Heritage")) return "heritage";
+  if (category.startsWith("Museums")) return "museum";
+  if (category.startsWith("Lakes")) return "nature";
+  if (category.startsWith("Temples")) return "spiritual";
+  if (category.startsWith("Famous Bazaars")) return "bazaar";
+  return "modern";
+}
+
+export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExplorerProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All places");
   const [area, setArea] = useState("All areas");
@@ -97,7 +112,7 @@ export function PlaceExplorer() {
           {categories.map((item) => <button key={item} type="button" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></button>)}
         </div></div>
         <p className="result-line" aria-live="polite">Showing <strong>{places.length}</strong> of {data.places.length} places <span>·</span> All source details are unverified</p>
-        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><button type="button" className="reset-button" onClick={clearFilters}>Show all places</button></div>}
+        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} inTrip={tripStopIds.includes(place.id)} activeDay={activeDay} onToggleSaved={() => toggleSaved(place.id)} onAddToTrip={() => onAddToTrip(place.id, activeDay)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><button type="button" className="reset-button" onClick={clearFilters}>Show all places</button></div>}
       </div>
     </div>
   </section>;
@@ -113,9 +128,9 @@ function SidebarButton({ icon, label, count, active, onClick }: { icon: string; 
   </button>;
 }
 
-function PlaceCard({ place, saved, onToggleSaved }: { place: Place; saved: boolean; onToggleSaved: () => void }) {
+function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
   return <article className="place-card">
-    <div className="card-top"><span className="category">{place.category}</span><button className={saved ? "save-place saved" : "save-place"} type="button" aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></button><span className="source-id">{place.id}</span></div>
+    <div className="card-top"><span className={`category cat-${categoryTone(place.category)}`}>{place.category}</span><button className={saved ? "save-place saved" : "save-place"} type="button" aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></button><span className="source-id">{place.id}</span></div>
     <h3>{place.name}</h3>
     <p className="hook">{place.description}</p>
     <p className="status"><span className="status-dot" />Source hours: {place.openingHours || "Not listed"}</p>
@@ -127,5 +142,6 @@ function PlaceCard({ place, saved, onToggleSaved }: { place: Place; saved: boole
     </div>
     <div className="tag-list" aria-label="Place tags">{place.tags.map((tag) => <span className="place-tag" key={tag}>{tag}</span>)}</div>
     <p className="verification">Unverified source listing · Price not provided</p>
+    <button type="button" className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? `Added to your trip` : `+ Add to Day ${activeDay}`}</button>
   </article>;
 }
