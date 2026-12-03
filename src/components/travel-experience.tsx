@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import data from "@/data/hyderabad.json";
 import { PlaceExplorer } from "@/components/place-explorer";
+import { LocalTripBuilder } from "@/components/local-trip-builder";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -150,6 +151,7 @@ export function TravelExperience() {
       </div>
     </section>
     <div className="discovery-heading"><div><p className="eyebrow">DISCOVERY</p><h2>Choose places for Day {activeDay}.</h2></div><p>Use the guide filters or search, then add a stop to the active day.</p></div>
+    <LocalTripBuilder activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} activeDayStopCount={activeStops.length} onAddToTrip={addToTrip} />
     <PlaceExplorer activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} onAddToTrip={addToTrip} />
   </>;
 }
