@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 — M0
+- Created the responsive Wayfound Guides shell with mobile-first visual tokens and a Hyderabad sample guide.
+- Added self-hosted OFL fonts, system-aware theme toggle, lint/typecheck/license scripts, and CI workflow.
+- Clearly labelled seeded guide details as sample and unverified.
+- Imported 53 Hyderabad place listings and seven route-cluster suggestions from the supplied workbook, retaining source IDs and labels.
+- Replaced the fixed six-card preview with searchable place records, category filters, alphabetical sorting, and empty-search feedback.

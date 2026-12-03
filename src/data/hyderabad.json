@@ -1,0 +1,1084 @@
+{
+  "source": "User-provided Hyderabad tourist places workbook",
+  "sourceSheet": "Hyderabad_POIs",
+  "places": [
+    {
+      "id": "HYD001",
+      "name": "Charminar",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Old City",
+      "cluster": "Old City Cluster",
+      "description": "The 1591 centerpiece of Hyderabad featuring four grand arches, 48-meter minarets, and rooftop views.",
+      "openingHours": "9:00 AM - 5:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Morning / Sunset",
+      "tags": [
+        "Heritage",
+        "Architecture",
+        "Photography"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD002",
+      "name": "Mecca Masjid",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Old City",
+      "cluster": "Old City Cluster",
+      "description": "One of India's oldest and largest mosques, located steps away from Charminar.",
+      "openingHours": "4:30 AM - 9:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "45 mins - 1 hour",
+      "bestTimeOfDay": "Morning / Late Afternoon",
+      "tags": [
+        "Heritage",
+        "Spiritual",
+        "Architecture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD003",
+      "name": "Chowmahalla Palace",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Khilwat, Old City",
+      "cluster": "Old City Cluster",
+      "description": "The former official residence of the Asaf Jahi Nizams, famous for the Khilwat Mubarak (Durbar Hall) and vintage car collection.",
+      "openingHours": "10:00 AM - 5:00 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Heritage",
+        "Palace",
+        "History"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD004",
+      "name": "Purani Haveli (The Nizam's Museum)",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Pathar Gatti, Old City",
+      "cluster": "Old City Cluster",
+      "description": "A U-shaped royal palace housing silver jubilee gifts, a 176-foot walk-in wardrobe, and a hand-operated wooden lift.",
+      "openingHours": "10:00 AM - 5:00 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Heritage",
+        "Museum",
+        "History"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD005",
+      "name": "Taj Falaknuma Palace",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Falaknuma",
+      "cluster": "Old City Cluster",
+      "description": "A restored 19th-century scorpion-shaped palace perched on a hill, now operating as a luxury heritage hotel offering guided high-tea tours.",
+      "openingHours": "4:00 PM - 7:00 PM (Guided Tour)",
+      "closedDay": "None (Prior Booking Required)",
+      "recommendedDuration": "2 - 3 hours",
+      "bestTimeOfDay": "Late Afternoon / Sunset",
+      "tags": [
+        "Luxury",
+        "Heritage",
+        "Palace"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD006",
+      "name": "Golconda Fort",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Ibrahim Bagh",
+      "cluster": "Western Golconda Corridor",
+      "description": "A massive 12th-to-16th-century hilltop citadel known for its acoustic architecture, 87 bastions, and evening sound and light show.",
+      "openingHours": "9:00 AM - 5:00 PM (Light show till 8:00 PM)",
+      "closedDay": "None",
+      "recommendedDuration": "2.5 - 3 hours",
+      "bestTimeOfDay": "Morning / Late Afternoon",
+      "tags": [
+        "Heritage",
+        "Fort",
+        "Trekking",
+        "History"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD007",
+      "name": "Qutub Shahi Tombs",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Ibrahim Bagh",
+      "cluster": "Western Golconda Corridor",
+      "description": "Located 1.8 km from Golconda Fort, this landscaped heritage park houses the domed mausoleums of the Qutb Shahi rulers and the Badi Baoli stepwell.",
+      "openingHours": "9:30 AM - 4:30 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Morning / Late Afternoon",
+      "tags": [
+        "Heritage",
+        "Architecture",
+        "Photography"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD008",
+      "name": "Paigah Tombs",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Santoshnagar",
+      "cluster": "South-East Heritage Cluster",
+      "description": "Intricate 18th-century lime-and-mortar mausoleums featuring geometric stucco carvings, ideal for offbeat heritage itineraries.",
+      "openingHours": "10:00 AM - 5:00 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Morning / Late Afternoon",
+      "tags": [
+        "Offbeat",
+        "Heritage",
+        "Architecture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD009",
+      "name": "Taramati Baradari",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Ibrahim Bagh",
+      "cluster": "Western Golconda Corridor",
+      "description": "A historic pavilion built by the seventh Sultan of Golconda on the banks of the Musi River, designed with cross-ventilation acoustics.",
+      "openingHours": "11:00 AM - 6:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Late Afternoon",
+      "tags": [
+        "Heritage",
+        "Architecture",
+        "Culture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD010",
+      "name": "Spanish Mosque",
+      "category": "Heritage, Forts & Royal Palaces",
+      "neighborhood": "Begumpet",
+      "cluster": "Central / Secunderabad Cluster",
+      "description": "A unique mosque built in 1906 featuring Moorish and Spanish architectural spires rather than traditional domes.",
+      "openingHours": "5:00 AM - 9:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "30 - 45 mins",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Architecture",
+        "Heritage",
+        "Spiritual"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD011",
+      "name": "Salar Jung Museum",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Darulshifa",
+      "cluster": "Old City Cluster",
+      "description": "One of India's largest museums spanning 39 galleries, famous for the Veiled Rebecca marble sculpture and the 19th-century musical clock.",
+      "openingHours": "10:00 AM - 6:00 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "2.5 - 3 hours",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Museum",
+        "Art",
+        "History",
+        "Indoor"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD012",
+      "name": "Telangana State Archaeology Museum",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Public Gardens, Nampally",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Located inside Bagh-e-Aam, housing Buddhist relics, Kakatiya sculptures, Ajanta painting replicas, and an Egyptian mummy.",
+      "openingHours": "10:30 AM - 5:00 PM",
+      "closedDay": "Friday",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Museum",
+        "Archaeology",
+        "History",
+        "Indoor"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD013",
+      "name": "B.M. Birla Science Museum & Planetarium",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Naubat Pahad, Khairtabad",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Adjacent to Birla Mandir, featuring interactive science exhibits, space shows, and a dinosaurium with real fossils.",
+      "openingHours": "10:30 AM - 8:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "2 - 2.5 hours",
+      "bestTimeOfDay": "Afternoon",
+      "tags": [
+        "Science",
+        "Family",
+        "Kids",
+        "Indoor"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD014",
+      "name": "Sudha Car Museum",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Bahadurpura",
+      "cluster": "South Zoo & Museum Cluster",
+      "description": "A quirky, offbeat museum showcasing over 120 handmade, drivable novelty cars shaped like everyday objects.",
+      "openingHours": "9:30 AM - 6:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Offbeat",
+        "Family",
+        "Kids",
+        "Museum"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD015",
+      "name": "Shilparamam",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Madhapur",
+      "cluster": "HITEC City / Madhapur Cluster",
+      "description": "An arts, crafts, and cultural village near HITEC City featuring traditional handlooms, folk performances, and a rural museum.",
+      "openingHours": "10:30 AM - 8:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "2 - 3 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Shopping",
+        "Culture",
+        "Handicrafts",
+        "Family"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD016",
+      "name": "Mini Shilparamam",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Uppal",
+      "cluster": "East Hyderabad Cluster",
+      "description": "A smaller lakeside cultural hub and craft bazaar serving the eastern side of the city.",
+      "openingHours": "10:30 AM - 8:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Culture",
+        "Handicrafts",
+        "Leisure"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD017",
+      "name": "Ravindra Bharathi",
+      "category": "Museums & Cultural Hubs",
+      "neighborhood": "Saifabad",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Hyderabad's premier cultural auditorium hosting classical dance, music, and theater performances.",
+      "openingHours": "Varies by Event Schedule",
+      "closedDay": "None",
+      "recommendedDuration": "2 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Performing Arts",
+        "Theater",
+        "Culture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD018",
+      "name": "Hussain Sagar Lake & Buddha Statue",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Khairtabad / Tank Bund",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A 16th-century heart-shaped lake featuring a 58-foot monolithic Buddha statue on Gibraltar Rock, accessible by ferry.",
+      "openingHours": "8:00 AM - 10:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Sunset / Evening",
+      "tags": [
+        "Waterfront",
+        "Boating",
+        "Landmark",
+        "Scenic"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD019",
+      "name": "Lumbini Park",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Khairtabad",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Lakeside park opposite the Secretariat serving as the main boating jetty, featuring musical fountains and an evening laser show.",
+      "openingHours": "9:00 AM - 9:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Park",
+        "Family",
+        "Laser Show",
+        "Boating"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD020",
+      "name": "NTR Gardens",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Khairtabad",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A landscaped urban leisure park next to Hussain Sagar with walking trails, fountains, and recreational rides.",
+      "openingHours": "2:30 PM - 8:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Late Afternoon / Evening",
+      "tags": [
+        "Park",
+        "Leisure",
+        "Family"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD021",
+      "name": "Sanjeevaiah Park",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Necklace Road",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A sprawling waterfront park on the northern shore of Hussain Sagar popular for birdwatching, morning walks, and rose gardens.",
+      "openingHours": "6:00 AM - 8:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Early Morning / Evening",
+      "tags": [
+        "Nature",
+        "Birdwatching",
+        "Walking",
+        "Park"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD022",
+      "name": "Lake Front Park",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "PV Narasimha Rao Marg",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A modern waterfront promenade featuring elevated walkways and a cantilevered viewing deck over Hussain Sagar.",
+      "openingHours": "9:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Evening / Night",
+      "tags": [
+        "Promenade",
+        "Waterfront",
+        "Photography"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD023",
+      "name": "Durgam Cheruvu & Cable Bridge",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Madhapur",
+      "cluster": "HITEC City / Madhapur Cluster",
+      "description": "Known as the Secret Lake, surrounded by ancient Deccan rock formations and spanned by a modern LED-lit suspension bridge.",
+      "openingHours": "5:00 AM - 9:00 AM, 4:00 PM - 8:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Sunset / Night",
+      "tags": [
+        "Scenic",
+        "Lake",
+        "Modern Landmark",
+        "Walking"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD024",
+      "name": "Kasu Brahmananda Reddy (KBR) National Park",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Jubilee Hills",
+      "cluster": "Banjara & Jubilee Hills Cluster",
+      "description": "A massive urban forest reserve and wildlife sanctuary popular for morning trails and spotting peacocks.",
+      "openingHours": "5:30 AM - 10:00 AM, 4:00 PM - 6:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Early Morning",
+      "tags": [
+        "Nature",
+        "Wildlife",
+        "Trekking",
+        "Fitness"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD025",
+      "name": "Lotus Pond",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Jubilee Hills",
+      "cluster": "Banjara & Jubilee Hills Cluster",
+      "description": "A quiet, landscaped urban wetland and walking trail tucked inside Film Nagar.",
+      "openingHours": "6:00 AM - 10:00 AM, 4:00 PM - 6:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Early Morning / Late Afternoon",
+      "tags": [
+        "Nature",
+        "Quiet",
+        "Birdwatching",
+        "Walking"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD026",
+      "name": "Botanical Garden (Kotla Vijayabhaskara Reddy Park)",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Kondapur",
+      "cluster": "HITEC City / Madhapur Cluster",
+      "description": "A lush reserve near HITEC City featuring bamboo groves, medicinal plants, and water bodies.",
+      "openingHours": "5:30 AM - 6:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Morning / Late Afternoon",
+      "tags": [
+        "Nature",
+        "Botany",
+        "Family",
+        "Walking"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD027",
+      "name": "Osman Sagar (Gandipet) & Himayat Sagar",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Gandipet",
+      "cluster": "Western Outskirts Cluster",
+      "description": "Twin historic reservoirs on the western outskirts offering peaceful sunset viewpoints and landscaped lakeside parks.",
+      "openingHours": "9:30 AM - 6:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Late Afternoon / Sunset",
+      "tags": [
+        "Reservoir",
+        "Sunset",
+        "Scenic",
+        "Relaxation"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD028",
+      "name": "Public Gardens (Bagh-e-Aam)",
+      "category": "Lakes, Waterfronts & Urban Parks",
+      "neighborhood": "Nampally",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "One of India's oldest public parks, enclosing the State Assembly, Jubilee Hall, and the State Museum.",
+      "openingHours": "5:30 AM - 8:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Morning / Evening",
+      "tags": [
+        "Heritage Park",
+        "Walking",
+        "Central"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD029",
+      "name": "Birla Mandir",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Naubat Pahad, Khairtabad",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A hilltop temple crafted from 2,000 tonnes of white Rajasthani marble offering 360-degree views of Hussain Sagar and the city skyline.",
+      "openingHours": "7:00 AM - 12:00 PM, 2:00 PM - 9:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Sunset / Evening",
+      "tags": [
+        "Spiritual",
+        "Architecture",
+        "Viewpoint"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD030",
+      "name": "Sri Peddamma Thalli Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Jubilee Hills",
+      "cluster": "Banjara & Jubilee Hills Cluster",
+      "description": "One of Hyderabad's most visited shrines, known for its intricately sculpted pastel Rajagopuram.",
+      "openingHours": "6:00 AM - 1:00 PM, 3:00 PM - 8:00 PM (Sun till 8:30 PM)",
+      "closedDay": "None",
+      "recommendedDuration": "45 mins - 1 hour",
+      "bestTimeOfDay": "Morning / Evening",
+      "tags": [
+        "Spiritual",
+        "Architecture",
+        "Local Culture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD031",
+      "name": "Hare Krishna Golden Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Banjara Hills",
+      "cluster": "Banjara & Jubilee Hills Cluster",
+      "description": "Telangana's first golden temple, featuring a gold-plated spire and serene devotional halls.",
+      "openingHours": "7:30 AM - 12:30 PM (Weekends till 1 PM & 5 PM - 9 PM)",
+      "closedDay": "None",
+      "recommendedDuration": "45 mins - 1 hour",
+      "bestTimeOfDay": "Morning / Evening",
+      "tags": [
+        "Spiritual",
+        "Architecture",
+        "Peaceful"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD032",
+      "name": "ISKCON Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Abids",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A bustling spiritual center in the heart of the city known for daily kirtans and Govinda's vegetarian dining.",
+      "openingHours": "4:30 AM - 8:45 PM (Darshan slots)",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Evening Aarti",
+      "tags": [
+        "Spiritual",
+        "Vegetarian Dining",
+        "Culture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD033",
+      "name": "Chilkur Balaji Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Chilkur",
+      "cluster": "Western Outskirts Cluster",
+      "description": "Located on the western outskirts near Osman Sagar, famously known as the Visa Balaji temple.",
+      "openingHours": "5:00 AM - 8:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Early Morning",
+      "tags": [
+        "Spiritual",
+        "Pilgrimage",
+        "Outskirts"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD034",
+      "name": "Sanghi Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Sanghi Nagar",
+      "cluster": "South-East Outskirts (Ramoji Corridor)",
+      "description": "A hilltop temple complex built in the Chola-Chalukya architectural style on the southeastern outskirts near Ramoji Film City.",
+      "openingHours": "7:30 AM - 12:00 PM, 4:00 PM - 7:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Late Afternoon / Sunset",
+      "tags": [
+        "Spiritual",
+        "Architecture",
+        "Hilltop"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD035",
+      "name": "Sri Jagannath Temple",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Banjara Hills",
+      "cluster": "Banjara & Jubilee Hills Cluster",
+      "description": "A modern sandstone replica of the Puri Jagannath temple featuring intricate Oriya-style carvings.",
+      "openingHours": "6:00 AM - 12:00 PM, 5:00 PM - 9:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "45 mins - 1 hour",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Spiritual",
+        "Architecture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD036",
+      "name": "St. Joseph's Cathedral",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Gunfoundry, Abids",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A historic 19th-century Roman Catholic cathedral featuring Italian marble altars and stained glass.",
+      "openingHours": "6:00 AM - 6:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "30 - 45 mins",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Heritage",
+        "Spiritual",
+        "Architecture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD037",
+      "name": "St. Mary's Basilica",
+      "category": "Temples & Spiritual Landmarks",
+      "neighborhood": "Secunderabad",
+      "cluster": "Central / Secunderabad Cluster",
+      "description": "The oldest Catholic church in Secunderabad, built in 1850 with striking Gothic arches.",
+      "openingHours": "6:00 AM - 7:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "30 - 45 mins",
+      "bestTimeOfDay": "Morning / Afternoon",
+      "tags": [
+        "Heritage",
+        "Spiritual",
+        "Gothic Architecture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD038",
+      "name": "Ramoji Film City",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Abdullapurmet",
+      "cluster": "South-East Outskirts (Ramoji Corridor)",
+      "description": "The world's largest integrated film studio complex on the Vijayawada Highway, requiring a full day for studio tours, live shows, and gardens.",
+      "openingHours": "9:00 AM - 5:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "6 - 8 hours (Full Day)",
+      "bestTimeOfDay": "Full Day (Start 9:00 AM)",
+      "tags": [
+        "Theme Park",
+        "Film Studio",
+        "Family",
+        "Full Day"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD039",
+      "name": "Nehru Zoological Park",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Bahadurpura",
+      "cluster": "South Zoo & Museum Cluster",
+      "description": "A 380-acre zoo near Mir Alam Tank featuring lion and tiger safaris, a nocturnal animal house, and a natural history museum.",
+      "openingHours": "8:30 AM - 4:30 PM",
+      "closedDay": "Monday",
+      "recommendedDuration": "3 - 4 hours",
+      "bestTimeOfDay": "Morning",
+      "tags": [
+        "Wildlife",
+        "Zoo",
+        "Safari",
+        "Family",
+        "Kids"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD040",
+      "name": "Snow World",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Lower Tank Bund",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "India's first snow-themed indoor amusement park located right beside Indira Park and Hussain Sagar.",
+      "openingHours": "11:00 AM - 9:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Afternoon",
+      "tags": [
+        "Theme Park",
+        "Indoor",
+        "Family",
+        "Kids"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD041",
+      "name": "Jalavihar Water Park",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Necklace Road",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A centrally located family water park featuring wave pools, slides, and dry amusement rides.",
+      "openingHours": "11:00 AM - 7:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "3 - 4 hours",
+      "bestTimeOfDay": "Late Morning / Afternoon",
+      "tags": [
+        "Water Park",
+        "Family",
+        "Kids",
+        "Leisure"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD042",
+      "name": "Wonderla Amusement Park",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Kongara Khurd (ORR)",
+      "cluster": "South Outskirts (Shamshabad Corridor)",
+      "description": "A large amusement and water theme park located near the Outer Ring Road on the southern outskirts.",
+      "openingHours": "11:00 AM - 6:00 PM (Weekends till 7:00 PM)",
+      "closedDay": "None",
+      "recommendedDuration": "5 - 6 hours (Full Day)",
+      "bestTimeOfDay": "Full Day",
+      "tags": [
+        "Amusement Park",
+        "Thrill Rides",
+        "Water Park",
+        "Family"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD043",
+      "name": "Statue of Equality",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Muchintal, Shamshabad",
+      "cluster": "South Outskirts (Shamshabad Corridor)",
+      "description": "A massive 216-foot Panchaloha statue of 11th-century philosopher Sri Ramanujacharya surrounded by 108 Divya Desam temple replicas.",
+      "openingHours": "11:00 AM - 8:00 PM",
+      "closedDay": "Wednesday",
+      "recommendedDuration": "2.5 - 3 hours",
+      "bestTimeOfDay": "Late Afternoon / Evening",
+      "tags": [
+        "Monument",
+        "Spiritual",
+        "Architecture",
+        "Laser Show"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD044",
+      "name": "125-ft Dr. B.R. Ambedkar Statue & Telangana Martyrs Memorial",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Tank Bund",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Two prominent modern architectural monuments situated along the Hussain Sagar waterfront.",
+      "openingHours": "10:00 AM - 8:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Modern Landmark",
+        "Waterfront",
+        "Monument"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD045",
+      "name": "Mrugavani National Park",
+      "category": "Theme Parks, Zoos & Modern Landmarks",
+      "neighborhood": "Chilkur",
+      "cluster": "Western Outskirts Cluster",
+      "description": "A protected deciduous forest reserve on the western outskirts home to spotted deer, wild boars, and over 100 bird species.",
+      "openingHours": "9:00 AM - 5:00 PM",
+      "closedDay": "Monday",
+      "recommendedDuration": "2 - 2.5 hours",
+      "bestTimeOfDay": "Morning",
+      "tags": [
+        "Nature",
+        "Wildlife",
+        "Safari",
+        "Eco-Tourism"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD046",
+      "name": "Laad Bazaar (Choodi Bazaar)",
+      "category": "Famous Bazaars & Street Food Hubs",
+      "neighborhood": "Charminar, Old City",
+      "cluster": "Old City Cluster",
+      "description": "A historic market dating back to the Qutb Shahi era, famous for handmade lac bangles, pearls, and bridal wear.",
+      "openingHours": "11:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 - 1.5 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Shopping",
+        "Street Market",
+        "Pearls",
+        "Bangles"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD047",
+      "name": "Mozamjahi Market",
+      "category": "Famous Bazaars & Street Food Hubs",
+      "neighborhood": "Nampally",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "A 1935 granite heritage market building famous for traditional ittar (perfumes), dry fruits, and classic ice cream parlors.",
+      "openingHours": "10:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "1 hour",
+      "bestTimeOfDay": "Evening / Night",
+      "tags": [
+        "Food",
+        "Heritage Market",
+        "Shopping"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD048",
+      "name": "Begum Bazaar",
+      "category": "Famous Bazaars & Street Food Hubs",
+      "neighborhood": "Afzal Gunj",
+      "cluster": "Old City Cluster",
+      "description": "Hyderabad's oldest and largest wholesale commercial market, bustling with spices, brassware, and household goods.",
+      "openingHours": "10:00 AM - 9:00 PM",
+      "closedDay": "Sunday (Partial)",
+      "recommendedDuration": "1.5 hours",
+      "bestTimeOfDay": "Afternoon",
+      "tags": [
+        "Wholesale Market",
+        "Spices",
+        "Local Culture"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD049",
+      "name": "Koti Sultan Bazaar & Abids",
+      "category": "Famous Bazaars & Street Food Hubs",
+      "neighborhood": "Koti / Abids",
+      "cluster": "Central / Tank Bund Hub",
+      "description": "Classic central shopping districts known for street fashion, books, and historic Irani cafes.",
+      "openingHours": "10:30 AM - 9:30 PM",
+      "closedDay": "Sunday (Partial)",
+      "recommendedDuration": "1.5 - 2 hours",
+      "bestTimeOfDay": "Evening",
+      "tags": [
+        "Shopping",
+        "Street Food",
+        "Irani Cafes"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD050",
+      "name": "Ananthagiri Hills & Kotpally Reservoir",
+      "category": "Popular Day Trips & Outskirts",
+      "neighborhood": "Vikarabad (75 km West)",
+      "cluster": "Day Trip - West",
+      "description": "Lush forest trails, coffee plantations, and kayaking spots located about 75 km west of the city.",
+      "openingHours": "6:00 AM - 6:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "Full Day (6 - 8 hours)",
+      "bestTimeOfDay": "Early Morning Start",
+      "tags": [
+        "Day Trip",
+        "Trekking",
+        "Nature",
+        "Kayaking"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD051",
+      "name": "Bhongir Fort",
+      "category": "Popular Day Trips & Outskirts",
+      "neighborhood": "Yadadri Bhuvanagiri (50 km East)",
+      "cluster": "Day Trip - East",
+      "description": "A 10th-century fortress built atop a massive monolithic rock formation about 50 km east, popular for trekking.",
+      "openingHours": "10:00 AM - 5:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "Half Day (4 - 5 hours)",
+      "bestTimeOfDay": "Morning",
+      "tags": [
+        "Day Trip",
+        "Trekking",
+        "Fort",
+        "Adventure"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD052",
+      "name": "Yadadri Sri Lakshmi Narasimha Swamy Temple",
+      "category": "Popular Day Trips & Outskirts",
+      "neighborhood": "Yadagirigutta (60 km North-East)",
+      "cluster": "Day Trip - North-East",
+      "description": "A grand, newly renovated hilltop temple complex located roughly 60 km northeast of Hyderabad.",
+      "openingHours": "4:00 AM - 9:30 PM",
+      "closedDay": "None",
+      "recommendedDuration": "Half Day (4 - 5 hours)",
+      "bestTimeOfDay": "Early Morning",
+      "tags": [
+        "Day Trip",
+        "Spiritual",
+        "Architecture",
+        "Pilgrimage"
+      ],
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "HYD053",
+      "name": "Pocharam Wildlife Sanctuary & Dam",
+      "category": "Popular Day Trips & Outskirts",
+      "neighborhood": "Medak (115 km North)",
+      "cluster": "Day Trip - North",
+      "description": "A scenic reservoir and forest reserve located roughly 115 km north, ideal for nature and birding trips.",
+      "openingHours": "7:00 AM - 5:00 PM",
+      "closedDay": "None",
+      "recommendedDuration": "Full Day (6 - 8 hours)",
+      "bestTimeOfDay": "Early Morning Start",
+      "tags": [
+        "Day Trip",
+        "Wildlife",
+        "Birdwatching",
+        "Reservoir"
+      ],
+      "verificationStatus": "unverified"
+    }
+  ],
+  "routingClusters": [
+    {
+      "Routing_Cluster": "Old City Cluster",
+      "POI_Count": 8,
+      "Included_POI_IDs": "HYD001, HYD002, HYD003, HYD004, HYD005, HYD011, HYD046, HYD048",
+      "Suggested_Itinerary_Pairing": "Pair Charminar, Mecca Masjid, Chowmahalla Palace, and Laad Bazaar in a single half-day walking/auto loop; add Salar Jung Museum (avoid Fridays)."
+    },
+    {
+      "Routing_Cluster": "Western Golconda Corridor",
+      "POI_Count": 3,
+      "Included_POI_IDs": "HYD006, HYD007, HYD009",
+      "Suggested_Itinerary_Pairing": "Combine Golconda Fort, Qutub Shahi Tombs, and Taramati Baradari on the same day; end with the evening light show at Golconda."
+    },
+    {
+      "Routing_Cluster": "South-East Heritage Cluster",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD008",
+      "Suggested_Itinerary_Pairing": "Offbeat heritage add-on when traveling toward the southeastern Old City."
+    },
+    {
+      "Routing_Cluster": "Central / Secunderabad Cluster",
+      "POI_Count": 2,
+      "Included_POI_IDs": "HYD010, HYD037",
+      "Suggested_Itinerary_Pairing": "Quick architectural stop combining Spanish Mosque (Begumpet) and St. Mary's Basilica (Secunderabad)."
+    },
+    {
+      "Routing_Cluster": "Central / Tank Bund Hub",
+      "POI_Count": 17,
+      "Included_POI_IDs": "HYD012, HYD013, HYD017, HYD018, HYD019, HYD020, HYD021, HYD022, HYD028, HYD029, HYD032, HYD036, HYD040, HYD041, HYD044, HYD047, HYD049",
+      "Suggested_Itinerary_Pairing": "Ideal for a full central loop: Birla Mandir & Science Museum in the afternoon, followed by Hussain Sagar, Lumbini Park, and Tank Bund evening views."
+    },
+    {
+      "Routing_Cluster": "South Zoo & Museum Cluster",
+      "POI_Count": 2,
+      "Included_POI_IDs": "HYD014, HYD039",
+      "Suggested_Itinerary_Pairing": "Combine Nehru Zoological Park (morning) with Sudha Car Museum (afternoon); avoid Mondays when the zoo is closed."
+    },
+    {
+      "Routing_Cluster": "HITEC City / Madhapur Cluster",
+      "POI_Count": 3,
+      "Included_POI_IDs": "HYD015, HYD023, HYD026",
+      "Suggested_Itinerary_Pairing": "Best for late afternoon/evening tech-corridor itineraries: Botanical Garden -> Shilparamam -> Durgam Cheruvu Cable Bridge at night."
+    },
+    {
+      "Routing_Cluster": "East Hyderabad Cluster",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD016",
+      "Suggested_Itinerary_Pairing": "Evening leisure stop at Mini Shilparamam in Uppal."
+    },
+    {
+      "Routing_Cluster": "Banjara & Jubilee Hills Cluster",
+      "POI_Count": 5,
+      "Included_POI_IDs": "HYD024, HYD025, HYD030, HYD031, HYD035",
+      "Suggested_Itinerary_Pairing": "Morning walk at KBR Park or Lotus Pond, followed by Sri Peddamma Thalli Temple or Hare Krishna Golden Temple."
+    },
+    {
+      "Routing_Cluster": "Western Outskirts Cluster",
+      "POI_Count": 3,
+      "Included_POI_IDs": "HYD027, HYD033, HYD045",
+      "Suggested_Itinerary_Pairing": "Early morning visit to Chilkur Balaji Temple and Mrugavani National Park, ending with sunset at Osman Sagar (Gandipet)."
+    },
+    {
+      "Routing_Cluster": "South-East Outskirts (Ramoji Corridor)",
+      "POI_Count": 2,
+      "Included_POI_IDs": "HYD034, HYD038",
+      "Suggested_Itinerary_Pairing": "Dedicate a full day to Ramoji Film City and visit hilltop Sanghi Temple during sunset on the return trip."
+    },
+    {
+      "Routing_Cluster": "South Outskirts (Shamshabad Corridor)",
+      "POI_Count": 2,
+      "Included_POI_IDs": "HYD042, HYD043",
+      "Suggested_Itinerary_Pairing": "Group Statue of Equality (afternoon/evening) or dedicate a full day to Wonderla Amusement Park."
+    },
+    {
+      "Routing_Cluster": "Day Trip - West",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD050",
+      "Suggested_Itinerary_Pairing": "Full-day nature excursion to Ananthagiri Hills & Kotpally Reservoir."
+    },
+    {
+      "Routing_Cluster": "Day Trip - East",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD051",
+      "Suggested_Itinerary_Pairing": "Half-day morning trek to Bhongir Fort."
+    },
+    {
+      "Routing_Cluster": "Day Trip - North-East",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD052",
+      "Suggested_Itinerary_Pairing": "Half-day spiritual pilgrimage to Yadadri Temple."
+    },
+    {
+      "Routing_Cluster": "Day Trip - North",
+      "POI_Count": 1,
+      "Included_POI_IDs": "HYD053",
+      "Suggested_Itinerary_Pairing": "Full-day wildlife and reservoir trip to Pocharam."
+    }
+  ]
+}

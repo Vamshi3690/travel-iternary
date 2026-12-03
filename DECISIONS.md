@@ -1,0 +1,9 @@
+# Decisions
+
+- **Brand:** Keep the placeholder name in `src/lib/brand.ts` as the single `BRAND` constant.
+- **Framework:** Use the requested Next.js App Router, React, and strict TypeScript stack.
+- **Database choice deferred to M1:** Validate the requested PGlite and Drizzle combination before adding migrations.
+- **M0 sample:** Render a compact Hyderabad guide preview to establish the reference visual language. Every timing and price is explicitly unverified; interactive data flows arrive in their milestones.
+- **Hyderabad source data:** Import all 53 unique POIs and seven routing-cluster notes from the user-provided workbook into `src/data/hyderabad.json`. Preserve workbook-provided wording and metadata. Treat every listing as unverified; no coordinates, ticket prices, or external verification sources were supplied.
+- **Guide behavior:** Search covers names, descriptions, category, neighborhood, route cluster, best-time text and tags. Category filtering and alphabetical ordering operate on the imported dataset. Distance and ticket price are not fabricated when absent from the source.
+- **CI:** Run lint, typecheck, license validation, and production build on Node 20.
