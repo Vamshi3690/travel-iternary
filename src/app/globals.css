@@ -170,6 +170,7 @@ body,.trip-workspace,.site-header,.place-card,.guide-note,.trip-rail,.timeline-p
 .place-card .place-visual .place-photo{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .35s ease,transform .65s ease}
 .place-card .place-visual .place-photo.loaded{opacity:1;transform:scale(1)}
 .place-card .place-mark{position:absolute;top:17px;left:17px;display:grid;place-items:center;width:64px;height:64px;border:2px solid #ffffff9c;border-radius:50%;background:#17151d9c;color:#fff;font:31px/1 "Playfair Display",serif;box-shadow:0 2px 12px #0003;backdrop-filter:blur(5px)}
+.place-card .place-mark svg{display:block;width:38px;height:38px}
 .place-card .place-visual-copy{position:relative;z-index:1;width:100%;padding:25px 19px 19px;color:white}
 .place-card .place-visual-copy>span{display:block;margin-bottom:6px;font:9px "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;opacity:.8}
 .place-card .place-visual-copy h3{margin:0;max-width:95%;font:500 clamp(25px,3vw,38px)/1.08 "Playfair Display",serif;letter-spacing:-.025em;text-shadow:0 1px 12px #0007}
