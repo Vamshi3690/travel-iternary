@@ -50,7 +50,11 @@ function findCommonsPhoto(placeName: string) {
       const result = await response.json() as CommonsResponse;
       const pages = Object.values(result.query?.pages ?? {});
       const normalizedName = placeName.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
-      const matching = pages.find((page) => (page.title ?? "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "").includes(normalizedName)) ?? pages[0];
+      const nameParts = placeName.toLocaleLowerCase().split(/[^a-z0-9]+/).filter((part) => part.length > 2);
+      const matching = pages.find((page) => {
+        const title = (page.title ?? "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+        return title.includes(normalizedName) || (nameParts.length > 1 && nameParts.every((part) => title.includes(part)));
+      });
       const image = matching?.imageinfo?.[0];
       if (!image?.thumburl || !image.descriptionurl) return null;
       return { thumbnail: image.thumburl, page: image.descriptionurl, title: matching?.title ?? placeName };
