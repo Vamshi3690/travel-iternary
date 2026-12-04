@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import data from "@/data/hyderabad.json";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 
@@ -24,6 +25,77 @@ function categoryTone(category: string) {
   if (category.startsWith("Temples")) return "spiritual";
   if (category.startsWith("Famous Bazaars")) return "bazaar";
   return "modern";
+}
+
+function categoryMark(category: string) {
+  if (category.startsWith("Heritage")) return "⌂";
+  if (category.startsWith("Museums")) return "▧";
+  if (category.startsWith("Lakes")) return "⌁";
+  if (category.startsWith("Temples")) return "♧";
+  if (category.startsWith("Famous Bazaars")) return "✳";
+  if (category.startsWith("Popular Day Trips")) return "↗";
+  return "✧";
+}
+
+type CommonsPhoto = { thumbnail: string; page: string; title: string };
+type CommonsResponse = { query?: { pages?: Record<string, { title?: string; imageinfo?: Array<{ thumburl?: string; descriptionurl?: string }> }> } };
+const photoCache = new Map<string, Promise<CommonsPhoto | null>>();
+
+function findCommonsPhoto(placeName: string) {
+  const cached = photoCache.get(placeName);
+  if (cached) return cached;
+  const request = fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(`"${placeName}" Hyderabad`)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`, { credentials: "omit" })
+    .then(async (response): Promise<CommonsPhoto | null> => {
+      if (!response.ok) return null;
+      const result = await response.json() as CommonsResponse;
+      const pages = Object.values(result.query?.pages ?? {});
+      const normalizedName = placeName.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+      const matching = pages.find((page) => (page.title ?? "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "").includes(normalizedName)) ?? pages[0];
+      const image = matching?.imageinfo?.[0];
+      if (!image?.thumburl || !image.descriptionurl) return null;
+      return { thumbnail: image.thumburl, page: image.descriptionurl, title: matching?.title ?? placeName };
+    })
+    .catch(() => null);
+  photoCache.set(placeName, request);
+  return request;
+}
+
+function PlacePhoto({ place }: { place: Place }) {
+  const visualRef = useRef<HTMLDivElement>(null);
+  const [photo, setPhoto] = useState<CommonsPhoto | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const node = visualRef.current;
+    if (!node) return;
+    let cancelled = false;
+    const load = () => {
+      void findCommonsPhoto(place.name).then((result) => {
+        if (!cancelled) setPhoto(result);
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      }, { rootMargin: "240px" });
+      observer.observe(node);
+      return () => { cancelled = true; observer.disconnect(); };
+    }
+    load();
+    return () => { cancelled = true; };
+  }, [place.name]);
+
+  return <div ref={visualRef} className={`place-visual cat-visual-${categoryTone(place.category)}`}>
+    {photo && <>
+      <Image className={loaded ? "place-photo loaded" : "place-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
+      <a className="photo-credit" href={photo.page} target="_blank" rel="noreferrer" aria-label={`View photo source and license for ${place.name}`}>Photo source ↗</a>
+    </>}
+    <span className="place-mark" aria-hidden="true">{categoryMark(place.category)}</span>
+    <div className="place-visual-copy"><span>{place.category}</span><h3>{place.name}</h3></div>
+  </div>;
 }
 
 export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExplorerProps) {
@@ -145,8 +217,7 @@ function SidebarLink({ icon, label, count, href }: { icon: string; label: string
 
 function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
   return <Card as="article" className="place-card">
-    <CardHeader className="card-top"><Badge variant="secondary" className={`category cat-${categoryTone(place.category)}`}>{place.category}</Badge><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
-    <CardTitle>{place.name}</CardTitle>
+    <CardHeader className="card-top"><PlacePhoto place={place} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
     <CardDescription className="hook">{place.description}</CardDescription>
     <p className="status"><span className="status-dot" />Source hours: {place.openingHours || "Not listed"}</p>
     <div className="place-details">
