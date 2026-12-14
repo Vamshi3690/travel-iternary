@@ -2,7 +2,7 @@ import { TravelExperience } from "@/components/travel-experience";
 
 export default function Home() {
   return <main>
-    <section className="hero">
+    <section className="hero" id="home">
       <p className="eyebrow"><span /> YOUR CITY, WELL SPENT</p>
       <p className="hero-kicker">HYDERABAD · TELANGANA, INDIA</p>
       <h1>Make room for <em>Hyderabad.</em></h1>

@@ -184,4 +184,13 @@ body,.trip-workspace,.site-header,.place-card,.guide-note,.trip-rail,.timeline-p
 .place-card .verification{padding-top:12px}
 .place-card .add-trip-button{margin:0 7px 7px}
 @media(max-width:767px){.place-grid{grid-template-columns:1fr;gap:14px}.place-card .place-visual{min-height:260px;aspect-ratio:1.1}.place-card .place-visual-copy h3{font-size:32px}}
+.mobile-bottom-nav{display:none}
+@media(max-width:767px){
+  main{padding-bottom:90px}
+  .mobile-bottom-nav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border-hairline);background:color-mix(in srgb,var(--bg-surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-nav-item{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:var(--text-muted);font:500 10px/1.2 Inter,Manrope,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mobile-nav-item.active{background:color-mix(in srgb,var(--accent-primary) 11%,var(--bg-surface));color:var(--accent-primary)}
+  .mobile-nav-item:focus-visible{outline:2px solid var(--accent-primary);outline-offset:1px}
+  .mobile-nav-icon{width:21px;height:21px;flex:none}
+}
 .brand-mark{color:var(--paper)}

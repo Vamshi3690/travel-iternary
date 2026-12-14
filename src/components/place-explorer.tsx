@@ -156,6 +156,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState("curated");
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [activeNavigation, setActiveNavigation] = useState("home");
   const [storageReady, setStorageReady] = useState(false);
   const categories = useMemo(() => Array.from(new Set(data.places.map((place) => place.category))), []);
   const areas = useMemo(() => Array.from(new Set(data.routingClusters.map((cluster) => cluster.Routing_Cluster))), []);
@@ -173,6 +174,26 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   useEffect(() => {
     if (storageReady) localStorage.setItem(savedStorageKey, JSON.stringify(savedIds));
   }, [savedIds, storageReady]);
+
+  useEffect(() => {
+    const sections = ["home", "itinerary", "shortlist", "about"];
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.34;
+      let current = "home";
+      for (const id of sections) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= marker) current = id;
+      }
+      setActiveNavigation(savedOnly && current === "shortlist" ? "saved" : current);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [savedOnly]);
 
   const places = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
@@ -209,7 +230,21 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
     setSavedOnly(false);
   }
 
-  return <section className="guide-section" id="shortlist" aria-labelledby="shortlist-title">
+  function showSavedPlaces() {
+    setCategory("All places");
+    setArea("All areas");
+    setSavedOnly(true);
+    setActiveNavigation("saved");
+    document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function showAllPlaces() {
+    setSavedOnly(false);
+    setActiveNavigation("shortlist");
+  }
+
+  return <>
+  <section className="guide-section" id="shortlist" aria-labelledby="shortlist-title">
     <div className="section-heading"><div><p className="eyebrow">THE HYDERABAD GUIDE</p><h2 id="shortlist-title">Find your next stop.</h2></div><span className="count-pill">{data.places.length} PLACES</span></div>
     <div className="explorer-layout">
       <aside className="guide-sidebar" aria-label="Guide navigation">
@@ -247,7 +282,35 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
         {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} inTrip={tripStopIds.includes(place.id)} activeDay={activeDay} onToggleSaved={() => toggleSaved(place.id)} onAddToTrip={() => onAddToTrip(place.id, activeDay)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
       </div>
     </div>
-  </section>;
+  </section>
+  <MobileBottomNavigation active={activeNavigation} onShowSaved={showSavedPlaces} onShowPlaces={showAllPlaces} />
+  </>;
+}
+
+function MobileBottomNavigation({ active, onShowSaved, onShowPlaces }: { active: string; onShowSaved: () => void; onShowPlaces: () => void }) {
+  const items = [
+    { id: "home", label: "Home", href: "#home", icon: "home" },
+    { id: "itinerary", label: "Plan", href: "#itinerary", icon: "plan" },
+    { id: "shortlist", label: "Explore", href: "#shortlist", icon: "explore" },
+  ];
+  return <nav className="mobile-bottom-nav" aria-label="Main navigation">
+    {items.map((item) => <a key={item.id} className={active === item.id ? "mobile-nav-item active" : "mobile-nav-item"} href={item.href} aria-current={active === item.id ? "page" : undefined} onClick={item.id === "shortlist" ? onShowPlaces : undefined}>
+      <MobileNavIcon name={item.icon} /><span>{item.label}</span>
+    </a>)}
+    <button type="button" className={active === "saved" ? "mobile-nav-item active" : "mobile-nav-item"} aria-pressed={active === "saved"} onClick={onShowSaved}>
+      <MobileNavIcon name="saved" /><span>Saved</span>
+    </button>
+  </nav>;
+}
+
+function MobileNavIcon({ name }: { name: string }) {
+  const shared = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  let icon: React.ReactNode;
+  if (name === "home") icon = <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" {...shared} /></>;
+  else if (name === "plan") icon = <><rect x="3" y="5" width="18" height="16" rx="2" {...shared} /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" {...shared} /></>;
+  else if (name === "explore") icon = <><circle cx="10.8" cy="10.8" r="7.4" {...shared} /><path d="m16.4 16.4 4.2 4.2M10.8 7.5v6.6m-3.3-3.3h6.6" {...shared} /></>;
+  else icon = <><path d="M20.8 8.8c0 4.7-8.8 10-8.8 10S3.2 13.5 3.2 8.8A4.3 4.3 0 0 1 12 6.7a4.3 4.3 0 0 1 8.8 2.1Z" {...shared} /></>;
+  return <svg className="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>;
 }
 
 function SidebarHeading({ children }: { children: React.ReactNode }) {
