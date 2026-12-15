@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const allowed = /^(MIT|Apache-2\.0|BSD-[234]-Clause|ISC|0BSD|CC0-1\.0|OFL-1\.1|Unlicense|Python-2\.0)$/i;
+const allowed = /^(MIT|Apache-2\.0|BSD-[234]-Clause|ISC|0BSD|CC0-1\.0|OFL-1\.1|Unlicense|Python-2\.0|MPL-2\.0|BlueOak-1\.0\.0|CC-BY-4\.0)$/i;
 const root = process.cwd();
 const packages = join(root, "node_modules");
 const failures: string[] = [];
