@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
+import { findCommonsPhoto, type CommonsPhoto } from "@/lib/commons-photo";
 
 type Place = (typeof data.places)[number];
 const savedStorageKey = "wayfound-hyderabad-saved";
@@ -84,34 +85,7 @@ function PlaceIcon({ placeId }: { placeId: string }) {
   return <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" style={line}>{art}</svg>;
 }
 
-type CommonsPhoto = { thumbnail: string; page: string; title: string };
-type CommonsResponse = { query?: { pages?: Record<string, { title?: string; imageinfo?: Array<{ thumburl?: string; descriptionurl?: string }> }> } };
-const photoCache = new Map<string, Promise<CommonsPhoto | null>>();
-
-function findCommonsPhoto(placeName: string) {
-  const cached = photoCache.get(placeName);
-  if (cached) return cached;
-  const request = fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(`"${placeName}" Hyderabad`)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`, { credentials: "omit" })
-    .then(async (response): Promise<CommonsPhoto | null> => {
-      if (!response.ok) return null;
-      const result = await response.json() as CommonsResponse;
-      const pages = Object.values(result.query?.pages ?? {});
-      const normalizedName = placeName.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
-      const nameParts = placeName.toLocaleLowerCase().split(/[^a-z0-9]+/).filter((part) => part.length > 2);
-      const matching = pages.find((page) => {
-        const title = (page.title ?? "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
-        return title.includes(normalizedName) || (nameParts.length > 1 && nameParts.every((part) => title.includes(part)));
-      });
-      const image = matching?.imageinfo?.[0];
-      if (!image?.thumburl || !image.descriptionurl) return null;
-      return { thumbnail: image.thumburl, page: image.descriptionurl, title: matching?.title ?? placeName };
-    })
-    .catch(() => null);
-  photoCache.set(placeName, request);
-  return request;
-}
-
-function PlacePhoto({ place, onOpen }: { place: Place; onOpen: () => void }) {
+function PlacePhoto({ place, onOpen, priority }: { place: Place; onOpen: () => void; priority: boolean }) {
   const visualRef = useRef<HTMLDivElement>(null);
   const [photo, setPhoto] = useState<CommonsPhoto | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -141,7 +115,7 @@ function PlacePhoto({ place, onOpen }: { place: Place; onOpen: () => void }) {
 
   return <div ref={visualRef} className={`place-visual cat-visual-${categoryTone(place.category)}`}>
     {photo && <>
-      <Image className={loaded ? "place-photo loaded" : "place-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
+      <Image className={loaded ? "place-photo loaded" : "place-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1199px) 40vw, 30vw" priority={priority} unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
       <a className="photo-credit" href={photo.page} target="_blank" rel="noreferrer" aria-label={`View photo source and license for ${place.name}`}>Photo source ↗</a>
     </>}
     <span className="place-mark" aria-hidden="true"><PlaceIcon placeId={place.id} /></span>
@@ -178,7 +152,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   }, [savedIds, storageReady]);
 
   useEffect(() => {
-    const sections = ["home", "itinerary", "shortlist", "about"];
+    const sections = ["home", "itinerary", "shortlist", "food", "about"];
     const updateActiveSection = () => {
       const marker = window.innerHeight * 0.34;
       let current = "home";
@@ -233,6 +207,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   }
 
   function showSavedPlaces() {
+    setQuery("");
     setCategory("All places");
     setArea("All areas");
     setSavedOnly(true);
@@ -241,7 +216,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   }
 
   function showAllPlaces() {
-    setSavedOnly(false);
+    clearFilters();
     setActiveNavigation("shortlist");
   }
 
@@ -273,15 +248,15 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
 
       <div className="explorer-content">
         <div className="controls">
-          <label className="search"><span aria-hidden="true">⌕</span><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, moods, neighborhoods" aria-label="Search places, neighborhoods, descriptions and tags" /></label>
-          <label className="sort-label">Sort places <NativeSelect className="sort-button" value={sort} onChange={(event) => setSort(event.target.value)}><option value="curated">Workbook order</option><option value="alphabetical">Alphabetical</option></NativeSelect></label>
+          <label className="search"><span aria-hidden="true">⌕</span><Input id="place-search" name="q" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, moods, neighborhoods" aria-label="Search places, neighborhoods, descriptions and tags" /></label>
+          <label className="sort-label">Sort places <NativeSelect id="place-sort" name="sort" className="sort-button" value={sort} onChange={(event) => setSort(event.target.value)}><option value="curated">Workbook order</option><option value="alphabetical">Alphabetical</option></NativeSelect></label>
         </div>
         <div className="chip-wrap"><div className="chips" role="group" aria-label="Filter places by category">
           <Button variant="outline" className={category === "All places" && area === "All areas" && !savedOnly ? "chip active" : "chip"} aria-pressed={category === "All places" && area === "All areas" && !savedOnly} onClick={clearFilters}>All places <span>{data.places.length}</span></Button>
           {categories.map((item) => <Button key={item} variant="outline" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></Button>)}
         </div></div>
         <p className="result-line" aria-live="polite">Showing <strong>{places.length}</strong> of {data.places.length} places <span>·</span> All source details are unverified</p>
-        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} onOpen={() => setSelectedPlace(place)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
+        {places.length ? <div className="place-grid">{places.map((place, index) => <PlaceCard key={place.id} place={place} priority={index < 3} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} onOpen={() => setSelectedPlace(place)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
       </div>
     </div>
   </section>
@@ -295,6 +270,7 @@ function MobileBottomNavigation({ active, onShowSaved, onShowPlaces }: { active:
     { id: "home", label: "Home", href: "#home", icon: "home" },
     { id: "itinerary", label: "Plan", href: "#itinerary", icon: "plan" },
     { id: "shortlist", label: "Explore", href: "#shortlist", icon: "explore" },
+    { id: "food", label: "Food", href: "#food", icon: "food" },
   ];
   return <nav className="mobile-bottom-nav" aria-label="Main navigation">
     {items.map((item) => <a key={item.id} className={active === item.id ? "mobile-nav-item active" : "mobile-nav-item"} href={item.href} aria-current={active === item.id ? "page" : undefined} onClick={item.id === "shortlist" ? onShowPlaces : undefined}>
@@ -312,6 +288,7 @@ function MobileNavIcon({ name }: { name: string }) {
   if (name === "home") icon = <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" {...shared} /></>;
   else if (name === "plan") icon = <><rect x="3" y="5" width="18" height="16" rx="2" {...shared} /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" {...shared} /></>;
   else if (name === "explore") icon = <><circle cx="10.8" cy="10.8" r="7.4" {...shared} /><path d="m16.4 16.4 4.2 4.2M10.8 7.5v6.6m-3.3-3.3h6.6" {...shared} /></>;
+  else if (name === "food") icon = <><path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M17 3v18m0-18c-2 2-3 5-3 8h3" {...shared} /></>;
   else icon = <><path d="M20.8 8.8c0 4.7-8.8 10-8.8 10S3.2 13.5 3.2 8.8A4.3 4.3 0 0 1 12 6.7a4.3 4.3 0 0 1 8.8 2.1Z" {...shared} /></>;
   return <svg className="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>;
 }
@@ -379,8 +356,8 @@ function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggle
   </dialog>;
 }
 
-function PlaceCard({ place, saved, onToggleSaved, onOpen }: { place: Place; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
+function PlaceCard({ place, priority, saved, onToggleSaved, onOpen }: { place: Place; priority: boolean; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
   return <Card as="article" className="photo-place-card">
-    <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
+    <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} priority={priority} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
   </Card>;
 }

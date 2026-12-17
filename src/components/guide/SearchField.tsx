@@ -8,8 +8,10 @@ export function SearchField({ query, onChange }: { query: string; onChange: (val
 
   return (
     <div className="search-field">
-      <label className="sr-only">{t("shortlist.search.label")}</label>
+      <label className="sr-only" htmlFor="guide-search">{t("shortlist.search.label")}</label>
       <Input
+        id="guide-search"
+        name="q"
         type="search"
         value={query}
         onChange={(event) => onChange(event.target.value)}

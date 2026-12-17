@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import data from "@/data/hyderabad.json";
 import { PlaceExplorer } from "@/components/place-explorer";
+import { FoodExplorer } from "@/components/food-explorer";
 import { LocalTripBuilder } from "@/components/local-trip-builder";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -120,7 +121,7 @@ export function TravelExperience() {
 
   return <>
     <section className="trip-workspace" id="itinerary" aria-labelledby="trip-title">
-      <header className="trip-header"><div><p className="eyebrow">YOUR TRIP WORKSPACE</p><h2 id="trip-title">A few good days in Hyderabad.</h2><p>Build a day-by-day plan from the places list. Your itinerary stays on this device.</p></div><div className="trip-actions"><label>First day <Input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label><label>Trip length <NativeSelect value={dayCount} onChange={(event) => { setDayCount(Number(event.target.value)); setActiveDay((day) => Math.min(day, Number(event.target.value))); }}><option value={1}>1 day</option><option value={2}>2 days</option><option value={3}>3 days</option><option value={4}>4 days</option><option value={5}>5 days</option><option value={6}>6 days</option><option value={7}>7 days</option></NativeSelect></label><Button variant="outline" className="print-trip" onClick={() => window.print()}>Print plan</Button></div></header>
+      <header className="trip-header"><div><p className="eyebrow">YOUR TRIP WORKSPACE</p><h2 id="trip-title">A few good days in Hyderabad.</h2><p>Build a day-by-day plan from the places list. Your itinerary stays on this device.</p></div><div className="trip-actions"><label htmlFor="trip-start-date">First day <Input id="trip-start-date" name="startDate" type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label><label htmlFor="trip-length">Trip length <NativeSelect id="trip-length" name="dayCount" value={dayCount} onChange={(event) => { setDayCount(Number(event.target.value)); setActiveDay((day) => Math.min(day, Number(event.target.value))); }}><option value={1}>1 day</option><option value={2}>2 days</option><option value={3}>3 days</option><option value={4}>4 days</option><option value={5}>5 days</option><option value={6}>6 days</option><option value={7}>7 days</option></NativeSelect></label><Button variant="outline" className="print-trip" onClick={() => window.print()}>Print plan</Button></div></header>
       <div className="trip-panes">
         <aside className="trip-rail" aria-label="Trip days"><p className="rail-label">YOUR DAYS</p><Tabs className="day-tabs" value={String(activeDay)} onValueChange={(value) => { setActiveDay(Number(value)); setMessage(""); }}><TabsList aria-label="Choose a trip day">{Array.from({ length: dayCount }, (_, index) => index + 1).map((day) => <TabsTrigger key={day} value={String(day)} className="day-nav" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const placeId = event.dataTransfer.getData("text/plain"); if (placeId) moveStop(placeId, day); }}><span className="day-nav-number">{String(day).padStart(2, "0")}</span><span className="day-nav-copy">Day {day}<small>{dateForDay(startDate, day).toLocaleDateString("en", { month: "short", day: "numeric" })}</small></span><span className="day-nav-count">{stops.filter((stop) => stop.day === day).length}</span></TabsTrigger>)}</TabsList></Tabs><div className="rail-footer"><span className="rail-label">SAVED PLACES</span><a href="#shortlist">Open saved list</a></div></aside>
 
@@ -153,5 +154,6 @@ export function TravelExperience() {
     <div className="discovery-heading"><div><p className="eyebrow">DISCOVERY</p><h2>Choose places for Day {activeDay}.</h2></div><p>Use the guide filters or search, then add a stop to the active day.</p></div>
     <LocalTripBuilder activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} activeDayStopCount={activeStops.length} onAddToTrip={addToTrip} />
     <PlaceExplorer activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} onAddToTrip={addToTrip} />
+    <FoodExplorer />
   </>;
 }

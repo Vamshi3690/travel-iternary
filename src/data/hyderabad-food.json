@@ -1,0 +1,1215 @@
+{
+  "spots": [
+    {
+      "id": "HYD_F001",
+      "name": "Nimrah Cafe & Bakery",
+      "spotType": "Bakery / Irani Cafe",
+      "personaFit": [
+        "Menu Seeker",
+        "Student Budget"
+      ],
+      "neighborhood": "Charminar",
+      "routingCluster": "Cluster_01_OldCity_Core",
+      "mealSlots": [
+        "Breakfast",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "04:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 90,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Irani Chai",
+        "Osmania Biscuit",
+        "Tie Biscuit",
+        "Fruit Biscuit"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Eggless Options"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "Street View",
+        "Bustling"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "1 min walk from Charminar arch"
+    },
+    {
+      "id": "HYD_F002",
+      "name": "Hotel Shadab",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Ghansi Bazaar",
+      "routingCluster": "Cluster_01_OldCity_Core",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "05:00 AM - 01:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 380,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Mutton Dum Biryani",
+        "Nihari Paya",
+        "Malai Kofta",
+        "Khubani Ka Meetha"
+      ],
+      "dietaryTags": [
+        "Halal",
+        "Non-Veg & Veg"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "Classic Dining",
+        "High Energy"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "5 min walk from Charminar / High Court"
+    },
+    {
+      "id": "HYD_F003",
+      "name": "Milan Juice Centre",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Shalibanda / Charminar",
+      "routingCluster": "Cluster_01_OldCity_Core",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Late Night"
+      ],
+      "openingHours": "11:00 AM - 02:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 130,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Mulberry Malai",
+        "Sitaphal Cream",
+        "Dry Fruit Shake"
+      ],
+      "dietaryTags": [
+        "Pure Veg"
+      ],
+      "vibeTags": [
+        "Street Side",
+        "Late Night",
+        "Local Favorite"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "4 min walk from Charminar south gate"
+    },
+    {
+      "id": "HYD_F004",
+      "name": "Hotel Nayaab",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker",
+        "Student Budget"
+      ],
+      "neighborhood": "Nayapul / Darulshifa",
+      "routingCluster": "Cluster_02_OldCity_Museums",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "05:00 AM - 12:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 260,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Bheja Fry",
+        "Nihari",
+        "Malai Paya",
+        "Kheema Roti"
+      ],
+      "dietaryTags": [
+        "Halal"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "Old School",
+        "Morning Rush"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "3 min walk from Salar Jung Museum"
+    },
+    {
+      "id": "HYD_F005",
+      "name": "Shah Ghouse Hotel & Restaurant",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Shah Ali Banda",
+      "routingCluster": "Cluster_01_OldCity_Core",
+      "mealSlots": [
+        "Lunch",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "11:30 AM - 02:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 350,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Special Mutton Biryani",
+        "Haleem (Seasonal)",
+        "Chicken 65",
+        "Double Ka Meetha"
+      ],
+      "dietaryTags": [
+        "Halal"
+      ],
+      "vibeTags": [
+        "Bustling",
+        "Late Night",
+        "Authentic"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "6 min drive from Chowmahalla Palace"
+    },
+    {
+      "id": "HYD_F006",
+      "name": "Adaa at Taj Falaknuma Palace",
+      "spotType": "Fine Dining",
+      "personaFit": [
+        "Menu Seeker",
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Falaknuma",
+      "routingCluster": "Cluster_03_Falaknuma_South",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "12:30 PM - 02:45 PM; 07:30 PM - 10:45 PM",
+      "closedDay": "None",
+      "averageCostForOne": 4500,
+      "budgetTier": "Premium ₹1200+",
+      "signatureDishes": [
+        "Pathar Ka Gosht",
+        "Kachchi Gosht Ki Biryani",
+        "Sheermal",
+        "Qubani Souffle"
+      ],
+      "dietaryTags": [
+        "Halal",
+        "Jain & Vegan on Request"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Royal Palace",
+        "Luxury"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "Inside Taj Falaknuma Palace (Reservation required)"
+    },
+    {
+      "id": "HYD_F007",
+      "name": "Taramati Baradari Dining",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Ibrahim Bagh",
+      "routingCluster": "Cluster_04_Golconda_Corridor",
+      "mealSlots": [
+        "Lunch",
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "11:00 AM - 10:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 550,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Deccani Platter",
+        "Dum Ka Murgh",
+        "Masala Chai"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "Open Air",
+        "Hill View"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "5 min drive from Golconda Fort"
+    },
+    {
+      "id": "HYD_F008",
+      "name": "Al-Saba Restaurant",
+      "spotType": "Student Hangout",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Tolichowki",
+      "routingCluster": "Cluster_04_Golconda_Corridor",
+      "mealSlots": [
+        "Lunch",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "12:00 PM - 01:30 AM",
+      "closedDay": "None",
+      "averageCostForOne": 220,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Chicken Mandi",
+        "Arabian Shawarma",
+        "Grilled Chicken"
+      ],
+      "dietaryTags": [
+        "Halal"
+      ],
+      "vibeTags": [
+        "Group Seating",
+        "Casual",
+        "Late Night"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "8 min drive from Qutub Shahi Tombs"
+    },
+    {
+      "id": "HYD_F009",
+      "name": "Waterfront",
+      "spotType": "Fine Dining",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Necklace Road",
+      "routingCluster": "Cluster_05_HussainSagar_Loop",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "12:00 PM - 11:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 1100,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Apollo Fish",
+        "Pan-Seared Seabass",
+        "Hyderabadi Biryani"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Lake View",
+        "Romantic"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "2 min walk from Jalavihar & Lake Front Park"
+    },
+    {
+      "id": "HYD_F010",
+      "name": "Eat Street / PVNR Marg Food Court",
+      "spotType": "Student Hangout",
+      "personaFit": [
+        "Student Budget",
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Necklace Road",
+      "routingCluster": "Cluster_05_HussainSagar_Loop",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "12:00 PM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 250,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Pav Bhaji",
+        "Tawa Pulao",
+        "Ice Cream Sundaes",
+        "Momos"
+      ],
+      "dietaryTags": [
+        "Pure Veg & Non-Veg Stalls"
+      ],
+      "vibeTags": [
+        "Lake View",
+        "Outdoor Courtyard",
+        "Breezy"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "Directly on Hussain Sagar loop"
+    },
+    {
+      "id": "HYD_F011",
+      "name": "Ram Ki Bandi",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Mozamjahi Market / Nampally",
+      "routingCluster": "Cluster_06_Nampally_Abids",
+      "mealSlots": [
+        "Breakfast",
+        "Late Night"
+      ],
+      "openingHours": "03:00 AM - 08:30 AM",
+      "closedDay": "None",
+      "averageCostForOne": 110,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Cheese Masala Dosa",
+        "Paneer Dosa",
+        "Upma Dosa",
+        "Butter Idli"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Jain Options"
+      ],
+      "vibeTags": [
+        "Street Side",
+        "Iconic Midnight/Dawn",
+        "High Energy"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "1 min walk from Mozamjahi Market"
+    },
+    {
+      "id": "HYD_F012",
+      "name": "Famous Ice Cream",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Mozamjahi Market",
+      "routingCluster": "Cluster_06_Nampally_Abids",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "11:00 AM - 12:30 AM",
+      "closedDay": "None",
+      "averageCostForOne": 95,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Hand-Churned Sitaphal Ice Cream",
+        "Chikoo",
+        "Mango",
+        "Mixed Fruit"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Eggless"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "1950s Nostalgia",
+        "Quick Stop"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "Inside Mozamjahi Market arcade"
+    },
+    {
+      "id": "HYD_F013",
+      "name": "Gokul Chat",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Koti",
+      "routingCluster": "Cluster_06_Nampally_Abids",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "11:00 AM - 10:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 100,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Samosa Ragada",
+        "Dahi Puri",
+        "Kaju Chaat",
+        "Pav Bhaji"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Jain Options"
+      ],
+      "vibeTags": [
+        "Student Crowd",
+        "Bustling",
+        "Quick Bite"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "4 min walk from Koti Sultan Bazaar"
+    },
+    {
+      "id": "HYD_F014",
+      "name": "Pragathi Tiffins",
+      "spotType": "Student Hangout",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Hanuman Tekdi / Koti",
+      "routingCluster": "Cluster_06_Nampally_Abids",
+      "mealSlots": [
+        "Breakfast",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "07:00 AM - 11:30 AM; 04:30 PM - 09:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 80,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Ghee Karam Idli",
+        "Masala Dosa",
+        "Wada",
+        "Filter Coffee"
+      ],
+      "dietaryTags": [
+        "Pure Veg"
+      ],
+      "vibeTags": [
+        "Student Crowd",
+        "Standing Tables",
+        "Fast Service"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "5 min walk from Abids / ISKCON Temple"
+    },
+    {
+      "id": "HYD_F015",
+      "name": "Govinda's at ISKCON",
+      "spotType": "Student Hangout",
+      "personaFit": [
+        "Menu Seeker",
+        "Student Budget"
+      ],
+      "neighborhood": "Abids",
+      "routingCluster": "Cluster_06_Nampally_Abids",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "12:00 PM - 03:30 PM; 07:00 PM - 10:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 280,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Sattvic Thali",
+        "Paneer Tikka",
+        "Dal Khichdi",
+        "Gulab Jamun"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Jain Friendly",
+        "No Onion No Garlic"
+      ],
+      "vibeTags": [
+        "Peaceful",
+        "Temple Complex",
+        "Family Friendly"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "Inside ISKCON Abids premises"
+    },
+    {
+      "id": "HYD_F016",
+      "name": "Roastery Coffee House",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Banjara Hills Road 14",
+      "routingCluster": "Cluster_07_Banjara_Jubilee",
+      "mealSlots": [
+        "Breakfast",
+        "Brunch",
+        "Lunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "08:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 550,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Cranberry Coffee",
+        "Cascara Cold Brew",
+        "Peri Peri Chicken Wings",
+        "Margherita Pizza"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg",
+        "Vegan Milk Options"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Outdoor Courtyard",
+        "Greenery",
+        "Work-Friendly"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "4 min drive from KBR National Park"
+    },
+    {
+      "id": "HYD_F017",
+      "name": "Autumn Leaf Cafe",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Jubilee Hills Road 41",
+      "routingCluster": "Cluster_07_Banjara_Jubilee",
+      "mealSlots": [
+        "Breakfast",
+        "Brunch",
+        "Lunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "09:00 AM - 10:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 600,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Classic Pancakes",
+        "Spaghetti Aglio e Olio",
+        "Vietnamese Cold Coffee"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Lush Garden",
+        "Boho Bungalow",
+        "Quiet/Study"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "3 min walk from Sri Peddamma Thalli Temple"
+    },
+    {
+      "id": "HYD_F018",
+      "name": "Concu",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Jubilee Hills Road 21",
+      "routingCluster": "Cluster_07_Banjara_Jubilee",
+      "mealSlots": [
+        "Breakfast",
+        "Brunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "09:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 650,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Philadelphia Cheesecake",
+        "Almond Croissant",
+        "Hot Chocolate",
+        "Egg Benedict"
+      ],
+      "dietaryTags": [
+        "Eggless Options",
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "European Patisserie",
+        "Minimalist"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "5 min drive from Lotus Pond"
+    },
+    {
+      "id": "HYD_F019",
+      "name": "True Black Speciality Coffee",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Jubilee Hills Road 45",
+      "routingCluster": "Cluster_07_Banjara_Jubilee",
+      "mealSlots": [
+        "Breakfast",
+        "Brunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "07:30 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 480,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Iced Spanish Latte",
+        "Avocado Sourdough Toast",
+        "Pour-Over Specialty Coffee"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg",
+        "Oat/Almond Milk"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Minimalist",
+        "Architectural",
+        "Work-Friendly"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "6 min drive from Durgam Cheruvu Cable Bridge"
+    },
+    {
+      "id": "HYD_F020",
+      "name": "Chutneys",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Banjara Hills Road 3",
+      "routingCluster": "Cluster_07_Banjara_Jubilee",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "07:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 350,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Guntur Idli",
+        "MLA Pesarattu",
+        "Steam Dosa with 6 Chutneys",
+        "Filter Coffee"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Jain Options"
+      ],
+      "vibeTags": [
+        "Family Dining",
+        "Classic South Indian",
+        "Clean"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "4 min drive from Jagannath Temple / Hare Krishna Golden Temple"
+    },
+    {
+      "id": "HYD_F021",
+      "name": "The Hole In The Wall Cafe",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Jubilee Hills / Madhapur Border",
+      "routingCluster": "Cluster_08_Madhapur_HITEC",
+      "mealSlots": [
+        "Breakfast",
+        "Brunch",
+        "Lunch"
+      ],
+      "openingHours": "08:00 AM - 09:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 450,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "All-Day English Breakfast",
+        "Belgian Waffles",
+        "Mac & Cheese",
+        "Cold Coffee"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Brick Walls",
+        "Cozy",
+        "Brunch Spot"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "5 min drive from Durgam Cheruvu Lake Front Park"
+    },
+    {
+      "id": "HYD_F022",
+      "name": "Cafe Niloufer",
+      "spotType": "Bakery / Irani Cafe",
+      "personaFit": [
+        "Menu Seeker",
+        "Student Budget"
+      ],
+      "neighborhood": "HITEC City / Lakdikapul",
+      "routingCluster": "Cluster_08_Madhapur_HITEC",
+      "mealSlots": [
+        "Breakfast",
+        "Evening Chai/Snacks",
+        "Late Night"
+      ],
+      "openingHours": "05:00 AM - 12:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 180,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Malai Bun",
+        "Niloufer Special Chai",
+        "Osmania Biscuits",
+        "Cream Roll"
+      ],
+      "dietaryTags": [
+        "Pure Veg"
+      ],
+      "vibeTags": [
+        "Iconic Brand",
+        "Bustling",
+        "Quick Refuel"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "5 min drive from Shilparamam"
+    },
+    {
+      "id": "HYD_F023",
+      "name": "DLF Street Food Lane (Gachibowli)",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget"
+      ],
+      "neighborhood": "Gachibowli / HITEC City",
+      "routingCluster": "Cluster_08_Madhapur_HITEC",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "05:00 PM - 02:30 AM",
+      "closedDay": "None",
+      "averageCostForOne": 140,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Double Egg Maggi",
+        "Tandoori Momos",
+        "Chicken Shawarma",
+        "Thick Shakes"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg Stalls"
+      ],
+      "vibeTags": [
+        "Student Crowd",
+        "Late Night",
+        "Neon Street Energy"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "8 min drive from Botanical Garden Kondapur"
+    },
+    {
+      "id": "HYD_F024",
+      "name": "Theory Cafe & Dessert Bar",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Jubilee Hills / Madhapur",
+      "routingCluster": "Cluster_08_Madhapur_HITEC",
+      "mealSlots": [
+        "Brunch",
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "11:00 AM - 11:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 700,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "San Sebastian Cheesecake",
+        "Truffle Fries",
+        "Artisanal Gelato"
+      ],
+      "dietaryTags": [
+        "Eggless Desserts Available"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Pastel Interiors",
+        "Golden Hour Spot"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "6 min drive from Durgam Cheruvu"
+    },
+    {
+      "id": "HYD_F025",
+      "name": "Paradise Biryani (Flagship)",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Secunderabad",
+      "routingCluster": "Cluster_09_Secunderabad_North",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "11:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 450,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Royal Chicken Dum Biryani",
+        "Nizami Mutton Biryani",
+        "Qubani Ka Meetha"
+      ],
+      "dietaryTags": [
+        "Halal",
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Historic Landmark",
+        "Large Dining Hall"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "6 min drive from St. Mary's Basilica & Spanish Mosque"
+    },
+    {
+      "id": "HYD_F026",
+      "name": "Alpha Hotel",
+      "spotType": "Bakery / Irani Cafe",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Secunderabad Station",
+      "routingCluster": "Cluster_09_Secunderabad_North",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "05:00 AM - 11:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 150,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Irani Chai",
+        "Keema Samosa",
+        "Mutton Biryani",
+        "Osmania Biscuit"
+      ],
+      "dietaryTags": [
+        "Halal",
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Heritage",
+        "Commuter Hub",
+        "Budget Friendly"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "Opposite Secunderabad Railway Station"
+    },
+    {
+      "id": "HYD_F027",
+      "name": "Bawarchi Restaurant",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker",
+        "Student Budget"
+      ],
+      "neighborhood": "RTC X Roads / Musheerabad",
+      "routingCluster": "Cluster_10_Central_Student_Hub",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "11:30 AM - 11:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 320,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Mutton Dum Biryani",
+        "Chicken Fry Piece Biryani",
+        "Tandoori Chicken"
+      ],
+      "dietaryTags": [
+        "Halal",
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Bustling",
+        "Generous Portions",
+        "Value for Money"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "8 min drive from Hussain Sagar / Tank Bund"
+    },
+    {
+      "id": "HYD_F028",
+      "name": "Minerva Coffee Shop",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Himayatnagar",
+      "routingCluster": "Cluster_10_Central_Student_Hub",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Evening Chai/Snacks",
+        "Dinner"
+      ],
+      "openingHours": "07:00 AM - 11:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 280,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Rava Dosa",
+        "Upma Pesarattu",
+        "South Indian Thali",
+        "Filter Kaapi"
+      ],
+      "dietaryTags": [
+        "Pure Veg"
+      ],
+      "vibeTags": [
+        "Classic Family Spot",
+        "Fast Service"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "6 min drive from Birla Mandir & Lumbini Park"
+    },
+    {
+      "id": "HYD_F029",
+      "name": "Sindhi Colony Food Street",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "PG Road / Secunderabad",
+      "routingCluster": "Cluster_09_Secunderabad_North",
+      "mealSlots": [
+        "Evening Chai/Snacks",
+        "Dinner",
+        "Late Night"
+      ],
+      "openingHours": "04:00 PM - 12:00 AM",
+      "closedDay": "None",
+      "averageCostForOne": 140,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Dimsum Momos",
+        "Chole Bhature",
+        "Dabeli",
+        "Kulfi Falooda"
+      ],
+      "dietaryTags": [
+        "Pure Veg & Jain Dominant"
+      ],
+      "vibeTags": [
+        "Student Crowd",
+        "Walkable Food Lane",
+        "Lively"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "5 min drive from Sanjeevaiah Park"
+    },
+    {
+      "id": "HYD_F030",
+      "name": "Fisherman's Wharf",
+      "spotType": "Aesthetic Cafe",
+      "personaFit": [
+        "Aesthetic Cafe",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Financial District / Gandipet",
+      "routingCluster": "Cluster_11_OsmanSagar_West",
+      "mealSlots": [
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "12:00 PM - 11:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 1200,
+      "budgetTier": "Premium ₹1200+",
+      "signatureDishes": [
+        "Goan Fish Curry",
+        "Crab Xec Xec",
+        "Prawn Balchao",
+        "Bebinca"
+      ],
+      "dietaryTags": [
+        "Seafood",
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Photogenic",
+        "Goan Shack Decor",
+        "Live Music",
+        "Outdoor Courtyard"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "10 min drive from Osman Sagar (Gandipet)"
+    },
+    {
+      "id": "HYD_F031",
+      "name": "Chilkur Temple Tiffin & Corn Stalls",
+      "spotType": "Street Food / Bandi",
+      "personaFit": [
+        "Student Budget"
+      ],
+      "neighborhood": "Chilkur",
+      "routingCluster": "Cluster_11_OsmanSagar_West",
+      "mealSlots": [
+        "Breakfast",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "06:00 AM - 08:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 70,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Roasted Masala Bhutta (Corn)",
+        "Pulihora",
+        "Millet Idli"
+      ],
+      "dietaryTags": [
+        "Pure Veg"
+      ],
+      "vibeTags": [
+        "Rustic",
+        "Temple Road",
+        "Pocket Friendly"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "Directly outside Chilkur Balaji Temple & Mrugavani Park"
+    },
+    {
+      "id": "HYD_F032",
+      "name": "Hollywood Restaurant (Ramoji Film City)",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Menu Seeker"
+      ],
+      "neighborhood": "Abdullapurmet",
+      "routingCluster": "Cluster_12_Ramoji_East",
+      "mealSlots": [
+        "Lunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "11:30 AM - 05:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 550,
+      "budgetTier": "Mid-Range ₹500–₹1200",
+      "signatureDishes": [
+        "Multi-Cuisine Buffet",
+        "Hyderabadi Biryani",
+        "South Indian Meals"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg",
+        "Jain Options"
+      ],
+      "vibeTags": [
+        "Theme Park Dining",
+        "Family Friendly"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "Inside Ramoji Film City complex"
+    },
+    {
+      "id": "HYD_F033",
+      "name": "Haritha Restaurant (Ananthagiri Hills)",
+      "spotType": "Student Hangout",
+      "personaFit": [
+        "Student Budget",
+        "Aesthetic Cafe"
+      ],
+      "neighborhood": "Vikarabad",
+      "routingCluster": "Cluster_14_Ananthagiri_DayTrip",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Evening Chai/Snacks"
+      ],
+      "openingHours": "08:00 AM - 09:00 PM",
+      "closedDay": "None",
+      "averageCostForOne": 240,
+      "budgetTier": "Casual ₹150–₹500",
+      "signatureDishes": [
+        "Telangana Chicken Curry",
+        "Jowar Roti",
+        "Ginger Tea"
+      ],
+      "dietaryTags": [
+        "Veg & Non-Veg"
+      ],
+      "vibeTags": [
+        "Forest View",
+        "Hilltop Breeze",
+        "Roadtrip Pitstop"
+      ],
+      "instagramWorthy": true,
+      "detourNote": "2 min walk from Ananthagiri Viewpoint"
+    },
+    {
+      "id": "HYD_F034",
+      "name": "Yadadri Temple Prasadam & Annadanam",
+      "spotType": "Iconic Heritage Eatery",
+      "personaFit": [
+        "Student Budget",
+        "Menu Seeker"
+      ],
+      "neighborhood": "Yadagirigutta",
+      "routingCluster": "Cluster_15_Yadadri_Bhongir_DayTrip",
+      "mealSlots": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "openingHours": "07:00 AM - 08:30 PM",
+      "closedDay": "None",
+      "averageCostForOne": 50,
+      "budgetTier": "Student/Street <₹150",
+      "signatureDishes": [
+        "Tirupati-style Laddu",
+        "Pulihora (Tamarind Rice)",
+        "Sakkarai Pongal"
+      ],
+      "dietaryTags": [
+        "Pure Veg",
+        "Sattvic"
+      ],
+      "vibeTags": [
+        "Spiritual",
+        "Heritage Architecture"
+      ],
+      "instagramWorthy": false,
+      "detourNote": "Inside Yadadri Hill Temple complex"
+    }
+  ]
+}

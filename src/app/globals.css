@@ -220,7 +220,7 @@ body,.trip-workspace,.site-header,.photo-place-card,.guide-note,.trip-rail,.time
 .mobile-bottom-nav{display:none}
 @media(max-width:767px){
   main{padding-bottom:90px}
-  .mobile-bottom-nav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border-hairline);background:color-mix(in srgb,var(--bg-surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-bottom-nav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border-hairline);background:color-mix(in srgb,var(--bg-surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .mobile-nav-item{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:var(--text-muted);font:500 10px/1.2 Inter,Manrope,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .mobile-nav-item.active{background:color-mix(in srgb,var(--accent-primary) 11%,var(--bg-surface));color:var(--accent-primary)}
   .mobile-nav-item:focus-visible{outline:2px solid var(--accent-primary);outline-offset:1px}
@@ -242,10 +242,16 @@ body,.trip-workspace,.site-header,.photo-place-card,.guide-note,.trip-rail,.time
 .place-dialog-actions{position:sticky;bottom:0;background:var(--bg-surface)}
 @media(max-width:767px){
   main{min-width:0}
-  .place-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .photo-place-card .place-visual{max-height:min(92vw,420px);aspect-ratio:1.1;min-height:0}
-  .photo-place-card .place-visual-copy{padding:22px 17px 20px}
-  .photo-place-card .place-visual-copy h3{font-size:clamp(27px,8vw,34px)}
+  .place-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .photo-place-card{padding:8px;border-radius:16px}
+  .photo-place-card .place-visual{max-height:none;aspect-ratio:1.08;min-height:0;border-radius:10px}
+  .photo-place-card .place-mark{top:10px;left:10px;width:48px;height:48px;font-size:24px}
+  .photo-place-card .place-mark svg{width:28px;height:28px}
+  .photo-place-card .card-top>[data-slot="card-action"]{top:10px;right:10px}
+  .photo-place-card .save-place{width:36px;height:36px;min-height:36px;font-size:16px}
+  .photo-place-card .place-visual-copy{padding:12px 10px 13px}
+  .photo-place-card .place-visual-copy h3{max-width:100%;font-size:clamp(16px,5vw,24px);line-height:1.08}
+  .photo-place-card .photo-credit{right:7px;bottom:6px;font-size:7px}
   .controls{width:100%;min-width:0}
   .search{min-width:0}
   .trip-actions label{min-width:0}
@@ -258,7 +264,90 @@ body,.trip-workspace,.site-header,.photo-place-card,.guide-note,.trip-rail,.time
   .place-dialog-actions{justify-content:stretch}
   .place-dialog-actions .ui-button{flex:1;min-width:0;padding-inline:9px}
 }
+@media(max-width:360px){
+  .place-grid{gap:8px}
+  .photo-place-card{padding:6px}
+  .photo-place-card .place-mark{top:8px;left:8px;width:40px;height:40px}
+  .photo-place-card .place-mark svg{width:23px;height:23px}
+  .photo-place-card .card-top>[data-slot="card-action"]{top:8px;right:8px}
+  .photo-place-card .save-place{width:32px;height:32px;min-height:32px}
+  .photo-place-card .place-visual-copy{padding:10px 8px 11px}
+  .photo-place-card .place-visual-copy h3{font-size:16px}
+}
 .brand-mark{color:var(--paper)}
+
+/* Food guide cards share the field guide's warm surfaces and photo-first tiles. */
+.food-section{scroll-margin-top:22px;margin:58px 0 44px;padding-top:34px;border-top:1px solid var(--border)}
+.food-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.food-section-heading .eyebrow{margin-bottom:8px;color:var(--brown)}
+.food-section-heading h2{margin:0;font:500 clamp(31px,5vw,42px)/1.1 "Playfair Display",serif;letter-spacing:-.025em}
+.food-section-heading>div>p:last-child{max-width:560px;margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.food-tools{display:grid;gap:13px;margin:23px 0 12px}
+.food-search{width:100%;height:46px}
+.food-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+.food-filter-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none;scroll-snap-type:x proximity}
+.food-filter-row::-webkit-scrollbar{display:none}
+.food-filter.ui-button{flex:none;min-height:36px;padding:0 13px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:11px;scroll-snap-align:start}
+.food-filter.ui-button.active{border-color:var(--red);background:var(--red);color:white}
+.food-filter.ui-button span{opacity:.8}
+.food-result-line{margin:5px 0 15px;color:var(--muted);font-size:10px}
+.food-result-line strong{color:var(--ink)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.food-card{min-width:0;overflow:hidden;padding:9px;border:1px solid var(--border);border-radius:17px;background:var(--card);box-shadow:var(--shadow)}
+.food-visual{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;overflow:hidden;aspect-ratio:1.12;border-radius:11px;background:linear-gradient(145deg,#633a28,#bd6849 55%,#e6b075)}
+.food-visual::after{position:absolute;z-index:0;inset:0;background:linear-gradient(0deg,#0d0c0ce8 0%,#0d0c0c62 40%,#0d0c0c08 78%);content:""}
+.food-visual-aesthetic{background:linear-gradient(145deg,#493143,#a45b70 54%,#edba91)}
+.food-photo-layer{position:absolute;z-index:-1;inset:0}
+.food-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .3s ease,transform .5s ease}
+.food-photo.loaded{opacity:1;transform:scale(1)}
+.food-mark{position:absolute;z-index:1;top:13px;left:13px;display:grid;place-items:center;width:51px;height:51px;border:2px solid #ffffffa8;border-radius:50%;background:#17151d9c;color:white;box-shadow:0 2px 12px #0003;backdrop-filter:blur(5px)}
+.food-mark svg{width:29px;height:29px}
+.food-kind{position:absolute;z-index:1;top:15px;right:12px;max-width:calc(100% - 80px);overflow:hidden;padding:7px 9px;border:1px solid #ffffff68;border-radius:999px;background:#17151d99;color:#fff;font:8px "IBM Plex Mono",monospace;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(5px)}
+.food-visual-copy{position:relative;z-index:1;width:100%;padding:13px 14px 15px;color:#fff;pointer-events:none}
+.food-visual-copy h3{margin:0;max-width:100%;font:500 clamp(20px,2.3vw,29px)/1.08 "Playfair Display",serif;letter-spacing:-.02em;text-shadow:0 1px 12px #0008;overflow-wrap:anywhere}
+.food-card-open{position:absolute;z-index:2;inset:0;width:100%;height:100%;border:0;border-radius:11px;background:transparent;cursor:pointer}
+.food-card-open:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.food-photo-credit{position:absolute;z-index:4;right:8px;bottom:7px;color:#ffffffe8;font:7px "IBM Plex Mono",monospace;text-shadow:0 1px 5px #000}
+.food-card-info{padding:12px 5px 5px}
+.food-card-cost{display:flex;align-items:baseline;gap:6px}
+.food-card-cost strong{color:var(--ink);font:600 17px "IBM Plex Mono",monospace}
+.food-card-cost span{color:var(--muted);font-size:9px}
+.food-budget{display:inline-flex;max-width:100%;margin-top:6px;padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--brown) 12%,var(--card));color:var(--brown);font:9px "IBM Plex Mono",monospace}
+.food-budget.student{background:#dcfce7;color:#15803d}
+:root[data-theme="dark"] .food-budget.student{background:#1d352b;color:#a8e2bd}
+.food-card-dishes{margin-top:10px;padding:8px 9px;border-radius:8px;background:color-mix(in srgb,var(--paper) 82%,var(--card))}
+.food-card-dishes>span{color:var(--muted);font:8px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.food-card-dishes p{display:-webkit-box;overflow:hidden;margin:5px 0 0;color:var(--ink);font-size:10px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.food-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:9px}
+.food-card-bottom>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.food-card-bottom button{flex:none;padding:4px 0;border:0;background:transparent;color:var(--brown);font-size:10px;font-weight:700;cursor:pointer}
+.food-dialog{width:min(610px,calc(100% - 28px));max-height:min(88dvh,850px);padding:0;overflow:auto;border:1px solid var(--border);border-radius:19px;background:var(--card);color:var(--ink);box-shadow:0 28px 80px #0005}
+.food-dialog::backdrop{background:#0d0c0c99;backdrop-filter:blur(3px)}
+.food-dialog-header{position:relative;display:flex;justify-content:space-between;gap:16px;padding:26px 26px 21px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,color-mix(in srgb,var(--red) 11%,var(--card)),var(--card))}
+.food-dialog-header .eyebrow{margin:0 0 7px;color:var(--brown);font-size:9px}
+.food-dialog-header h2{margin:0;font:500 clamp(25px,5vw,34px)/1.1 "Playfair Display",serif}
+.food-dialog-header>div>p:last-child{margin:8px 0 0;color:var(--muted);font-size:11px}
+.food-dialog-close{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--ink);font-size:23px;cursor:pointer}
+.food-dialog-body{padding:20px 26px 8px}
+.food-dialog-price{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:17px;border-bottom:1px solid var(--border)}
+.food-dialog-price strong{color:var(--brown);font:600 21px "IBM Plex Mono",monospace}
+.food-dialog-price span{color:var(--muted);font-size:11px}
+.food-dialog-price em{margin-left:auto;padding:6px 9px;border-radius:7px;background:color-mix(in srgb,var(--brown) 12%,var(--card));color:var(--brown);font:9px "IBM Plex Mono",monospace;font-style:normal}
+.food-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:17px 0 0}
+.food-facts>div{min-width:0}
+.food-facts dt,.food-detail-block h3{margin:0 0 5px;color:var(--muted);font:9px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.food-facts dd{margin:0;color:var(--ink);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.food-detail-block{margin-top:18px}
+.food-tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.food-detail-tag{padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--paper);color:var(--ink);font-size:10px;line-height:1.3}
+.food-detail-tag.vibe{color:var(--brown)}
+.food-detour-note{margin:19px 0 0;padding:11px 12px;border-radius:9px;background:color-mix(in srgb,var(--red) 8%,var(--card));color:var(--ink);font-size:11px;line-height:1.6}
+.food-detour-note strong{color:var(--brown)}
+.food-source-note{margin:13px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+.food-dialog-actions{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 26px 18px;border-top:1px solid var(--border);background:var(--card)}
+.food-map-link{align-self:center;color:var(--brown);font-size:11px;font-weight:700}
+@media(max-width:767px){.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.food-card{padding:7px;border-radius:15px}.food-visual{aspect-ratio:1.03;border-radius:10px}.food-mark{top:9px;left:9px;width:43px;height:43px}.food-mark svg{width:25px;height:25px}.food-kind{top:11px;right:8px;max-width:calc(100% - 67px);padding:6px 7px;font-size:7px}.food-visual-copy{padding:11px 9px 13px}.food-visual-copy h3{font-size:clamp(17px,5vw,23px)}.food-card-info{padding:10px 3px 4px}.food-budget{font-size:8px}.food-card-dishes{padding:7px}.food-card-dishes p{font-size:9px}.food-dialog-header{padding:20px 18px 17px}.food-dialog-body{padding:16px 18px 6px}.food-dialog-actions{padding:12px 18px 16px}}
+@media(max-width:380px){.food-section-heading{align-items:flex-start;flex-direction:column;gap:11px}.food-grid{gap:8px}.food-card{padding:6px}.food-mark{width:38px;height:38px}.food-mark svg{width:22px;height:22px}.food-kind{font-size:6px}.food-visual-copy h3{font-size:16px}.food-card-cost strong{font-size:15px}.food-card-cost span{font-size:8px}.food-card-dishes p{font-size:8px}.food-facts{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== GUIDE PAGE — reference design ===== */
 .guide-header{
