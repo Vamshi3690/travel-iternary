@@ -5,7 +5,7 @@ import Image from "next/image";
 import data from "@/data/hyderabad.json";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardAction, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 
@@ -111,7 +111,7 @@ function findCommonsPhoto(placeName: string) {
   return request;
 }
 
-function PlacePhoto({ place }: { place: Place }) {
+function PlacePhoto({ place, onOpen }: { place: Place; onOpen: () => void }) {
   const visualRef = useRef<HTMLDivElement>(null);
   const [photo, setPhoto] = useState<CommonsPhoto | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -144,8 +144,9 @@ function PlacePhoto({ place }: { place: Place }) {
       <Image className={loaded ? "place-photo loaded" : "place-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
       <a className="photo-credit" href={photo.page} target="_blank" rel="noreferrer" aria-label={`View photo source and license for ${place.name}`}>Photo source ↗</a>
     </>}
-    <span className="place-mark"><PlaceIcon placeId={place.id} /></span>
-    <div className="place-visual-copy"><span>{place.category}</span><h3>{place.name}</h3></div>
+    <span className="place-mark" aria-hidden="true"><PlaceIcon placeId={place.id} /></span>
+    <div className="place-visual-copy"><h3>{place.name}</h3></div>
+    <button type="button" className="place-card-open" aria-label={`View full details for ${place.name}`} onClick={onOpen} />
   </div>;
 }
 
@@ -156,6 +157,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState("curated");
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [activeNavigation, setActiveNavigation] = useState("home");
   const [storageReady, setStorageReady] = useState(false);
   const categories = useMemo(() => Array.from(new Set(data.places.map((place) => place.category))), []);
@@ -279,10 +281,11 @@ export function PlaceExplorer({ activeDay, tripStopIds, onAddToTrip }: PlaceExpl
           {categories.map((item) => <Button key={item} variant="outline" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></Button>)}
         </div></div>
         <p className="result-line" aria-live="polite">Showing <strong>{places.length}</strong> of {data.places.length} places <span>·</span> All source details are unverified</p>
-        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} inTrip={tripStopIds.includes(place.id)} activeDay={activeDay} onToggleSaved={() => toggleSaved(place.id)} onAddToTrip={() => onAddToTrip(place.id, activeDay)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
+        {places.length ? <div className="place-grid">{places.map((place) => <PlaceCard key={place.id} place={place} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} onOpen={() => setSelectedPlace(place)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
       </div>
     </div>
   </section>
+  <PlaceDetailsDialog place={selectedPlace} activeDay={activeDay} saved={selectedPlace ? savedIds.includes(selectedPlace.id) : false} inTrip={selectedPlace ? tripStopIds.includes(selectedPlace.id) : false} onClose={() => setSelectedPlace(null)} onToggleSaved={() => { if (selectedPlace) toggleSaved(selectedPlace.id); }} onAddToTrip={() => { if (selectedPlace) onAddToTrip(selectedPlace.id, activeDay); }} />
   <MobileBottomNavigation active={activeNavigation} onShowSaved={showSavedPlaces} onShowPlaces={showAllPlaces} />
   </>;
 }
@@ -329,19 +332,55 @@ function SidebarLink({ icon, label, count, href }: { icon: string; label: string
   </a>;
 }
 
-function PlaceCard({ place, saved, inTrip, activeDay, onToggleSaved, onAddToTrip }: { place: Place; saved: boolean; inTrip: boolean; activeDay: number; onToggleSaved: () => void; onAddToTrip: () => void }) {
+function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggleSaved, onAddToTrip }: {
+  place: Place | null;
+  activeDay: number;
+  saved: boolean;
+  inTrip: boolean;
+  onClose: () => void;
+  onToggleSaved: () => void;
+  onAddToTrip: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (place && !dialog.open) dialog.showModal();
+    else if (!place && dialog.open) dialog.close();
+  }, [place]);
+
+  return <dialog ref={dialogRef} className="place-details-dialog" aria-labelledby={place ? `place-title-${place.id}` : undefined} onClose={onClose} onCancel={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    {place && <div className="place-dialog-content">
+      <header className={`place-dialog-banner cat-visual-${categoryTone(place.category)}`}>
+        <span className="place-dialog-mark" aria-hidden="true"><PlaceIcon placeId={place.id} /></span>
+        <div className="place-dialog-title"><Badge variant="secondary" className={`category cat-${categoryTone(place.category)}`}>{place.category}</Badge><h2 id={`place-title-${place.id}`}>{place.name}</h2><p>{place.neighborhood || "Hyderabad"} <span aria-hidden="true">·</span> {place.cluster}</p></div>
+        <Button variant="outline" className="place-dialog-close" aria-label="Close place details" onClick={onClose}>×</Button>
+      </header>
+      <div className="place-dialog-body">
+        <p className="place-dialog-description">{place.description}</p>
+        <dl className="place-dialog-details">
+          <div><dt>Neighborhood</dt><dd>{place.neighborhood || "Not listed"}</dd></div>
+          <div><dt>Area</dt><dd>{place.cluster || "Not listed"}</dd></div>
+          <div><dt>Source hours</dt><dd>{place.openingHours || "Not listed"}</dd></div>
+          <div><dt>Suggested visit</dt><dd>{place.recommendedDuration || "Not listed"}</dd></div>
+          <div><dt>Best time</dt><dd>{place.bestTimeOfDay || "Not listed"}</dd></div>
+          <div><dt>Closed day / access note</dt><dd>{place.closedDay || "Not listed"}</dd></div>
+          <div><dt>Price</dt><dd>Not provided</dd></div>
+        </dl>
+        <div className="place-dialog-tags"><span>PLACE NOTES</span><div>{place.tags.map((tag) => <Badge variant="outline" className="place-tag" key={tag}>{tag}</Badge>)}</div></div>
+        <p className="place-dialog-note">Hours, descriptions, and visit suggestions come from the supplied places list and have not been independently checked. Confirm current hours, entry rules, and prices before visiting.</p>
+      </div>
+      <footer className="place-dialog-actions">
+        <Button variant="outline" className={saved ? "dialog-save saved" : "dialog-save"} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥ Saved" : "♡ Save place"}</Button>
+        <Button className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? "Added to your trip" : `+ Add to Day ${activeDay}`}</Button>
+      </footer>
+    </div>}
+  </dialog>;
+}
+
+function PlaceCard({ place, saved, onToggleSaved, onOpen }: { place: Place; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
   return <Card as="article" className="place-card">
-    <CardHeader className="card-top"><PlacePhoto place={place} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
-    <CardDescription className="hook">{place.description}</CardDescription>
-    <p className="status"><span className="status-dot" />Source hours: {place.openingHours || "Not listed"}</p>
-    <div className="place-details">
-      <p><span>Neighborhood</span><strong>{place.neighborhood || "Not listed"}</strong></p>
-      <p><span>Suggested visit</span><strong>{place.recommendedDuration || "Not listed"}</strong></p>
-      <p><span>Best time</span><strong>{place.bestTimeOfDay || "Not listed"}</strong></p>
-      <p><span>Closed day / access note</span><strong>{place.closedDay || "Not listed"}</strong></p>
-    </div>
-    <div className="tag-list" aria-label="Place tags">{place.tags.map((tag) => <Badge variant="outline" className="place-tag" key={tag}>{tag}</Badge>)}</div>
-    <p className="verification">Unverified source listing · Price not provided</p>
-    <CardFooter><Button variant={inTrip ? "secondary" : "default"} className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? `Added to your trip` : `+ Add to Day ${activeDay}`}</Button></CardFooter>
+    <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
   </Card>;
 }

@@ -171,10 +171,12 @@ body,.trip-workspace,.site-header,.place-card,.guide-note,.trip-rail,.timeline-p
 .place-card .place-visual .place-photo.loaded{opacity:1;transform:scale(1)}
 .place-card .place-mark{position:absolute;top:17px;left:17px;display:grid;place-items:center;width:64px;height:64px;border:2px solid #ffffff9c;border-radius:50%;background:#17151d9c;color:#fff;font:31px/1 "Playfair Display",serif;box-shadow:0 2px 12px #0003;backdrop-filter:blur(5px)}
 .place-card .place-mark svg{display:block;width:38px;height:38px}
+.place-card-open{position:absolute;z-index:2;inset:0;width:100%;height:100%;border:0;border-radius:12px;background:transparent;cursor:pointer}
+.place-card-open:focus-visible{outline:3px solid white;outline-offset:-6px;border-radius:12px}
 .place-card .place-visual-copy{position:relative;z-index:1;width:100%;padding:25px 19px 19px;color:white}
 .place-card .place-visual-copy>span{display:block;margin-bottom:6px;font:9px "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;opacity:.8}
 .place-card .place-visual-copy h3{margin:0;max-width:95%;font:500 clamp(25px,3vw,38px)/1.08 "Playfair Display",serif;letter-spacing:-.025em;text-shadow:0 1px 12px #0007}
-.place-card .photo-credit{position:absolute;z-index:2;right:11px;bottom:9px;color:#ffffffe0;font:8px "IBM Plex Mono",monospace;text-shadow:0 1px 5px #000;opacity:.85}
+.place-card .photo-credit{position:absolute;z-index:4;right:11px;bottom:9px;color:#ffffffe0;font:8px "IBM Plex Mono",monospace;text-shadow:0 1px 5px #000;opacity:.85}
 .place-card .save-place{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #ffffffa8;border-radius:50%;background:#17151d9c;color:#fff;font-size:19px;box-shadow:0 2px 12px #0003;backdrop-filter:blur(5px)}
 .place-card .save-place span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .place-card .save-place.saved{background:#fff;color:#bd4354}
@@ -183,6 +185,37 @@ body,.trip-workspace,.site-header,.place-card,.guide-note,.trip-rail,.timeline-p
 .place-card .place-details{margin-top:13px}
 .place-card .verification{padding-top:12px}
 .place-card .add-trip-button{margin:0 7px 7px}
+.place-details-dialog{width:min(680px,calc(100vw - 28px));max-width:none;max-height:min(90dvh,900px);padding:0;overflow:hidden;border:1px solid var(--border-hairline);border-radius:18px;background:var(--bg-surface);color:var(--text-primary);box-shadow:0 28px 90px #0007}
+.place-details-dialog::backdrop{background:#08090bc2;backdrop-filter:blur(4px)}
+.place-dialog-content{max-height:min(90dvh,900px);overflow:auto}
+.place-dialog-banner{position:relative;display:flex;align-items:flex-end;gap:17px;min-height:190px;padding:25px 68px 22px 24px;background:linear-gradient(145deg,#352249,#92517a 48%,#df9a68)}
+.place-dialog-banner::before{position:absolute;inset:0;background:linear-gradient(0deg,#08090bcf,#08090b08 90%);content:""}
+.place-dialog-banner.cat-visual-museum{background:linear-gradient(145deg,#172e49,#43728d 52%,#c5a577)}
+.place-dialog-banner.cat-visual-nature{background:linear-gradient(145deg,#153c43,#39877a 52%,#b1bb78)}
+.place-dialog-banner.cat-visual-spiritual{background:linear-gradient(145deg,#432b56,#a26b83 55%,#e2b383)}
+.place-dialog-banner.cat-visual-bazaar{background:linear-gradient(145deg,#502542,#ac4867 52%,#e6a365)}
+.place-dialog-banner.cat-visual-modern{background:linear-gradient(145deg,#172535,#46657e 52%,#d19665)}
+.place-dialog-mark,.place-dialog-title,.place-dialog-close{position:relative;z-index:1}
+.place-dialog-mark{display:grid;place-items:center;flex:none;width:68px;height:68px;border:2px solid #ffffffa0;border-radius:50%;background:#17151d9c;color:#fff;backdrop-filter:blur(5px)}
+.place-dialog-mark svg{width:40px;height:40px}
+.place-dialog-title{min-width:0;color:#fff}
+.place-dialog-title .category{display:inline-block;margin-bottom:5px;color:#fff;font:9px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.place-dialog-title h2{margin:0;font:500 clamp(25px,5vw,38px)/1.1 "Playfair Display",serif;text-shadow:0 1px 12px #0007}
+.place-dialog-title p{margin:7px 0 0;color:#ffffffce;font-size:11px}
+.place-dialog-close.ui-button{position:absolute;z-index:2;top:14px;right:14px;display:grid;width:38px;height:38px;min-height:38px;padding:0;place-items:center;border:1px solid #ffffff90;border-radius:50%;background:#17151d9c;color:white;font-size:22px;line-height:1}
+.place-dialog-body{padding:22px 24px 8px}
+.place-dialog-description{margin:0 0 18px;color:var(--text-secondary);font-size:14px;line-height:1.75}
+.place-dialog-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:0;border-top:1px solid var(--border-hairline)}
+.place-dialog-details>div{min-width:0;padding:12px 0;border-bottom:1px solid var(--border-hairline)}
+.place-dialog-details dt,.place-dialog-tags>span{margin-bottom:5px;color:var(--text-muted);font:9px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.place-dialog-details dd{margin:0;color:var(--text-primary);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.place-dialog-tags{padding:15px 0}
+.place-dialog-tags>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.place-dialog-note{margin:0 0 8px;padding:11px 12px;border-radius:9px;background:var(--bg-surface-subtle);color:var(--text-secondary);font-size:10px;line-height:1.6}
+.place-dialog-actions{display:flex;justify-content:flex-end;gap:9px;padding:15px 24px 20px;border-top:1px solid var(--border-hairline)}
+.place-dialog-actions .dialog-save.ui-button{min-height:38px;padding:0 14px;border:1px solid var(--border-hairline);border-radius:999px;background:var(--bg-surface);color:var(--text-primary);font-size:11px}
+.place-dialog-actions .dialog-save.saved.ui-button{color:var(--accent-primary)}
+@media(max-width:520px){.place-dialog-banner{min-height:165px;gap:12px;padding:22px 58px 18px 17px}.place-dialog-mark{width:54px;height:54px}.place-dialog-mark svg{width:32px;height:32px}.place-dialog-body{padding:17px 17px 5px}.place-dialog-details{gap:0 12px}.place-dialog-actions{padding:12px 17px 17px}.place-card .place-visual-copy h3{max-width:90%;font-size:29px}}
 @media(max-width:767px){.place-grid{grid-template-columns:1fr;gap:14px}.place-card .place-visual{min-height:260px;aspect-ratio:1.1}.place-card .place-visual-copy h3{font-size:32px}}
 .mobile-bottom-nav{display:none}
 @media(max-width:767px){
