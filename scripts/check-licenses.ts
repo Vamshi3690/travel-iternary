@@ -17,7 +17,9 @@ function visit(folder: string) {
       const declared = typeof pkg.license === "string" ? pkg.license : pkg.license?.type;
       const licenses = declared ? [declared] : (pkg.licenses ?? []).map((x) => x.type).filter((x): x is string => Boolean(x));
       checked++;
-      if (!licenses.length || licenses.some((license) => !allowed.test(license))) failures.push(`${name}: ${licenses.join(", ") || "missing license"}`);
+      // Split dual licenses like "Apache-2.0 AND MIT" into individual licenses.
+      const allLicenses = licenses.flatMap((license) => license.split(/\s+(?:AND|OR)\s+/i));
+      if (!allLicenses.length || allLicenses.some((license) => !allowed.test(license))) failures.push(`${name}: ${licenses.join(", ") || "missing license"}`);
     } catch { /* non-package directory */ }
   }
 }

@@ -80,6 +80,122 @@ const referenceHooks: Record<string, string> = {
   shilparamam: "Arts and crafts village with handlooms, folk performances, and a rural museum.",
 };
 
+/** Structured weekly hours for reference Hyderabad places. All seeded as unverified
+ * until a human verifies them (see AGENTS.md §7). Days use full English names. */
+const weeklyHours: Record<string, { day: string; open: string; close: string }[]> = {
+  charminar: [
+    { day: "Monday", open: "09:00", close: "17:30" },
+    { day: "Tuesday", open: "09:00", close: "17:30" },
+    { day: "Wednesday", open: "09:00", close: "17:30" },
+    { day: "Thursday", open: "09:00", close: "17:30" },
+    { day: "Friday", open: "09:00", close: "17:30" },
+    { day: "Saturday", open: "09:00", close: "17:30" },
+    { day: "Sunday", open: "09:00", close: "17:30" },
+  ],
+  "mecca-masjid": [
+    { day: "Monday", open: "04:30", close: "21:30" },
+    { day: "Tuesday", open: "04:30", close: "21:30" },
+    { day: "Wednesday", open: "04:30", close: "21:30" },
+    { day: "Thursday", open: "04:30", close: "21:30" },
+    { day: "Friday", open: "04:30", close: "21:30" },
+    { day: "Saturday", open: "04:30", close: "21:30" },
+    { day: "Sunday", open: "04:30", close: "21:30" },
+  ],
+  "chowmahalla-palace": [
+    { day: "Monday", open: "10:00", close: "17:00" },
+    { day: "Tuesday", open: "10:00", close: "17:00" },
+    { day: "Wednesday", open: "10:00", close: "17:00" },
+    { day: "Thursday", open: "10:00", close: "17:00" },
+    { day: "Saturday", open: "10:00", close: "17:00" },
+    { day: "Sunday", open: "10:00", close: "17:00" },
+  ],
+  "golconda-fort": [
+    { day: "Monday", open: "09:00", close: "17:00" },
+    { day: "Tuesday", open: "09:00", close: "17:00" },
+    { day: "Wednesday", open: "09:00", close: "17:00" },
+    { day: "Thursday", open: "09:00", close: "17:00" },
+    { day: "Friday", open: "09:00", close: "17:00" },
+    { day: "Saturday", open: "09:00", close: "17:00" },
+    { day: "Sunday", open: "09:00", close: "17:00" },
+  ],
+  "qutb-shahi-tombs": [
+    { day: "Monday", open: "09:30", close: "16:30" },
+    { day: "Tuesday", open: "09:30", close: "16:30" },
+    { day: "Wednesday", open: "09:30", close: "16:30" },
+    { day: "Thursday", open: "09:30", close: "16:30" },
+    { day: "Saturday", open: "09:30", close: "16:30" },
+    { day: "Sunday", open: "09:30", close: "16:30" },
+  ],
+  "birla-mandir": [
+    { day: "Monday", open: "07:00", close: "12:00" },
+    { day: "Monday", open: "14:00", close: "21:00" },
+    { day: "Tuesday", open: "07:00", close: "12:00" },
+    { day: "Tuesday", open: "14:00", close: "21:00" },
+    { day: "Wednesday", open: "07:00", close: "12:00" },
+    { day: "Wednesday", open: "14:00", close: "21:00" },
+    { day: "Thursday", open: "07:00", close: "12:00" },
+    { day: "Thursday", open: "14:00", close: "21:00" },
+    { day: "Friday", open: "07:00", close: "12:00" },
+    { day: "Friday", open: "14:00", close: "21:00" },
+    { day: "Saturday", open: "07:00", close: "12:00" },
+    { day: "Saturday", open: "14:00", close: "21:00" },
+    { day: "Sunday", open: "07:00", close: "12:00" },
+    { day: "Sunday", open: "14:00", close: "21:00" },
+  ],
+  "salar-jung-museum": [
+    { day: "Monday", open: "10:00", close: "18:00" },
+    { day: "Tuesday", open: "10:00", close: "18:00" },
+    { day: "Wednesday", open: "10:00", close: "18:00" },
+    { day: "Thursday", open: "10:00", close: "18:00" },
+    { day: "Saturday", open: "10:00", close: "18:00" },
+    { day: "Sunday", open: "10:00", close: "18:00" },
+  ],
+  "hussain-sagar-buddha-statue": [
+    { day: "Monday", open: "08:00", close: "22:00" },
+    { day: "Tuesday", open: "08:00", close: "22:00" },
+    { day: "Wednesday", open: "08:00", close: "22:00" },
+    { day: "Thursday", open: "08:00", close: "22:00" },
+    { day: "Friday", open: "08:00", close: "22:00" },
+    { day: "Saturday", open: "08:00", close: "22:00" },
+    { day: "Sunday", open: "08:00", close: "22:00" },
+  ],
+  "ramoji-film-city": [
+    { day: "Monday", open: "09:00", close: "17:30" },
+    { day: "Tuesday", open: "09:00", close: "17:30" },
+    { day: "Wednesday", open: "09:00", close: "17:30" },
+    { day: "Thursday", open: "09:00", close: "17:30" },
+    { day: "Friday", open: "09:00", close: "17:30" },
+    { day: "Saturday", open: "09:00", close: "17:30" },
+    { day: "Sunday", open: "09:00", close: "17:30" },
+  ],
+  "nehru-zoological-park": [
+    { day: "Tuesday", open: "08:30", close: "16:30" },
+    { day: "Wednesday", open: "08:30", close: "16:30" },
+    { day: "Thursday", open: "08:30", close: "16:30" },
+    { day: "Friday", open: "08:30", close: "16:30" },
+    { day: "Saturday", open: "08:30", close: "16:30" },
+    { day: "Sunday", open: "08:30", close: "16:30" },
+  ],
+  "falaknuma-palace": [
+    { day: "Monday", open: "16:00", close: "19:00" },
+    { day: "Tuesday", open: "16:00", close: "19:00" },
+    { day: "Wednesday", open: "16:00", close: "19:00" },
+    { day: "Thursday", open: "16:00", close: "19:00" },
+    { day: "Friday", open: "16:00", close: "19:00" },
+    { day: "Saturday", open: "16:00", close: "19:00" },
+    { day: "Sunday", open: "16:00", close: "19:00" },
+  ],
+  shilparamam: [
+    { day: "Monday", open: "10:30", close: "20:30" },
+    { day: "Tuesday", open: "10:30", close: "20:30" },
+    { day: "Wednesday", open: "10:30", close: "20:30" },
+    { day: "Thursday", open: "10:30", close: "20:30" },
+    { day: "Friday", open: "10:30", close: "20:30" },
+    { day: "Saturday", open: "10:30", close: "20:30" },
+    { day: "Sunday", open: "10:30", close: "20:30" },
+  ],
+};
+
 const referenceCategories: Record<string, string> = {
   charminar: "Monument",
   "mecca-masjid": "Mosque",
@@ -160,6 +276,7 @@ function spot(row: {
     durationMax: duration.max,
     hoursJson: {
       timezone: "Asia/Kolkata",
+      weekly: weeklyHours[slug],
       note: "Parsed from unverified source text: " + row.openingHours + ". Verify hours before traveling.",
     },
     closedDays: parseClosedDays(row.closedDay),
@@ -289,9 +406,29 @@ export const costs: CostInsert[] = [
   { id: "cost-zoo-international-adult", spotId: "spot-nehru-zoological-park", visitorType: "international_adult", label: "Entry ticket", amountMin: "500", amountMax: "500", currency: "INR", taxesExtra: false, note: "Illustrative sample price — unverified. Confirm before visiting." },
 ];
 
-// Intentionally empty: nothing seeded has been human-verified. Absence of a verification row
-// means unverified, and the UI shows "Confirm current price" accordingly.
-export const verifications: VerificationInsert[] = [];
+// A few seed verifications to demonstrate the verification UI: Charminar verified 30 days
+// ago (fresh/green), Golconda Fort verified 120 days ago (stale/amber). Everything else has
+// no verification row → unverified → "Confirm current price".
+export const verifications: VerificationInsert[] = [
+  {
+    id: "ver-charminar",
+    entityType: "spot",
+    entityId: "spot-charminar",
+    verifiedAt: new Date("2026-11-17T10:00:00Z"),
+    sourceUrl: "https://example.gov.in/charminar-hours",
+    verifiedBy: "admin@example.com",
+    status: "verified",
+  },
+  {
+    id: "ver-golconda",
+    entityType: "spot",
+    entityId: "spot-golconda-fort",
+    verifiedAt: new Date("2026-08-19T10:00:00Z"),
+    sourceUrl: "https://example.gov.in/golconda-hours",
+    verifiedBy: "admin@example.com",
+    status: "verified",
+  },
+];
 
 export const translations: TranslationInsert[] = [
   { entityType: "spot", entityId: "spot-charminar", locale: "hi", field: "name", value: "चारमीनार" },

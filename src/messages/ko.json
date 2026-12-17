@@ -1,0 +1,87 @@
+{
+  "brand": "Wayfound Guides",
+  "brandHome": "Wayfound Guides 홈",
+  "brandSublabel": "FIELD NOTES FOR EVERYWHERE",
+  "nav": {
+    "explore": "탐색",
+    "about": "소개"
+  },
+  "themeToggle": {
+    "label": "테마 전환",
+    "toLight": "라이트 테마로 전환",
+    "toDark": "다크 테마로 전환"
+  },
+  "header": {
+    "sublabel": "EXPLORER / 01",
+    "search": "검색",
+    "searchAria": "{{city}}에서 장소 검색"
+  },
+  "shortlist": {
+    "label": "THE SHORTLIST",
+    "heading": "Start anywhere.",
+    "priceToggle": {
+      "domestic": "Domestic (Indian)",
+      "international": "International",
+      "aria": "Switch ticket prices between domestic (Indian) and international visitors"
+    },
+    "search": {
+      "label": "Search by place, mood, or neighbourhood",
+      "placeholder": "Search by place, mood, or neighbourhood"
+    },
+    "sort": {
+      "label": "Sort",
+      "curated": "Curated order"
+    },
+    "result": {
+      "showing": "{{count}} of {{total}} places showing",
+      "verifiedAsOf": "Prices & timings verified as of {{date}}",
+      "verifiedDate": "Verified {{date}}",
+      "verifiedAria": "View verification source",
+      "fresh": "Verified {{date}} — up to date",
+      "stale": "Verified {{date}} — may be out of date"
+    },
+    "confirmPrice": "Confirm current price"
+  },
+  "placeCard": {
+    "openToday": "Open today · {{time}}",
+    "opens": "Opens {{time}}",
+    "closedToday": "Closed today · {{day}}",
+    "closedUntil": "Closed today · opens {{time}}",
+    "duration": "Duration",
+    "distance": "Distance",
+    "ticket": "Ticket",
+    "fromAnchor": "from {{anchor}}",
+    "fromLocation": "from your location",
+    "youAreHere": "You're here",
+    "addToTrip": "+ Add to Day {{day}}",
+    "addedToTrip": "Added to your trip",
+    "save": "Save {{name}}",
+    "unsave": "Remove {{name}} from saved places",
+    "categoryAria": "{{category}} · {{count}} places",
+    "externalLink": "Open in new tab"
+  },
+  "costs": {
+    "title": "Costs",
+    "indianAdult": "Indian adult",
+    "indianChild": "Indian child",
+    "internationalAdult": "International adult",
+    "internationalChild": "International child",
+    "addOn": "Add-on",
+    "taxesExtra": "taxes extra",
+    "from": "from {{amount}} {{currency}}"
+  },
+  "guideNote": {
+    "title": "A NOTE FROM THE GUIDE",
+    "body": "Details change. A street may be closed, a ticket price may rise, and hours may shift without notice. Confirm current hours, entry rules and prices with each place before visiting."
+  },
+  "common": {
+    "open": "Open",
+    "closed": "Closed",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "sample": "Sample data",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again"
+  }
+}

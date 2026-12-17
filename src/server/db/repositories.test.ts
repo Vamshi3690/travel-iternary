@@ -37,7 +37,8 @@ describe("place repository (PGlite)", () => {
     const spot = await repository.getSpot("charminar");
     expect(spot?.name).toBe("Charminar");
     expect(spot?.costs.some((c) => c.visitorType === "indian_adult")).toBe(true);
-    expect(spot?.verifications).toEqual([]);
+    expect(spot?.verifications.length).toBe(1);
+    expect(spot?.verifications[0].status).toBe("verified");
     expect(spot?.place?.slug).toBe("hyderabad");
   });
 

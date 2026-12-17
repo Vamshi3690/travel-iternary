@@ -112,6 +112,59 @@ export function makePlaceRepository(db: NodePgDatabase<typeof schema>): PlaceRep
       return { place, spots: rows.map((row) => mapSpot(row as DbRow)) };
     },
 
+    async getPlaceWithSpotsDetails(slug: string) {
+      const place = await this.getPlace(slug);
+      if (!place) return null;
+      const spotRows = await db
+        .select()
+        .from(schema.spots)
+        .where(and(eq(schema.spots.placeId, place.id), eq(schema.spots.status, "active")))
+        .orderBy(schema.spots.name);
+      const spotIds = spotRows.map((row) => row.id as string);
+      const costRows = spotIds.length
+        ? await db.select().from(schema.costs).where(or(...spotIds.map((id) => eq(schema.costs.spotId, id))))
+        : [];
+      const verificationRows = spotIds.length
+        ? await db
+            .select()
+            .from(schema.verifications)
+            .where(
+              or(
+                ...spotIds.map((id) =>
+                  and(
+                    eq(schema.verifications.entityType, "spot"),
+                    eq(schema.verifications.entityId, id),
+                  ),
+                ),
+              ),
+            )
+        : [];
+
+      const costsBySpot = new Map<string, Cost[]>();
+      const verificationsBySpot = new Map<string, Verification[]>();
+      for (const row of costRows) {
+        const c = mapCost(row as DbRow);
+        (costsBySpot.get(c.spotId) ?? []).push(c);
+        costsBySpot.set(c.spotId, costsBySpot.get(c.spotId)!);
+      }
+      for (const row of verificationRows) {
+        const v = mapVerification(row as DbRow);
+        (verificationsBySpot.get(v.entityId) ?? []).push(v);
+        verificationsBySpot.set(v.entityId, verificationsBySpot.get(v.entityId)!);
+      }
+
+      const spots = spotRows.map((row) => {
+        const spot = mapSpot(row as DbRow);
+        return {
+          ...spot,
+          place,
+          costs: costsBySpot.get(spot.id) ?? [],
+          verifications: verificationsBySpot.get(spot.id) ?? [],
+        } as SpotWithDetails;
+      });
+      return { place, spots };
+    },
+
     async getSpot(slug: string) {
       const [spotRow] = await db.select().from(schema.spots).where(eq(schema.spots.slug, slug));
       if (!spotRow) return null;

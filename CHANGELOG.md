@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — M2
+- City/area guide page in the reference design at `/[country]/[state]/[city]`:
+  - Header: square monogram tile (brand brown), city name, mono sublabel ("EXPLORER / 01"), round search icon button
+  - Hero: mono eyebrow with red line, large serif H1 with red italic city name, muted subtitle
+  - Shortlist section: mono label, serif H2, Domestic/International segmented price toggle, search field, horizontally scrolling category chip row with snap + edge fade + keyboard access, "Curated order" sort dropdown
+  - Result line: count, verification status (green ≤90 days, amber after), source link
+  - Place cards: category label with icon + arrow-up-right button, serif title, hook, computed open/closed status dot (local timezone), meta row (duration, distance, ticket price), "from ₹X" + Costs expander by visitor type, "Confirm current price" when unverified
+  - "Note from the guide" callout card
+  - Fixes: italic accent word spacing, scrollable chip row with snap/edge-fade/keyboard, origin-labelled distance, structured cost expander, computed status, verification date format, aria-labels everywhere
+- i18n scaffolding with next-intl: en + hi full UI, zh/ko/ja/es/fr navigation + key labels, RTL-ready
+- Date/status utilities: computeStatus() evaluates open/closed from structured hours + closed days in place's timezone (handles split hours), formatVerification() with green/amber freshness, formatDistance() with "You're here" under 100 m
+- Memory repository for development (avoids PGlite file-system path issues under Next.js/Node 26); same PlaceRepository interface as PGlite/Postgres
+- Seed data: structured weekly hours for 12 reference Hyderabad places, verifications for Charminar (fresh) and Golconda Fort (stale), illustrative costs
+- next-intl added as dependency (MIT); license checker updated for dual "Apache-2.0 AND MIT" licenses
+
 ## 0.2.0 — M1
 - Database layer: full Drizzle ORM data model (§5 of AGENTS.md) — places hierarchy, spots, costs, verifications, translations, reviews, photos, summaries, restaurants, menu items, stays, offers, reminders, saved, trips, trip items, users, reports, audit log.
 - Idempotent SQL migrations in src/server/db/migrations/, tracked in schema_migrations; idempotent seed script (19 places, 58 spots: the 53 Hyderabad workbook listings plus Kyoto, Marrakech and Machu Picchu — every price, hour and distance is unverified).

@@ -380,7 +380,7 @@ function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggle
 }
 
 function PlaceCard({ place, saved, onToggleSaved, onOpen }: { place: Place; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
-  return <Card as="article" className="place-card">
+  return <Card as="article" className="photo-place-card">
     <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
   </Card>;
 }

@@ -27,6 +27,7 @@ export interface PlaceRepository {
   listPlaces(filter?: PlaceFilter): Promise<{ places: Place[]; total: number }>;
   getPlace(slug: string): Promise<Place | null>;
   getPlaceWithSpots(slug: string): Promise<PlaceWithSpots | null>;
+  getPlaceWithSpotsDetails(slug: string): Promise<{ place: Place; spots: SpotWithDetails[] } | null>;
   getSpot(slug: string): Promise<SpotWithDetails | null>;
   searchPlaces(query: string, limit?: number): Promise<Spot[]>;
   getHierarchy(slug: string): Promise<{ country?: Place; state?: Place; city?: Place; village?: Place } | null>;

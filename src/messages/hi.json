@@ -1,0 +1,93 @@
+{
+  "brand": "वेफाउंड गाइड्स",
+  "brandHome": "वेफाउंड गाइड्स होम",
+  "brandSublabel": "FIELD NOTES FOR EVERYWHERE",
+  "nav": {
+    "explore": "एक्सप्लोर",
+    "about": "अबाउट"
+  },
+  "themeToggle": {
+    "label": "थीम बदलें",
+    "toLight": "लाइट थीम पर जाएं",
+    "toDark": "डार्क थीम पर जाएं"
+  },
+  "header": {
+    "sublabel": "EXPLORER / 01",
+    "search": "खोजें",
+    "searchAria": "{{city}} में स्थान खोजें"
+  },
+  "hero": {
+    "eyebrow": "पहली बार आने वालों के लिए एक फील्ड गाइड",
+    "titlePrefix": "खोजें",
+    "titleSuffix": "को याद रखने लायक बनाएं।",
+    "subtitle": "बारह स्थान, पूरी तरह से समझाए गए। व्यावहारिक समय, ईमानदार लागत, और वे छोटी स्थानीय संकेत जो पहली यात्रा को आसान बनाती हैं।"
+  },
+  "shortlist": {
+    "label": "THE SHORTLIST",
+    "heading": "कहीं से भी शुरू करें।",
+    "priceToggle": {
+      "domestic": "घरेलू (भारतीय)",
+      "international": "अंतर्राष्ट्रीय",
+      "aria": "घरेलू (भारतीय) और अंतर्राष्ट्रीय आगंतुकों के बीच टिकट की कीमतें स्विच करें"
+    },
+    "search": {
+      "label": "स्थान, मूड या पड़ोस द्वारा खोजें",
+      "placeholder": "स्थान, मूड या पड़ोस द्वारा खोजें"
+    },
+    "sort": {
+      "label": "क्रमबद्ध करें",
+      "curated": "क्यूरेटेड क्रम"
+    },
+    "result": {
+      "showing": "{{count}} में से {{total}} स्थान दिखाए जा रहे हैं",
+      "verifiedAsOf": "कीमतें और समय {{date}} तक सत्यापित",
+      "verifiedDate": "{{date}} को सत्यापित",
+      "verifiedAria": "सत्यापन स्रोत देखें",
+      "fresh": "{{date}} को सत्यापित — अद्यतन",
+      "stale": "{{date}} को सत्यापित — पुराना हो सकता है"
+    },
+    "confirmPrice": "वर्तमान कीमत की पुष्टि करें"
+  },
+  "placeCard": {
+    "openToday": "आज खुला · {{time}}",
+    "opens": "{{time} पर खुलता है",
+    "closedToday": "आज बंद · {{day}}",
+    "closedUntil": "आज बंद · {{time} पर खुलेगा",
+    "duration": "अवधि",
+    "distance": "दूरी",
+    "ticket": "टिकट",
+    "fromAnchor": "{{anchor} से",
+    "fromLocation": "आपके स्थान से",
+    "youAreHere": "आप यहाँ हैं",
+    "addToTrip": "दिन {{day} में जोड़ें +",
+    "addedToTrip": "आपकी यात्रा में जोड़ा गया",
+    "save": "{{name} सहेजें",
+    "unsave": "{{name} को सहेजे गए स्थानों से हटाएं",
+    "categoryAria": "{{category} · {{count}} स्थान",
+    "externalLink": "नए टैब में खोलें"
+  },
+  "costs": {
+    "title": "लागत",
+    "indianAdult": "भारतीय वयस्क",
+    "indianChild": "भारतीय बच्चा",
+    "internationalAdult": "अंतर्राष्ट्रीय वयस्क",
+    "internationalChild": "अंतर्राष्ट्रीय बच्चा",
+    "addOn": "ऐड-ऑन",
+    "taxesExtra": "कर अतिरिक्त",
+    "from": "{{amount} {{currency} से शुरू"
+  },
+  "guideNote": {
+    "title": "गाइड से एक नोट",
+    "body": "विवरण बदलते रहते हैं। एक सड़क बंद हो सकती है, टिकट की कीमत बढ़ सकती है, और समय बिना सूचना के बदल सकता है। यात्रा से पहले प्रत्येक स्थान के साथ वर्तमान घंटे, प्रवेश नियम और कीमतों की पुष्टि करें।"
+  },
+  "common": {
+    "open": "खुला",
+    "closed": "बंद",
+    "verified": "सत्यापित",
+    "unverified": "असत्यापित",
+    "sample": "नमूना डेटा",
+    "loading": "लोड हो रहा है…",
+    "error": "कुछ गलत हो गया",
+    "retry": "फिर से प्रयास करें"
+  }
+}

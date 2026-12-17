@@ -51,7 +51,7 @@ export async function initDb(): Promise<NodePgDatabase<typeof schema>> {
     client = poolInstance;
     logger.info("connected to production postgresql via DATABASE_URL");
   } else {
-    const dir = env().WAYFOUND_DB_DIR;
+    const dir = join(process.cwd(), ".pglite");
     const pglite = new PGlite(dir);
     pgliteInstance = pglite;
     client = adaptPglite(pglite);
