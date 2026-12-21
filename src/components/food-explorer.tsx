@@ -6,6 +6,7 @@ import Image from "next/image";
 import foodData from "@/data/hyderabad-food.json";
 import { findCommonsPhoto, type CommonsPhoto } from "@/lib/commons-photo";
 import { Button } from "@/components/ui/button";
+import { recommendedFood, type TravelProfile } from "@/lib/travel-profile";
 
 type FoodSpot = (typeof foodData.spots)[number];
 type FoodFilter = "All food" | "Famous menus" | "Aesthetic cafés" | "Under ₹200" | "Pure veg / Jain";
@@ -19,14 +20,15 @@ function matchesFilter(spot: FoodSpot, filter: FoodFilter) {
   return true;
 }
 
-export function FoodExplorer() {
+export function FoodExplorer({ profile, toggleSaved, addToTrip, activeDay }: { profile: TravelProfile; toggleSaved: (id: string) => void; addToTrip: (id: string, day: number) => void; activeDay: number }) {
   const [filter, setFilter] = useState<FoodFilter>("All food");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<FoodSpot | null>(null);
+  const [personalized, setPersonalized] = useState(false);
   const spots = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
-    return foodData.spots.filter((spot) => matchesFilter(spot, filter) && (!term || [spot.name, spot.spotType, spot.neighborhood, ...spot.signatureDishes, ...spot.vibeTags, ...spot.dietaryTags].join(" ").toLocaleLowerCase().includes(term)));
-  }, [filter, query]);
+    return (personalized ? recommendedFood(profile) : foodData.spots).filter((spot) => matchesFilter(spot, filter) && (!term || [spot.name, spot.spotType, spot.neighborhood, ...spot.signatureDishes, ...spot.vibeTags, ...spot.dietaryTags].join(" ").toLocaleLowerCase().includes(term)));
+  }, [filter, query, personalized, profile]);
 
   return <section className="food-section" id="food" aria-labelledby="food-title">
     <header className="food-section-heading">
@@ -37,18 +39,19 @@ export function FoodExplorer() {
     <div className="food-tools">
       <label className="search food-search"><span aria-hidden="true">⌕</span><input id="food-search" name="foodSearch" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search dishes, cafés, neighborhoods" aria-label="Search food spots by name, dishes, and neighborhood" /></label>
       <div className="food-filter-row" role="group" aria-label="Filter food spots">
+        <Button variant="outline" className={personalized ? "food-filter active" : "food-filter"} aria-pressed={personalized} onClick={() => setPersonalized(!personalized)}>For my profile</Button>
         {filters.map((item) => <Button key={item} variant="outline" className={filter === item ? "food-filter active" : "food-filter"} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}{item === "Under ₹200" && <span> · {foodData.spots.filter((spot) => spot.averageCostForOne <= 200).length}</span>}</Button>)}
       </div>
     </div>
 
     <p className="food-result-line" aria-live="polite">Showing <strong>{spots.length}</strong> of {foodData.spots.length} spots · Hours, prices, and menus come from the supplied list</p>
-    {spots.length ? <div className="food-grid">{spots.map((spot, index) => <FoodSpotCard key={spot.id} spot={spot} priority={index < 3} onOpen={() => setSelected(spot)} />)}</div> : <div className="empty-state"><h3>No food spots found</h3><p>Try another dish or clear the selected filter.</p><Button variant="outline" onClick={() => { setQuery(""); setFilter("All food"); }}>Show all food spots</Button></div>}
+    {spots.length ? <div className="food-grid">{spots.map((spot, index) => <FoodSpotCard key={spot.id} spot={spot} priority={index < 3} onOpen={() => setSelected(spot)} saved={profile.savedFood.includes(spot.id)} onSave={() => toggleSaved(spot.id)} onAdd={() => addToTrip(spot.id, activeDay)} activeDay={activeDay} />)}</div> : <div className="empty-state"><h3>No food spots found</h3><p>Try another dish or clear the selected filter.</p><Button variant="outline" onClick={() => { setQuery(""); setFilter("All food"); setPersonalized(false); }}>Show all food spots</Button></div>}
 
     <FoodSpotDialog spot={selected} onClose={() => setSelected(null)} />
   </section>;
 }
 
-function FoodSpotCard({ spot, priority, onOpen }: { spot: FoodSpot; priority: boolean; onOpen: () => void }) {
+function FoodSpotCard({ spot, priority, onOpen, saved, onSave, onAdd, activeDay }: { spot: FoodSpot; priority: boolean; onOpen: () => void; saved: boolean; onSave: () => void; onAdd: () => void; activeDay: number }) {
   const dishes = spot.signatureDishes.slice(0, 3);
   return <article className="food-card">
     <div className={`food-visual ${spot.instagramWorthy ? "food-visual-aesthetic" : ""}`}>
@@ -63,6 +66,7 @@ function FoodSpotCard({ spot, priority, onOpen }: { spot: FoodSpot; priority: bo
       <span className={spot.averageCostForOne <= 200 ? "food-budget student" : "food-budget"}>{spot.budgetTier}</span>
       <div className="food-card-dishes"><span>MUST TRY</span><p>{dishes.join(" · ") || "See spot details"}</p></div>
       <div className="food-card-bottom"><span>{spot.neighborhood}</span><button type="button" onClick={onOpen} aria-label={`See details for ${spot.name}`}>Details <span aria-hidden="true">↗</span></button></div>
+      <div className="food-card-actions"><button type="button" aria-pressed={saved} onClick={onSave}>{saved ? "♥ Saved" : "♡ Save"}</button><button type="button" onClick={onAdd}>Add to Day {activeDay}</button></div>
     </div>
   </article>;
 }
