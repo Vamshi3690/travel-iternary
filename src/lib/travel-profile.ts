@@ -77,7 +77,7 @@ export function transitAllowance(from: string, to: string, mode: Transit) {
 
 export function templateLink(trip: TripSnapshot) {
   const payload = { name: trip.name, startDate: trip.startDate, dayCount: trip.dayCount, stops: trip.stops, stays: trip.stays ?? [] };
-  return `${window.location.origin}/?template=${encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(payload))))}#profile`;
+  return `${window.location.origin}/profile?template=${encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(payload))))}#profile`;
 }
 
 export function readTemplate(value: string): TripSnapshot | null {

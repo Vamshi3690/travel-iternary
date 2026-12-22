@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import data from "@/data/hyderabad.json";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -134,30 +135,12 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState("curated");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
-  const [activeNavigation, setActiveNavigation] = useState("home");
+
   const guideMenuRef = useRef<HTMLDialogElement>(null);
   const categories = useMemo(() => Array.from(new Set(data.places.map((place) => place.category))), []);
   const areas = useMemo(() => Array.from(new Set(data.routingClusters.map((cluster) => cluster.Routing_Cluster))), []);
 
-  useEffect(() => {
-    const sections = ["home", "itinerary", "shortlist", "food", "profile", "about"];
-    const updateActiveSection = () => {
-      const marker = window.innerHeight * 0.34;
-      let current = "home";
-      for (const id of sections) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= marker) current = id;
-      }
-      setActiveNavigation(current);
-    };
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
-    return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
-    };
-  }, [savedOnly]);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("saved") === "1") setSavedOnly(true); }, []);
 
   const places = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
@@ -200,13 +183,8 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
     setCategory("All places");
     setArea("All areas");
     setSavedOnly(true);
-    setActiveNavigation("shortlist");
-    document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
-  function showAllPlaces() {
-    clearFilters();
-    setActiveNavigation("shortlist");
+    document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return <>
@@ -216,8 +194,8 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
       <div className="guide-menu-content"><div className="guide-menu-heading"><h2 id="guide-menu-title">Guide menu</h2><Button variant="outline" onClick={() => guideMenuRef.current?.close()}>Close</Button></div>
         <nav aria-label="Guide shortcuts"><button type="button" onClick={() => { clearFilters(); guideMenuRef.current?.close(); document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth" }); }}>All places</button>
           <button type="button" onClick={showSavedPlaces}>♡ Saved places <span>{savedIds.length}</span></button>
-          <a href="#itinerary" onClick={() => guideMenuRef.current?.close()}>Your itinerary</a>
-          <a href="#profile" onClick={() => guideMenuRef.current?.close()}>My profile & saved food</a>
+          <Link href="/plan" onClick={() => guideMenuRef.current?.close()}>Your itinerary</Link>
+          <Link href="/profile" onClick={() => guideMenuRef.current?.close()}>My profile & saved food</Link>
         </nav>
       </div>
     </dialog>
@@ -226,7 +204,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
         <p className="sidebar-city">HYDERABAD <span>FIELD GUIDE</span></p>
         <SidebarHeading>Plan</SidebarHeading>
         <nav className="sidebar-nav" aria-label="Trip planning">
-          <SidebarLink icon="▤" label="Your itinerary" count={tripStopIds.length} href="#itinerary" />
+          <SidebarLink icon="▤" label="Your itinerary" count={tripStopIds.length} href="/plan" />
         </nav>
         <SidebarHeading>Explore</SidebarHeading>
         <nav className="sidebar-nav" aria-label="Discover places">
@@ -241,8 +219,8 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
         <nav className="sidebar-nav area-nav" aria-label="Browse by area">
           {areas.map((item) => <SidebarButton key={item} icon="⌖" label={item} count={data.places.filter((place) => place.cluster === item).length} active={area === item} onClick={() => chooseArea(item)} />)}
         </nav>
-        <a className="sidebar-about" href="#about"><span aria-hidden="true">ⓘ</span> About this guide</a>
-        <a className="sidebar-profile" href="#profile"><span className="sidebar-avatar" aria-hidden="true">{profileAvatar ? <img src={profileAvatar} alt="" /> : (profileName.trim()[0] || "T").toUpperCase()}</span><span>{profileName || "Traveler"}<small>My profile</small></span></a>
+        <Link className="sidebar-about" href="/#about"><span aria-hidden="true">ⓘ</span> About this guide</Link>
+        <Link className="sidebar-profile" href="/profile"><span className="sidebar-avatar" aria-hidden="true">{profileAvatar ? <img src={profileAvatar} alt="" /> : (profileName.trim()[0] || "T").toUpperCase()}</span><span>{profileName || "Traveler"}<small>My profile</small></span></Link>
       </aside>
 
       <div className="explorer-content">
@@ -260,35 +238,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
     </div>
   </section>
   <PlaceDetailsDialog place={selectedPlace} activeDay={activeDay} saved={selectedPlace ? savedIds.includes(selectedPlace.id) : false} inTrip={selectedPlace ? tripStopIds.includes(selectedPlace.id) : false} onClose={() => setSelectedPlace(null)} onToggleSaved={() => { if (selectedPlace) toggleSaved(selectedPlace.id); }} onAddToTrip={() => { if (selectedPlace) onAddToTrip(selectedPlace.id, activeDay); }} />
-  <MobileBottomNavigation active={activeNavigation} onShowPlaces={showAllPlaces} />
   </>;
-}
-
-function MobileBottomNavigation({ active, onShowPlaces }: { active: string; onShowPlaces: () => void }) {
-  const items = [
-    { id: "home", label: "Home", href: "#home", icon: "home" },
-    { id: "itinerary", label: "Plan", href: "#itinerary", icon: "plan" },
-    { id: "shortlist", label: "Explore", href: "#shortlist", icon: "explore" },
-    { id: "food", label: "Food", href: "#food", icon: "food" },
-  ];
-  return <nav className="mobile-bottom-nav" aria-label="Main navigation">
-    {items.map((item) => <a key={item.id} className={active === item.id ? "mobile-nav-item active" : "mobile-nav-item"} href={item.href} aria-current={active === item.id ? "page" : undefined} onClick={item.id === "shortlist" ? onShowPlaces : undefined}>
-      <MobileNavIcon name={item.icon} /><span>{item.label}</span>
-    </a>)}
-    <a className={active === "profile" ? "mobile-nav-item active" : "mobile-nav-item"} href="#profile" aria-current={active === "profile" ? "page" : undefined}><MobileNavIcon name="profile" /><span>Profile</span></a>
-  </nav>;
-}
-
-function MobileNavIcon({ name }: { name: string }) {
-  const shared = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  let icon: React.ReactNode;
-  if (name === "home") icon = <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" {...shared} /></>;
-  else if (name === "plan") icon = <><rect x="3" y="5" width="18" height="16" rx="2" {...shared} /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" {...shared} /></>;
-  else if (name === "explore") icon = <><circle cx="10.8" cy="10.8" r="7.4" {...shared} /><path d="m16.4 16.4 4.2 4.2M10.8 7.5v6.6m-3.3-3.3h6.6" {...shared} /></>;
-  else if (name === "food") icon = <><path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M17 3v18m0-18c-2 2-3 5-3 8h3" {...shared} /></>;
-  else if (name === "profile") icon = <><circle cx="12" cy="8" r="4" {...shared} /><path d="M4 21v-2a8 8 0 0 1 16 0v2" {...shared} /></>;
-  else icon = <><path d="M20.8 8.8c0 4.7-8.8 10-8.8 10S3.2 13.5 3.2 8.8A4.3 4.3 0 0 1 12 6.7a4.3 4.3 0 0 1 8.8 2.1Z" {...shared} /></>;
-  return <svg className="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>;
 }
 
 function SidebarHeading({ children }: { children: React.ReactNode }) {
@@ -301,10 +251,10 @@ function SidebarButton({ icon, label, count, active, onClick }: { icon: string; 
   </Button>;
 }
 
-function SidebarLink({ icon, label, count, href }: { icon: string; label: string; count: number; href: string }) {
-  return <a className="sidebar-item sidebar-link" href={href}>
+function SidebarLink({ icon, label, count, href }: { icon: string; label: string; count: number; href: "/plan" }) {
+  return <Link className="sidebar-item sidebar-link" href={href}>
     <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
-  </a>;
+  </Link>;
 }
 
 function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggleSaved, onAddToTrip }: {

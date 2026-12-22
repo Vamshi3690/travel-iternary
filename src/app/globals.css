@@ -897,6 +897,10 @@ body,.trip-workspace,.site-header,.photo-place-card,.guide-note,.trip-rail,.time
 .trip-stay-editor button{min-height:38px;padding:0 12px;border:1px solid var(--border-hairline);border-radius:20px;background:var(--bg-surface-subtle);color:var(--text-primary);font-size:12px;cursor:pointer}
 .trip-stay-list{display:grid;gap:8px}
 .trip-stay-list>div{align-items:center;justify-content:space-between}
+.site-header nav a[aria-current="page"]{color:var(--accent-primary);font-weight:700}
+.app-page:has(> .discovery-heading){padding-top:28px}
+.app-page:has(> .food-section){padding-top:8px}
+.app-page:has(> .profile-workspace) .profile-workspace{margin-top:28px}
 @media(max-width:600px){.diary-filters label{flex-basis:120px}.diary-editor-head{padding:12px 14px}.diary-dialog{border-left:0}.diary-photos img{width:74px;height:58px}}
 
 .guide-menu-trigger{display:none}

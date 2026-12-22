@@ -67,7 +67,7 @@ export function travelogueLink(entry: DiaryEntry) {
   const bytes = new TextEncoder().encode(json);
   let binary = "";
   for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return `${window.location.origin}/#travelogue=${encodeURIComponent(btoa(binary))}`;
+  return `${window.location.origin}/profile#travelogue=${encodeURIComponent(btoa(binary))}`;
 }
 
 export function readTravelogue(hash: string): DiaryEntry | null {
