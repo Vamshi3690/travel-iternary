@@ -4,6 +4,16 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   /** Production PostgreSQL connection string. Local dev uses embedded PGlite when unset. */
   DATABASE_URL: z.string().url().optional(),
+  /** Database URL for direct/unpooled connections (used for schema migrations on Neon). */
+  DATABASE_URL_UNPOOLED: z.string().url().optional(),
+  /** Svix signing secret for verifying Clerk webhook deliveries. */
+  CLERK_WEBHOOK_SIGNING_SECRET: z.string().min(1).optional(),
+  /** Stripe secret API key and webhook signing secret for subscription upgrades. */
+  STRIPE_SECRET_KEY: z.string().min(1).optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
+  /** Inngest keys for background event workflows. */
+  INNGEST_EVENT_KEY: z.string().min(1).optional(),
+  INNGEST_SIGNING_KEY: z.string().min(1).optional(),
   /** Directory PGlite persists to in local development. */
   WAYFOUND_DB_DIR: z.string().default(".pglite"),
   /** Secret used to sign session tokens; required in production, generated in dev. */
@@ -18,11 +28,13 @@ const envSchema = z.object({
   SUMMARY_SERVICE_URL: z.string().url().optional(),
   /** Optional Photon geocoding/search endpoint. */
   SEARCH_SERVICE_URL: z.string().url().optional(),
-  /** Optional S3-compatible storage endpoint. */
+  /** Optional S3-compatible storage endpoint (Cloudflare R2: https://<account_id>.r2.cloudflarestorage.com). */
   STORAGE_ENDPOINT: z.string().url().optional(),
   STORAGE_BUCKET: z.string().optional(),
   STORAGE_ACCESS_KEY: z.string().optional(),
   STORAGE_SECRET_KEY: z.string().optional(),
+  /** Optional public base URL for reading uploaded objects (e.g., https://pub-xxx.r2.dev or custom domain). */
+  STORAGE_PUBLIC_URL: z.string().url().optional(),
   /** Optional Sentry DSN for error reporting. */
   SENTRY_DSN: z.string().url().optional(),
 });

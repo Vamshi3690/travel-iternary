@@ -14,6 +14,7 @@ export type TravelProfile = {
   pacing: Pacing; transit: Transit; stayTier: StayTier;
   savedFood: string[]; vault: TripSnapshot[]; templatesCloned: number;
 };
+export type PlanningPreferences = Pick<TravelProfile, "foodPersona" | "dietary" | "dailyBudget" | "pacing" | "transit">;
 
 export const profileKey = "wayfound-travel-profile-v1";
 export const defaultProfile: TravelProfile = {
@@ -31,7 +32,7 @@ export const pacingRules = {
 export const transitOptions: Record<Transit, string> = { walk_metro: "Walk + Metro", cab_metro: "Cab / Auto", self_drive: "Rental Bike / Car" };
 export const stayOptions: Record<StayTier, string> = { hostel_budget: "Hostel / Budget", boutique: "Boutique Hotel", luxury: "Luxury" };
 
-export function foodMatchesPreferences(spot: (typeof foodData.spots)[number], profile: TravelProfile) {
+export function foodMatchesPreferences(spot: (typeof foodData.spots)[number], profile: PlanningPreferences) {
   if (profile.foodPersona === "Student Budget" && spot.averageCostForOne > 200) return false;
   return profile.dietary.every((diet) => {
     const pattern = ({ "Pure Veg": /pure veg/i, Halal: /halal/i, "Jain Friendly": /jain/i, Vegan: /vegan/i, Eggless: /eggless/i } as Record<string, RegExp>)[diet];
@@ -39,7 +40,7 @@ export function foodMatchesPreferences(spot: (typeof foodData.spots)[number], pr
   });
 }
 
-export function recommendedFood(profile: TravelProfile) {
+export function recommendedFood(profile: PlanningPreferences) {
   return foodData.spots.filter((spot) => foodMatchesPreferences(spot, profile)).sort((a, b) => {
     const score = (spot: typeof a) => profile.foodPersona === "Aesthetic Cafe"
       ? Number(spot.instagramWorthy || spot.vibeTags.some((tag) => /photogenic|rooftop/i.test(tag))) * 3 + Number(spot.personaFit.includes("Aesthetic Cafe"))

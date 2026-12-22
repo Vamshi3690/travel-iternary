@@ -131,16 +131,30 @@ export const translations = pgTable(
 );
 
 export const users = pgTable("users", {
-  id: text("id").primaryKey(),
+  id: text("id").primaryKey(), // Clerk user ID (user_...)
   email: text("email").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
+  passwordHash: text("password_hash"), // Nullable for Clerk-managed accounts
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  username: text("username"),
+  homeCity: text("home_city"),
+  imageUrl: text("image_url"),
   role: text("role", {
     enum: ["traveler", "creator", "business_owner", "moderator", "admin"],
   })
     .notNull()
     .default("traveler"),
+  plan: text("plan", {
+    enum: ["free", "pro"],
+  })
+    .notNull()
+    .default("free"),
+  stripeCustomerId: text("stripe_customer_id").unique(),
+  stripeSubscriptionId: text("stripe_subscription_id").unique(),
+  preferencesJson: jsonb("preferences_json").$type<Record<string, unknown>>(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export const reviews = pgTable("reviews", {
@@ -169,6 +183,7 @@ export const photos = pgTable("photos", {
   spotId: text("spot_id").references(() => spots.id),
   uploaderId: text("uploader_id").references(() => users.id),
   url: text("url").notNull(),
+  storageKey: text("storage_key"),
   credit: text("credit"),
   license: text("license"),
   isCreator: boolean("is_creator").default(false).notNull(),
@@ -323,4 +338,22 @@ export const auditLog = pgTable("audit_log", {
   entityId: text("entity_id"),
   metadata: jsonb("metadata"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const diaryEntries = pgTable("diary_entries", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id),
+  title: text("title").notNull().default(""),
+  body: text("body").notNull().default(""),
+  city: text("city").notNull().default(""),
+  entryDate: text("entry_date").notNull(),
+  mood: text("mood").notNull().default(""),
+  tripId: text("trip_id"),
+  tagsJson: jsonb("tags_json").$type<Array<{ id: string; label: string; type: string }>>().default([]).notNull(),
+  photosJson: jsonb("photos_json").$type<string[]>().default([]).notNull(),
+  isPublic: boolean("is_public").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });

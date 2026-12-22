@@ -3,7 +3,7 @@ import { Pool } from "pg";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { eq, sql, count, type Logger } from "drizzle-orm";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { env } from "@/server/lib/env";
 import { logger } from "@/server/lib/logger";
 import * as schema from "@/server/db/schema";
@@ -51,7 +51,8 @@ export async function initDb(): Promise<NodePgDatabase<typeof schema>> {
     client = poolInstance;
     logger.info("connected to production postgresql via DATABASE_URL");
   } else {
-    const dir = join(process.cwd(), ".pglite");
+    const configuredDir = env().WAYFOUND_DB_DIR;
+    const dir = isAbsolute(configuredDir) ? configuredDir : join(process.cwd(), configuredDir);
     const pglite = new PGlite(dir);
     pgliteInstance = pglite;
     client = adaptPglite(pglite);
@@ -67,7 +68,20 @@ export async function initDb(): Promise<NodePgDatabase<typeof schema>> {
     } as Logger,
   });
 
-  await runMigrations(dbInstance);
+  const directUrl = env().DATABASE_URL ? env().DATABASE_URL_UNPOOLED : undefined;
+  let migrationPool: Pool | null = null;
+  let migrationDb: NodePgDatabase<typeof schema> = dbInstance;
+
+  if (directUrl) {
+    migrationPool = new Pool({ connectionString: directUrl });
+    migrationDb = drizzle(migrationPool, { schema });
+  }
+
+  try {
+    await runMigrations(migrationDb);
+  } finally {
+    if (migrationPool) await migrationPool.end();
+  }
   await seedDb(dbInstance);
   logger.info("database initialized");
   return dbInstance;

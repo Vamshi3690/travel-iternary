@@ -5,12 +5,12 @@ import type { ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Route } from "next";
-import data from "@/data/hyderabad.json";
+import { generateItinerary } from "@/server/actions/itinerary.actions";
 import { PlaceExplorer } from "@/components/place-explorer";
 import { FoodExplorer } from "@/components/food-explorer";
 import { LocalTripBuilder } from "@/components/local-trip-builder";
 import { ProfileWorkspace } from "@/components/profile-workspace";
-import { defaultProfile, profileKey, pacingRules, itineraryPlace, recommendedFood, transitAllowance, readTemplate, type TravelProfile, type TripStop, type TripSnapshot, type TripStay } from "@/lib/travel-profile";
+import { defaultProfile, profileKey, pacingRules, itineraryPlace, transitAllowance, readTemplate, type TravelProfile, type TripStop, type TripSnapshot, type TripStay } from "@/lib/travel-profile";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -120,28 +120,17 @@ export function TravelExperience({ children }: { children: ReactNode }) {
     setMessage("Trip opened in your workspace.");
     router.push("/plan");
   }
-  function generateDays(days: number[]) {
-    const cap = pacingRules[profile.pacing].cap;
-    const used = new Set(stops.map((s) => s.placeId));
-    const additions: TripStop[] = [];
-    let meals = 0;
-    for (const day of days) {
-      if (stops.some((s) => s.day === day)) continue;
-      const candidates = data.places.filter((p) => !used.has(p.id) && !fullDayNames.has(p.name));
-      const first = candidates[0];
-      if (!first) break;
-      const ordered = [...candidates].sort((a, b) => Number(b.cluster === first.cluster) - Number(a.cluster === first.cluster));
-      const mealsForDay = recommendedFood(profile).filter((p) => p.averageCostForOne <= profile.dailyBudget && !used.has(p.id));
-      const food = mealsForDay.find((p) => itineraryPlace(p.id)?.cluster === first.cluster) ?? mealsForDay[0];
-      const ids = ordered.slice(0, cap - (food ? 1 : 0)).map((p) => p.id);
-      if (food) { ids.push(food.id); meals++; }
-      for (const placeId of ids) { used.add(placeId); additions.push({ placeId, day }); }
+  async function generateDays(days: number[]) {
+    try {
+      const { foodPersona, dietary, dailyBudget, pacing, transit } = profile;
+      const { additions, mealCount } = await generateItinerary({ days, existing: stops, profile: { foodPersona, dietary, dailyBudget, pacing, transit } });
+      if (!additions.length) { setMessage("No empty days or unused places remain."); return; }
+      setStops((current) => [...current, ...additions.filter((stop) => !current.some((item) => item.day === stop.day || item.placeId === stop.placeId))]);
+      setMessage(`Suggested stops added for ${new Set(additions.map((s) => s.day)).size} day(s), with ${mealCount} matching meal stop(s).`);
+    } catch {
+      setMessage("Could not generate suggestions. Please try again.");
     }
-    if (!additions.length) { setMessage("No empty days or unused places remain."); return; }
-    setStops((current) => [...current, ...additions]);
-    setMessage(`Suggested stops added for ${new Set(additions.map((s) => s.day)).size} day(s), with ${meals} matching meal stop(s).`);
   }
-
   const activeStops = useMemo(() => stops.filter((stop) => stop.day === activeDay), [activeDay, stops]);
   const dayDate = dateForDay(startDate, activeDay);
   const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(dayDate);

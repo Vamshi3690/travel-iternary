@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { BRAND } from "@/lib/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -31,6 +32,19 @@ export function AppNavigation() {
     <header className="site-header">
       <Link className="brand-lockup" href="/" aria-label={`${BRAND} home`}><span className="brand-mark" aria-hidden="true">W</span><span><strong>{BRAND}</strong><small>FIELD NOTES FOR EVERYWHERE</small></span></Link>
       <nav aria-label="Main navigation">{tabs.map((tab) => <Link key={tab.href} href={tab.href} aria-current={path === tab.href ? "page" : undefined}>{tab.label}</Link>)}</nav>
+      <div className="auth-controls">
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <button type="button" className="auth-btn auth-btn-ghost">Sign in</button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <button type="button" className="auth-btn auth-btn-primary">Sign up</button>
+          </SignUpButton>
+        </Show>
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
+      </div>
       <ThemeToggle />
     </header>
     <nav className="mobile-bottom-nav" aria-label="Mobile navigation">{tabs.map((tab) => <Link key={tab.href} href={tab.href} className={path === tab.href ? "mobile-nav-item active" : "mobile-nav-item"} aria-current={path === tab.href ? "page" : undefined}><NavIcon name={tab.icon} /><span>{tab.label}</span></Link>)}</nav>
