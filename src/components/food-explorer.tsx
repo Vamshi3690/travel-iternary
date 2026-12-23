@@ -7,6 +7,13 @@ import foodData from "@/data/hyderabad-food.json";
 import { findCommonsPhoto, type CommonsPhoto } from "@/lib/commons-photo";
 import { Button } from "@/components/ui/button";
 import { recommendedFood, type TravelProfile } from "@/lib/travel-profile";
+import { ContributePhotoModal } from "@/components/contribute-photo-modal";
+
+type PromotedFoodCover = {
+  photoUrl: string;
+  authorHandle: string;
+  aestheticScore: number;
+};
 
 type FoodSpot = (typeof foodData.spots)[number];
 type FoodFilter = "All food" | "Famous menus" | "Aesthetic cafés" | "Under ₹200" | "Pure veg / Jain";
@@ -25,6 +32,17 @@ export function FoodExplorer({ profile, toggleSaved, addToTrip, activeDay }: { p
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<FoodSpot | null>(null);
   const [personalized, setPersonalized] = useState(false);
+  const [covers, setCovers] = useState<Record<string, PromotedFoodCover>>({});
+  const [contributeTarget, setContributeTarget] = useState<{ entityType: "food"; entityId: string; entityName: string } | null>(null);
+
+  const loadCovers = () => {
+    fetch("/api/contributions/covers?entityType=food")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => { if (payload?.covers) setCovers(payload.covers); })
+      .catch(() => {});
+  };
+
+  useEffect(() => { loadCovers(); }, []);
   const spots = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
     return (personalized ? recommendedFood(profile) : foodData.spots).filter((spot) => matchesFilter(spot, filter) && (!term || [spot.name, spot.spotType, spot.neighborhood, ...spot.signatureDishes, ...spot.vibeTags, ...spot.dietaryTags].join(" ").toLocaleLowerCase().includes(term)));
@@ -45,17 +63,18 @@ export function FoodExplorer({ profile, toggleSaved, addToTrip, activeDay }: { p
     </div>
 
     <p className="food-result-line" aria-live="polite">Showing <strong>{spots.length}</strong> of {foodData.spots.length} spots · Hours, prices, and menus come from the supplied list</p>
-    {spots.length ? <div className="food-grid">{spots.map((spot, index) => <FoodSpotCard key={spot.id} spot={spot} priority={index < 3} onOpen={() => setSelected(spot)} saved={profile.savedFood.includes(spot.id)} onSave={() => toggleSaved(spot.id)} onAdd={() => addToTrip(spot.id, activeDay)} activeDay={activeDay} />)}</div> : <div className="empty-state"><h3>No food spots found</h3><p>Try another dish or clear the selected filter.</p><Button variant="outline" onClick={() => { setQuery(""); setFilter("All food"); setPersonalized(false); }}>Show all food spots</Button></div>}
+    {spots.length ? <div className="food-grid">{spots.map((spot, index) => <FoodSpotCard key={spot.id} spot={spot} priority={index < 3} promotedCover={covers[spot.id]} onOpen={() => setSelected(spot)} saved={profile.savedFood.includes(spot.id)} onSave={() => toggleSaved(spot.id)} onAdd={() => addToTrip(spot.id, activeDay)} onContribute={() => setContributeTarget({ entityType: "food", entityId: spot.id, entityName: spot.name })} activeDay={activeDay} />)}</div> : <div className="empty-state"><h3>No food spots found</h3><p>Try another dish or clear the selected filter.</p><Button variant="outline" onClick={() => { setQuery(""); setFilter("All food"); setPersonalized(false); }}>Show all food spots</Button></div>}
 
     <FoodSpotDialog spot={selected} onClose={() => setSelected(null)} />
+    <ContributePhotoModal target={contributeTarget} onClose={() => setContributeTarget(null)} onSubmitted={(res) => { if (res.promotedToHero) loadCovers(); }} />
   </section>;
 }
 
-function FoodSpotCard({ spot, priority, onOpen, saved, onSave, onAdd, activeDay }: { spot: FoodSpot; priority: boolean; onOpen: () => void; saved: boolean; onSave: () => void; onAdd: () => void; activeDay: number }) {
+function FoodSpotCard({ spot, priority, promotedCover, onOpen, saved, onSave, onAdd, onContribute, activeDay }: { spot: FoodSpot; priority: boolean; promotedCover?: PromotedFoodCover; onOpen: () => void; saved: boolean; onSave: () => void; onAdd: () => void; onContribute: () => void; activeDay: number }) {
   const dishes = spot.signatureDishes.slice(0, 3);
   return <article className="food-card">
     <div className={`food-visual ${spot.instagramWorthy ? "food-visual-aesthetic" : ""}`}>
-      <FoodSpotPhoto spot={spot} priority={priority} />
+      <FoodSpotPhoto spot={spot} priority={priority} promotedCover={promotedCover} />
       <span className="food-mark" aria-hidden="true"><FoodIcon spotType={spot.spotType} /></span>
       <span className="food-kind">{spot.spotType}</span>
       <div className="food-visual-copy"><h3>{spot.name}</h3></div>
@@ -66,17 +85,18 @@ function FoodSpotCard({ spot, priority, onOpen, saved, onSave, onAdd, activeDay 
       <span className={spot.averageCostForOne <= 200 ? "food-budget student" : "food-budget"}>{spot.budgetTier}</span>
       <div className="food-card-dishes"><span>MUST TRY</span><p>{dishes.join(" · ") || "See spot details"}</p></div>
       <div className="food-card-bottom"><span>{spot.neighborhood}</span><button type="button" onClick={onOpen} aria-label={`See details for ${spot.name}`}>Details <span aria-hidden="true">↗</span></button></div>
-      <div className="food-card-actions"><button type="button" aria-pressed={saved} onClick={onSave}>{saved ? "♥ Saved" : "♡ Save"}</button><button type="button" onClick={onAdd}>Add to Day {activeDay}</button></div>
+      <div className="food-card-actions"><button type="button" aria-pressed={saved} onClick={onSave}>{saved ? "♥ Saved" : "♡ Save"}</button><button type="button" onClick={onAdd}>Add to Day {activeDay}</button><button type="button" onClick={onContribute}>📸 Photo &amp; Tip</button></div>
     </div>
   </article>;
 }
 
-function FoodSpotPhoto({ spot, priority }: { spot: FoodSpot; priority: boolean }) {
+function FoodSpotPhoto({ spot, priority, promotedCover }: { spot: FoodSpot; priority: boolean; promotedCover?: PromotedFoodCover }) {
   const ref = useRef<HTMLDivElement>(null);
   const [photo, setPhoto] = useState<CommonsPhoto | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (promotedCover) return;
     const node = ref.current;
     if (!node) return;
     let cancelled = false;
@@ -90,10 +110,14 @@ function FoodSpotPhoto({ spot, priority }: { spot: FoodSpot; priority: boolean }
     }
     load();
     return () => { cancelled = true; };
-  }, [spot.name]);
+  }, [spot.name, promotedCover]);
 
   return <div ref={ref} className="food-photo-layer">
-    {photo && <>
+    {promotedCover ? <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="food-photo loaded" src={promotedCover.photoUrl} alt={spot.name} />
+      <span className="shot-credit-badge">📸 Shot by @{promotedCover.authorHandle}</span>
+    </> : photo && <>
       <Image className={loaded ? "food-photo loaded" : "food-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1199px) 40vw, 30vw" priority={priority} unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
       <a className="food-photo-credit" href={photo.page} target="_blank" rel="noreferrer" aria-label={`View photo source and license for ${spot.name}`}>Photo source ↗</a>
     </>}

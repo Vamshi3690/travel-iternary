@@ -11,11 +11,62 @@ import {
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
+/** Global destination countries for home discovery and /explore/[countrySlug]. */
+export const countries = pgTable("countries", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  region: text("region").notNull(),
+  flagEmoji: text("flag_emoji").notNull().default("🌍"),
+  tagline: text("tagline").notNull().default(""),
+  isFeatured: boolean("is_featured").default(false).notNull(),
+  heroImageUrl: text("hero_image_url"),
+  heroCreditUsername: text("hero_credit_username"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** Global destination cities linked to countries and referenced by places, spots, restaurants, and stays. */
+export const cities = pgTable("cities", {
+  id: text("id").primaryKey(),
+  countryId: text("country_id")
+    .notNull()
+    .references(() => countries.id),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  stateOrRegion: text("state_or_region"),
+  tagline: text("tagline").notNull().default(""),
+  centerLat: real("center_lat"),
+  centerLng: real("center_lng"),
+  vibeTags: jsonb("vibe_tags").$type<string[]>().default([]).notNull(),
+  recommendedDays: integer("recommended_days").default(3).notNull(),
+  avgDailyBudgetUsd: integer("avg_daily_budget_usd").default(60).notNull(),
+  heroImageUrl: text("hero_image_url"),
+  heroCreditUsername: text("hero_credit_username"),
+  heroGradient: text("hero_gradient")
+    .default("linear-gradient(135deg,#352249,#92517a 52%,#df9a68)")
+    .notNull(),
+  isCurated: boolean("is_curated").default(false).notNull(),
+  placesCount: integer("places_count").default(0).notNull(),
+  foodSpotsCount: integer("food_spots_count").default(0).notNull(),
+  staysCount: integer("stays_count").default(0).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** On-demand city generation requests submitted from global search. */
+export const cityRequests = pgTable("city_requests", {
+  id: text("id").primaryKey(),
+  cityName: text("city_name").notNull(),
+  countryName: text("country_name").notNull().default(""),
+  status: text("status", { enum: ["pending", "queued", "awaiting_data"] }).default("queued").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 /** Places form the world hierarchy: country > state > city > village > neighbourhood. */
 export const places = pgTable("places", {
   id: text("id").primaryKey(),
   type: text("type").notNull().default("city"), // country | state | city | village | neighbourhood
   parentId: text("parent_id"),
+  cityId: text("city_id").references(() => cities.id),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   lat: real("lat"),
@@ -34,6 +85,7 @@ export const placesRelations = relations(places, ({ one, many }) => ({
 /** Spots (things to do) belong to a place. */
 export const spots = pgTable("spots", {
   id: text("id").primaryKey(),
+  cityId: text("city_id").references(() => cities.id),
   placeId: text("place_id")
     .notNull()
     .references(() => places.id),
@@ -151,6 +203,9 @@ export const users = pgTable("users", {
     .default("free"),
   stripeCustomerId: text("stripe_customer_id").unique(),
   stripeSubscriptionId: text("stripe_subscription_id").unique(),
+  proExpiresAt: timestamp("pro_expires_at", { withTimezone: true }),
+  localGuideBadge: boolean("local_guide_badge").default(false).notNull(),
+  featuredShotCount: integer("featured_shot_count").default(0).notNull(),
   preferencesJson: jsonb("preferences_json").$type<Record<string, unknown>>(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -210,6 +265,7 @@ export const summariesRelations = relations(summaries, ({ one }) => ({
 
 export const restaurants = pgTable("restaurants", {
   id: text("id").primaryKey(),
+  cityId: text("city_id").references(() => cities.id),
   spotId: text("spot_id").references(() => spots.id),
   name: text("name").notNull(),
   cuisine: text("cuisine").notNull(),
@@ -242,6 +298,7 @@ export const menuItems = pgTable("menu_items", {
 
 export const stays = pgTable("stays", {
   id: text("id").primaryKey(),
+  cityId: text("city_id").references(() => cities.id),
   spotId: text("spot_id").references(() => spots.id),
   name: text("name").notNull(),
   type: text("type", { enum: ["hostel", "hotel", "heritage"] }).notNull(),
@@ -349,11 +406,70 @@ export const diaryEntries = pgTable("diary_entries", {
   body: text("body").notNull().default(""),
   city: text("city").notNull().default(""),
   entryDate: text("entry_date").notNull(),
+  phase: text("phase", { enum: ["before", "during", "after"] })
+    .notNull()
+    .default("during"),
   mood: text("mood").notNull().default(""),
   tripId: text("trip_id"),
+  slug: text("slug").unique(),
+  authorName: text("author_name"),
   tagsJson: jsonb("tags_json").$type<Array<{ id: string; label: string; type: string }>>().default([]).notNull(),
   photosJson: jsonb("photos_json").$type<string[]>().default([]).notNull(),
+  tripSnapshotJson: jsonb("trip_snapshot_json").$type<{
+    name: string;
+    startDate: string;
+    dayCount: number;
+    stops: Array<{ placeId: string; day: number }>;
+    stays?: Array<{ id: string; name: string; area: string }>;
+  } | null>(),
   isPublic: boolean("is_public").default(false).notNull(),
+  verifiedTrip: boolean("verified_trip").default(false).notNull(),
+  cloneCount: integer("clone_count").default(0).notNull(),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** Traveler-contributed photos & tips with AI moderation, aesthetic scores, and hero promotion. */
+export const entityContributions = pgTable("entity_contributions", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id),
+  authorHandle: text("author_handle").notNull(),
+  entityType: text("entity_type", { enum: ["place", "food", "stay"] }).notNull(),
+  entityId: text("entity_id").notNull(),
+  entityName: text("entity_name").notNull(),
+  photoUrl: text("photo_url").notNull(),
+  storageKey: text("storage_key"),
+  fileFingerprint: text("file_fingerprint").notNull().unique(),
+  tip: text("tip").notNull(),
+  vibeTag: text("vibe_tag").notNull(),
+  licenseAccepted: boolean("license_accepted").default(false).notNull(),
+  moderationStatus: text("moderation_status", {
+    enum: ["pending", "approved", "featured", "rejected"],
+  })
+    .default("pending")
+    .notNull(),
+  rejectionReason: text("rejection_reason"),
+  aestheticScore: real("aesthetic_score").default(0).notNull(),
+  isHeroCover: boolean("is_hero_cover").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+});
+
+/** Immutable Explorer Points ledger for grants (+10/+50) and milestone redemptions (-250/-500/-1000). */
+export const userRewardsLedger = pgTable("user_rewards_ledger", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id),
+  contributionId: text("contribution_id").references(() => entityContributions.id),
+  pointsDelta: integer("points_delta").notNull(),
+  reason: text("reason").notNull(),
+  rewardType: text("reward_type", {
+    enum: ["verified_upload", "featured_shot", "pro_7d", "pro_30d", "partner_voucher"],
+  }).notNull(),
+  voucherCode: text("voucher_code"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

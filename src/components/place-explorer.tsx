@@ -10,6 +10,15 @@ import { Card, CardAction, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { findCommonsPhoto, type CommonsPhoto } from "@/lib/commons-photo";
+import { ContributePhotoModal } from "@/components/contribute-photo-modal";
+
+type PromotedCover = {
+  photoUrl: string;
+  authorHandle: string;
+  aestheticScore: number;
+  tip: string;
+  vibeTag: string;
+};
 
 type Place = (typeof data.places)[number];
 
@@ -89,12 +98,13 @@ function PlaceIcon({ placeId }: { placeId: string }) {
   return <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" style={line}>{art}</svg>;
 }
 
-function PlacePhoto({ place, onOpen, priority }: { place: Place; onOpen: () => void; priority: boolean }) {
+function PlacePhoto({ place, onOpen, priority, promotedCover }: { place: Place; onOpen: () => void; priority: boolean; promotedCover?: PromotedCover }) {
   const visualRef = useRef<HTMLDivElement>(null);
   const [photo, setPhoto] = useState<CommonsPhoto | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (promotedCover) return;
     const node = visualRef.current;
     if (!node) return;
     let cancelled = false;
@@ -115,10 +125,14 @@ function PlacePhoto({ place, onOpen, priority }: { place: Place; onOpen: () => v
     }
     load();
     return () => { cancelled = true; };
-  }, [place.name]);
+  }, [place.name, promotedCover]);
 
   return <div ref={visualRef} className={`place-visual cat-visual-${categoryTone(place.category)}`}>
-    {photo && <>
+    {promotedCover ? <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="place-photo loaded" src={promotedCover.photoUrl} alt={place.name} />
+      <span className="shot-credit-badge">📸 Shot by @{promotedCover.authorHandle}</span>
+    </> : photo && <>
       <Image className={loaded ? "place-photo loaded" : "place-photo"} src={photo.thumbnail} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1199px) 40vw, 30vw" priority={priority} unoptimized onLoad={() => setLoaded(true)} onError={() => { setPhoto(null); setLoaded(false); }} />
       <a className="photo-credit" href={photo.page} target="_blank" rel="noreferrer" aria-label={`View photo source and license for ${place.name}`}>Photo source ↗</a>
     </>}
@@ -135,6 +149,17 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState("curated");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const [covers, setCovers] = useState<Record<string, PromotedCover>>({});
+  const [contributeTarget, setContributeTarget] = useState<{ entityType: "place"; entityId: string; entityName: string } | null>(null);
+
+  const loadCovers = () => {
+    fetch("/api/contributions/covers?entityType=place")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => { if (payload?.covers) setCovers(payload.covers); })
+      .catch(() => {});
+  };
+
+  useEffect(() => { loadCovers(); }, []);
 
   const guideMenuRef = useRef<HTMLDialogElement>(null);
   const categories = useMemo(() => Array.from(new Set(data.places.map((place) => place.category))), []);
@@ -233,11 +258,12 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
           {categories.map((item) => <Button key={item} variant="outline" className={category === item ? "chip active" : "chip"} aria-pressed={category === item} onClick={() => chooseCategory(item)}>{item} <span>{data.places.filter((place) => place.category === item).length}</span></Button>)}
         </div></div>
         <p className="result-line" aria-live="polite">Showing <strong>{places.length}</strong> of {data.places.length} places <span>·</span> All source details are unverified</p>
-        {places.length ? <div className="place-grid">{places.map((place, index) => <PlaceCard key={place.id} place={place} priority={index < 3} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} onOpen={() => setSelectedPlace(place)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
+        {places.length ? <div className="place-grid">{places.map((place, index) => <PlaceCard key={place.id} place={place} priority={index < 3} promotedCover={covers[place.id]} saved={savedIds.includes(place.id)} onToggleSaved={() => toggleSaved(place.id)} onOpen={() => setSelectedPlace(place)} />)}</div> : <div className="empty-state"><h3>{savedOnly && savedIds.length === 0 ? "No saved places yet" : "No places found"}</h3><p>{savedOnly && savedIds.length === 0 ? "Save a place with the heart button and it will appear here." : "Try another search or clear the active filters."}</p><Button variant="outline" className="reset-button" onClick={clearFilters}>Show all places</Button></div>}
       </div>
     </div>
   </section>
-  <PlaceDetailsDialog place={selectedPlace} activeDay={activeDay} saved={selectedPlace ? savedIds.includes(selectedPlace.id) : false} inTrip={selectedPlace ? tripStopIds.includes(selectedPlace.id) : false} onClose={() => setSelectedPlace(null)} onToggleSaved={() => { if (selectedPlace) toggleSaved(selectedPlace.id); }} onAddToTrip={() => { if (selectedPlace) onAddToTrip(selectedPlace.id, activeDay); }} />
+  <PlaceDetailsDialog place={selectedPlace} activeDay={activeDay} saved={selectedPlace ? savedIds.includes(selectedPlace.id) : false} inTrip={selectedPlace ? tripStopIds.includes(selectedPlace.id) : false} onClose={() => setSelectedPlace(null)} onToggleSaved={() => { if (selectedPlace) toggleSaved(selectedPlace.id); }} onAddToTrip={() => { if (selectedPlace) onAddToTrip(selectedPlace.id, activeDay); }} onContribute={() => { if (selectedPlace) setContributeTarget({ entityType: "place", entityId: selectedPlace.id, entityName: selectedPlace.name }); }} />
+  <ContributePhotoModal target={contributeTarget} onClose={() => setContributeTarget(null)} onSubmitted={(res) => { if (res.promotedToHero) loadCovers(); }} />
   </>;
 }
 
@@ -257,7 +283,7 @@ function SidebarLink({ icon, label, count, href }: { icon: string; label: string
   </Link>;
 }
 
-function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggleSaved, onAddToTrip }: {
+function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggleSaved, onAddToTrip, onContribute }: {
   place: Place | null;
   activeDay: number;
   saved: boolean;
@@ -265,6 +291,7 @@ function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggle
   onClose: () => void;
   onToggleSaved: () => void;
   onAddToTrip: () => void;
+  onContribute: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -297,6 +324,7 @@ function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggle
         <p className="place-dialog-note">Hours, descriptions, and visit suggestions come from the supplied places list and have not been independently checked. Confirm current hours, entry rules, and prices before visiting.</p>
       </div>
       <footer className="place-dialog-actions">
+        <Button variant="outline" className="contribute-btn" onClick={onContribute}>📸 Contribute Photo &amp; Tip</Button>
         <Button variant="outline" className={saved ? "dialog-save saved" : "dialog-save"} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥ Saved" : "♡ Save place"}</Button>
         <Button className={inTrip ? "add-trip-button added" : "add-trip-button"} disabled={inTrip} onClick={onAddToTrip}>{inTrip ? "Added to your trip" : `+ Add to Day ${activeDay}`}</Button>
       </footer>
@@ -304,8 +332,8 @@ function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggle
   </dialog>;
 }
 
-function PlaceCard({ place, priority, saved, onToggleSaved, onOpen }: { place: Place; priority: boolean; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
+function PlaceCard({ place, priority, promotedCover, saved, onToggleSaved, onOpen }: { place: Place; priority: boolean; promotedCover?: PromotedCover; saved: boolean; onToggleSaved: () => void; onOpen: () => void }) {
   return <Card as="article" className="photo-place-card">
-    <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} priority={priority} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
+    <CardHeader className="card-top"><PlacePhoto place={place} onOpen={onOpen} priority={priority} promotedCover={promotedCover} /><CardAction><Button variant="outline" size="sm" className={saved ? "save-place saved" : "save-place"} aria-label={saved ? `Remove ${place.name} from saved places` : `Save ${place.name}`} aria-pressed={saved} onClick={onToggleSaved}>{saved ? "♥" : "♡"}<span>{saved ? "Saved" : "Save"}</span></Button></CardAction></CardHeader>
   </Card>;
 }

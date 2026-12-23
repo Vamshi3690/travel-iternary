@@ -2,9 +2,11 @@ import { count, eq } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import {
   cityIngestEvent,
+  cityIngestRequestedEvent,
   inngest,
   itineraryPdfRequestedEvent,
   statsRecomputeEvent,
+  ugcPhotoSubmittedEvent,
 } from "@/server/events/client";
 import { logger } from "@/server/lib/logger";
 
@@ -107,4 +109,58 @@ export const recomputeStatsJob = inngest.createFunction(
   },
 );
 
-export const inngestFunctions = [ingestCityJob, generateItineraryPdfJob, recomputeStatsJob];
+/** Process on-demand city guide requests emitted from global search fallback. */
+export const onDemandCityIngestJob = inngest.createFunction(
+  { id: "on-demand-city-ingest", triggers: [cityIngestRequestedEvent] },
+  async ({ event, step }) => {
+    const { requestId, cityName, countryName } = event.data;
+    await step.run("mark-request-queued", async () => {
+      const db = await getDb();
+      await db
+        .update(schema.cityRequests)
+        .set({ status: "queued" })
+        .where(eq(schema.cityRequests.id, requestId));
+    });
+
+    logger.info({ requestId, cityName, countryName }, "on-demand city ingest requested");
+    return { status: "queued", requestId, cityName, countryName };
+  },
+);
+
+/** Audit/re-index hook fired asynchronously whenever a traveler submits a UGC photo. */
+export const ugcPhotoAuditJob = inngest.createFunction(
+  { id: "ugc-photo-audit", triggers: [ugcPhotoSubmittedEvent] },
+  async ({ event, step }) => {
+    const record = await step.run("load-contribution", async () => {
+      const db = await getDb();
+      const [row] = await db
+        .select()
+        .from(schema.entityContributions)
+        .where(eq(schema.entityContributions.id, event.data.contributionId));
+      return row ?? null;
+    });
+
+    logger.info(
+      {
+        contributionId: event.data.contributionId,
+        status: record?.moderationStatus,
+        score: record?.aestheticScore,
+      },
+      "processed ugc/photo.submitted event",
+    );
+
+    return {
+      contributionId: event.data.contributionId,
+      status: record?.moderationStatus ?? "missing",
+      isHeroCover: record?.isHeroCover ?? false,
+    };
+  },
+);
+
+export const inngestFunctions = [
+  ingestCityJob,
+  onDemandCityIngestJob,
+  generateItineraryPdfJob,
+  recomputeStatsJob,
+  ugcPhotoAuditJob,
+];

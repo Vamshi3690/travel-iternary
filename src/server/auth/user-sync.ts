@@ -87,6 +87,8 @@ export async function deleteClerkUser(
   clerkUserId: string,
 ): Promise<void> {
   const runCleanup = async (executor: Pick<NodePgDatabase<typeof schema>, "delete" | "update">) => {
+    await executor.delete(schema.userRewardsLedger).where(eq(schema.userRewardsLedger.userId, clerkUserId));
+    await executor.delete(schema.entityContributions).where(eq(schema.entityContributions.userId, clerkUserId));
     await executor.delete(schema.diaryEntries).where(eq(schema.diaryEntries.userId, clerkUserId));
     await executor.delete(schema.saved).where(eq(schema.saved.userId, clerkUserId));
     await executor.update(schema.reviews).set({ userId: null }).where(eq(schema.reviews.userId, clerkUserId));

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import placesData from "@/data/hyderabad.json";
 import foodData from "@/data/hyderabad-food.json";
 import { TravelDiary } from "@/components/travel-diary";
+import { RewardsWallet } from "@/components/rewards-wallet";
 import { dietOptions, pacingRules, stayOptions, transitOptions, templateLink, type TravelProfile, type TripSnapshot, type Pacing, type Transit, type StayTier, type FoodPersona } from "@/lib/travel-profile";
 
 type Props = {
@@ -87,8 +88,8 @@ export function ProfileWorkspace({ profile, update, savedPlaces, toggleFood, tog
       <div className="gem-grid">{gems.filter((g) => gemFilter === "All" || g.type === gemFilter).map((gem) => <article className="vault-item" key={gem.id}><small>{gem.type}</small><strong>{gem.name}</strong><p>{gem.area}</p><button type="button" onClick={() => addToTrip(gem.id, activeDay)}>Add to Day {activeDay}</button><button type="button" onClick={() => gem.type === "Food Spots" ? toggleFood(gem.id) : togglePlace(gem.id)}>Remove save</button></article>)}</div>
       {!gems.some((g) => gemFilter === "All" || g.type === gemFilter) && <p className="profile-empty">No saved {gemFilter === "All" ? "gems" : gemFilter.toLowerCase()} yet.</p>}
       </>}
-      {vaultModule === "Travel Diary" && <TravelDiary trips={[...((currentTrip.stops.length || currentTrip.stays?.length) ? [currentTrip] : []), ...profile.vault]} notify={notify} />}
+      {vaultModule === "Travel Diary" && <TravelDiary trips={[...((currentTrip.stops.length || currentTrip.stays?.length) ? [currentTrip] : []), ...profile.vault]} authorName={profile.fullName} notify={notify} />}
     </div>}
-    {panel === "Account" && <div className="profile-card profile-defaults"><div><span className="profile-tier">Free Explorer</span><h3>Subscription</h3><p>Local guide, trip planning and saved collections are available on this device.</p><button className="profile-primary" type="button" onClick={() => notify("Pro billing is not connected yet.")}>Upgrade to Pro</button><small>Checkout is not available in this local version.</small></div><div><h3>Offline downloads</h3><p>City packs require Pro. Offline downloads are not connected in this version.</p></div><div><h3>Referrals</h3><p>Invite tracking and rewards require an account service. No referrals tracked yet.</p></div></div>}
+    {panel === "Account" && <div className="profile-card profile-defaults"><RewardsWallet notify={notify} /><div><span className="profile-tier">Free Explorer</span><h3>Subscription</h3><p>Local guide, trip planning and saved collections are available on this device.</p><button className="profile-primary" type="button" onClick={() => notify("Connect Stripe env vars to enable Pro checkout.")}>Upgrade to Pro</button><small>Or redeem 250 / 500 Explorer Points above to unlock Pro days free.</small></div><div><h3>Offline downloads</h3><p>City packs require Pro. Offline downloads are not connected in this version.</p></div><div><h3>Referrals</h3><p>Invite tracking and rewards require an account service. No referrals tracked yet.</p></div></div>}
   </section>;
 }

@@ -127,6 +127,15 @@ async function runMigrations(db: NodePgDatabase<typeof schema>): Promise<void> {
 
 /** Seed reference data only when the places table is empty. Safe to run on every start. */
 async function seedDb(db: NodePgDatabase<typeof schema>): Promise<void> {
+  const [{ count: countryCount }] = await db.select({ count: count() }).from(schema.countries);
+  if (Number(countryCount) === 0) {
+    const { seedCountries, seedCities } = await import("./seed-discovery");
+    if (seedCountries.length) await db.insert(schema.countries).values(seedCountries).onConflictDoNothing();
+    if (seedCities.length) await db.insert(schema.cities).values(seedCities).onConflictDoNothing();
+    await db.update(schema.places).set({ cityId: "city-hyderabad" }).where(eq(schema.places.slug, "hyderabad"));
+    logger.info("seeded %s countries, %s cities", seedCountries.length, seedCities.length);
+  }
+
   const [{ count: placeCount }] = await db.select({ count: count() }).from(schema.places);
   if (Number(placeCount) > 0) return;
 
@@ -137,6 +146,7 @@ async function seedDb(db: NodePgDatabase<typeof schema>): Promise<void> {
   if (seedCosts.length) await db.insert(schema.costs).values(seedCosts);
   if (seedVerifications.length) await db.insert(schema.verifications).values(seedVerifications);
   if (seedTranslations.length) await db.insert(schema.translations).values(seedTranslations);
+  await db.update(schema.places).set({ cityId: "city-hyderabad" }).where(eq(schema.places.slug, "hyderabad"));
   logger.info("seeded %s places, %s spots", seedPlaces.length, seedSpots.length);
 }
 

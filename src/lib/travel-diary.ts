@@ -1,7 +1,37 @@
+export type TripPhase = "before" | "during" | "after";
 export type DiaryTag = { type: "place" | "food" | "stay"; id: string; label: string };
+export type DiaryTripSnapshot = {
+  name: string;
+  startDate: string;
+  dayCount: number;
+  stops: Array<{ placeId: string; day: number }>;
+  stays?: Array<{ id: string; name: string; area: string }>;
+};
 export type DiaryEntry = {
-  id: string; title: string; body: string; city: string; date: string; mood: string;
-  tripId: string; tags: DiaryTag[]; photos: string[]; isPublic: boolean; updatedAt: string;
+  id: string;
+  title: string;
+  body: string;
+  city: string;
+  date: string;
+  phase: TripPhase;
+  mood: string;
+  tripId: string;
+  tags: DiaryTag[];
+  photos: string[];
+  isPublic: boolean;
+  slug?: string | null;
+  authorName?: string | null;
+  verifiedTrip?: boolean;
+  cloneCount?: number;
+  tripSnapshot?: DiaryTripSnapshot | null;
+  publishedAt?: string | null;
+  updatedAt: string;
+};
+
+export const TRIP_PHASE_LABELS: Record<TripPhase, string> = {
+  before: "Before trip",
+  during: "During trip",
+  after: "After trip",
 };
 
 export function diaryDate() {
@@ -9,9 +39,37 @@ export function diaryDate() {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
+/** Suggest Before / During / After based on a linked trip's dates. */
+export function suggestTripPhase(trip?: { startDate: string; dayCount: number } | null): TripPhase {
+  if (!trip?.startDate) return "during";
+  const today = diaryDate();
+  if (today < trip.startDate) return "before";
+  const end = new Date(`${trip.startDate}T12:00:00`);
+  end.setDate(end.getDate() + Math.max(1, trip.dayCount) - 1);
+  const endDate = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, "0")}-${String(end.getDate()).padStart(2, "0")}`;
+  return today > endDate ? "after" : "during";
+}
+
 export function newDiaryEntry(): DiaryEntry {
   const id = globalThis.crypto?.randomUUID?.() ?? `diary-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  return { id, title: "", body: "", city: "Hyderabad", date: diaryDate(), mood: "", tripId: "", tags: [], photos: [], isPublic: false, updatedAt: new Date().toISOString() };
+  return {
+    id,
+    title: "",
+    body: "",
+    city: "Hyderabad",
+    date: diaryDate(),
+    phase: "during",
+    mood: "",
+    tripId: "",
+    tags: [],
+    photos: [],
+    isPublic: false,
+    slug: null,
+    verifiedTrip: false,
+    cloneCount: 0,
+    tripSnapshot: null,
+    updatedAt: new Date().toISOString(),
+  };
 }
 
 function openDiary(): Promise<IDBDatabase> {
@@ -34,7 +92,10 @@ async function diaryOperation<T>(mode: IDBTransactionMode, operation: (store: ID
   });
 }
 
-export const listDiary = () => diaryOperation<DiaryEntry[]>("readonly", (store) => store.getAll());
+export const listDiary = async (): Promise<DiaryEntry[]> => {
+  const items = await diaryOperation<DiaryEntry[]>("readonly", (store) => store.getAll());
+  return items.map((item) => ({ ...item, phase: item.phase ?? "during" }));
+};
 export const saveDiary = (entry: DiaryEntry) => diaryOperation<IDBValidKey>("readwrite", (store) => store.put(entry));
 export const deleteDiary = (id: string) => diaryOperation<undefined>("readwrite", (store) => store.delete(id));
 
@@ -61,9 +122,21 @@ export function preparePhoto(file: File): Promise<string> {
   });
 }
 
-// A shared link contains a snapshot, including photos, only after explicit publication.
+// Local-only fallback link for signed-out entries. Signed-in entries use `/travelogues/<slug>`.
 export function travelogueLink(entry: DiaryEntry) {
-  const json = JSON.stringify({ title: entry.title, body: entry.body, city: entry.city, date: entry.date, mood: entry.mood, tags: entry.tags, photos: entry.photos });
+  if (entry.slug) {
+    return `${window.location.origin}/travelogues/${encodeURIComponent(entry.slug)}`;
+  }
+  const json = JSON.stringify({
+    title: entry.title,
+    body: entry.body,
+    city: entry.city,
+    date: entry.date,
+    phase: entry.phase,
+    mood: entry.mood,
+    tags: entry.tags,
+    photos: entry.photos,
+  });
   const bytes = new TextEncoder().encode(json);
   let binary = "";
   for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
@@ -76,9 +149,20 @@ export function readTravelogue(hash: string): DiaryEntry | null {
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const data = JSON.parse(new TextDecoder().decode(bytes));
     if (typeof data.title !== "string" || typeof data.body !== "string" || typeof data.city !== "string" || typeof data.date !== "string" || !Array.isArray(data.tags) || !Array.isArray(data.photos)) return null;
-    return { id: "shared-travelogue", title: data.title, body: data.body, city: data.city, date: data.date,
-      mood: typeof data.mood === "string" ? data.mood : "", tripId: "", isPublic: true, updatedAt: "",
+    const phase: TripPhase = data.phase === "before" || data.phase === "after" ? data.phase : "during";
+    return {
+      id: "shared-travelogue",
+      title: data.title,
+      body: data.body,
+      city: data.city,
+      date: data.date,
+      phase,
+      mood: typeof data.mood === "string" ? data.mood : "",
+      tripId: "",
+      isPublic: true,
+      updatedAt: "",
       tags: data.tags.filter((tag: DiaryTag) => tag && ["place", "food", "stay"].includes(tag.type) && typeof tag.id === "string" && typeof tag.label === "string"),
-      photos: data.photos.filter((photo: unknown) => typeof photo === "string" && /^data:image\/jpeg;base64,/.test(photo)) };
+      photos: data.photos.filter((photo: unknown) => typeof photo === "string" && /^data:image\/jpeg;base64,|^https?:\/\//.test(photo)),
+    };
   } catch { return null; }
 }

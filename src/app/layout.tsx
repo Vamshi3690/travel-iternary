@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { shadcn } from "@clerk/ui/themes";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
+import { wayfoundClerkAppearance } from "@/lib/clerk-appearance";
 import { AppNavigation } from "@/components/app-navigation";
 import { TravelExperience } from "@/components/travel-experience";
 
@@ -15,7 +15,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ClerkProvider appearance={{ theme: shadcn }}>
+        <ClerkProvider appearance={wayfoundClerkAppearance}>
           <AppNavigation />
           <TravelExperience>{children}</TravelExperience>
         </ClerkProvider>

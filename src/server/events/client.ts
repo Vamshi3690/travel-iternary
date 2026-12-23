@@ -9,6 +9,15 @@ export const cityIngestEvent = eventType("app/city.ingest", {
   }),
 });
 
+export const cityIngestRequestedEvent = eventType("city/ingest.requested", {
+  schema: z.object({
+    requestId: z.string().min(1),
+    cityName: z.string().min(1),
+    countryName: z.string(),
+    requestedBy: z.string().optional(),
+  }),
+});
+
 export const itineraryPdfRequestedEvent = eventType("app/itinerary.pdf.requested", {
   schema: z.object({
     tripId: z.string().min(1),
@@ -19,6 +28,14 @@ export const itineraryPdfRequestedEvent = eventType("app/itinerary.pdf.requested
 export const statsRecomputeEvent = eventType("app/stats.recompute", {
   schema: z.object({
     placeId: z.string().optional(),
+  }),
+});
+
+export const ugcPhotoSubmittedEvent = eventType("ugc/photo.submitted", {
+  schema: z.object({
+    contributionId: z.string().min(1),
+    entityType: z.enum(["place", "food", "stay"]),
+    entityId: z.string().min(1),
   }),
 });
 
