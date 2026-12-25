@@ -1,5 +1,6 @@
 import {
   boolean,
+  index,
   integer,
   jsonb,
   numeric,
@@ -8,6 +9,7 @@ import {
   real,
   text,
   timestamp,
+  varchar,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
@@ -96,6 +98,7 @@ export const spots = pgTable("spots", {
   description: text("description").notNull(),
   lat: real("lat"),
   lng: real("lng"),
+  h3Index: varchar("h3_index", { length: 15 }),
   durationMin: integer("duration_min"), // minutes
   durationMax: integer("duration_max"), // minutes
   hoursJson: jsonb("hours_json"), // { timezone, weekly: [{ day, open, close }], exceptions: [...] }
@@ -106,7 +109,7 @@ export const spots = pgTable("spots", {
   ratingCount: integer("rating_count").default(0).notNull(),
   status: text("status").default("active").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
+}, (t) => [index("idx_spots_h3_index").on(t.h3Index)]);
 
 export const spotsRelations = relations(spots, ({ one, many }) => ({
   place: one(places, { fields: [spots.placeId], references: [places.id] }),

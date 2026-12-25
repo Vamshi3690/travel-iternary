@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb } from "@/server/db";
-import { getCountryBySlug, listCities } from "@/server/db/repositories/discovery-repository";
+import {
+  getCountryBySlug,
+  getFallbackDiscoveryData,
+  listCities,
+} from "@/server/db/repositories/discovery-repository";
+import { logger } from "@/server/lib/logger";
 import { PopularCitiesGrid } from "@/components/home/PopularCitiesGrid";
 
 export const dynamic = "force-dynamic";
@@ -12,14 +17,25 @@ export default async function CountryExplorePage({
   params: Promise<{ countrySlug: string }>;
 }) {
   const { countrySlug } = await params;
-  const db = await getDb();
-  const country = await getCountryBySlug(db, countrySlug);
+  let country = null;
+  let cities: Awaited<ReturnType<typeof listCities>> = [];
+
+  try {
+    const db = await getDb();
+    country = await getCountryBySlug(db, countrySlug);
+    if (country) {
+      cities = await listCities(db, { countrySlug });
+    }
+  } catch (err) {
+    logger.warn({ err, countrySlug }, "Neon unreachable on country explore SSR; using fallback");
+    const fallback = getFallbackDiscoveryData();
+    country = fallback.countries.find((item) => item.slug === countrySlug) ?? null;
+    cities = fallback.cities.filter((item) => item.countrySlug === countrySlug);
+  }
 
   if (!country) {
     notFound();
   }
-
-  const cities = await listCities(db, { countrySlug });
 
   return (
     <main className="country-explore-page">

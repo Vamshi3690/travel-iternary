@@ -1,6 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/server/db/schema";
+import { seedCities, seedCountries } from "@/server/db/seed-discovery";
 
 export type DiscoveryCountry = {
   id: string;
@@ -280,5 +281,64 @@ export async function searchGlobalDiscovery(
   return {
     countries: matchingCountries,
     cities: matchingCities,
+  };
+}
+
+/** Static starter fallback when PostgreSQL/Neon is temporarily unreachable (e.g. local DNS drop). */
+export function getFallbackDiscoveryData() {
+  const counts = new Map<string, number>();
+  for (const city of seedCities) {
+    counts.set(city.countryId, (counts.get(city.countryId) ?? 0) + 1);
+  }
+
+  const countries: DiscoveryCountry[] = seedCountries
+    .map((country) => ({
+      id: country.id,
+      slug: country.slug,
+      name: country.name,
+      region: country.region,
+      flagEmoji: country.flagEmoji ?? "🌍",
+      tagline: country.tagline ?? "",
+      isFeatured: Boolean(country.isFeatured),
+      heroCreditUsername: country.heroCreditUsername ?? null,
+      activeCityCount: counts.get(country.id) ?? 0,
+    }))
+    .sort((a, b) => b.activeCityCount - a.activeCityCount || a.name.localeCompare(b.name));
+
+  const countryMap = new Map(countries.map((c) => [c.id, c]));
+  const cities: DiscoveryCity[] = seedCities
+    .map((city): DiscoveryCity | null => {
+      const country = countryMap.get(city.countryId);
+      if (!country) return null;
+      return {
+        id: city.id,
+        countryId: city.countryId,
+        countrySlug: country.slug,
+        countryName: country.name,
+        countryFlag: country.flagEmoji,
+        slug: city.slug,
+        name: city.name,
+        stateOrRegion: city.stateOrRegion ?? null,
+        tagline: city.tagline ?? "",
+        centerLat: city.centerLat ?? null,
+        centerLng: city.centerLng ?? null,
+        vibeTags: city.vibeTags ?? [],
+        recommendedDays: city.recommendedDays ?? 3,
+        avgDailyBudgetUsd: city.avgDailyBudgetUsd ?? 60,
+        heroImageUrl: city.heroImageUrl ?? null,
+        heroCreditUsername: city.heroCreditUsername ?? null,
+        heroGradient: city.heroGradient ?? "linear-gradient(135deg,#352249,#92517a 52%,#df9a68)",
+        isCurated: Boolean(city.isCurated),
+        placesCount: city.placesCount ?? 0,
+        foodSpotsCount: city.foodSpotsCount ?? 0,
+        staysCount: city.staysCount ?? 0,
+      };
+    })
+    .filter((city): city is DiscoveryCity => city !== null);
+
+  return {
+    countries,
+    cities,
+    templates: CURATED_STARTER_TEMPLATES,
   };
 }

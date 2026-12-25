@@ -1214,3 +1214,174 @@ body,.trip-workspace,.site-header,.photo-place-card,.guide-note,.trip-rail,.time
 .ledger-delta.plus{color:var(--status-open-text)}
 .ledger-delta.minus{color:var(--red)}
 @media(max-width:767px){.rewards-milestones{grid-template-columns:1fr}.rewards-quota{justify-items:start}}
+
+/* Uber H3 + Google Maps Explorer */
+.h3-map-page{max-width:1120px;margin:0 auto;padding:36px 24px 72px}
+.h3-explorer{display:grid;gap:18px}
+.h3-explorer-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.h3-explorer-head .eyebrow{color:var(--accent-primary);margin-bottom:6px}
+.h3-explorer-head h1{margin:0;font:700 clamp(28px,4.2vw,42px)/1.1 Inter,"Manrope",sans-serif;letter-spacing:-.03em}
+.h3-explorer-head .intro{margin:10px 0 0;max-width:650px}
+.h3-explorer-head code,.h3-map-hint code,.h3-spot-card code{padding:2px 6px;border-radius:6px;background:var(--bg-surface-subtle);font:500 12px "JetBrains Mono","IBM Plex Mono",monospace}
+.h3-metrics{display:flex;flex-wrap:wrap;gap:8px}
+.h3-metrics span{padding:7px 11px;border:1px solid #e5e5e0;border-radius:999px;background:#fff;color:var(--text-primary);font-size:12px;font-weight:600}
+:root[data-theme="dark"] .h3-metrics span{background:var(--bg-surface);border-color:var(--border-hairline)}
+.h3-preset-row{justify-content:flex-start;margin-top:0}
+.h3-map-shell{width:100%;overflow:hidden;border:1px solid #e5e5e0;border-radius:16px;background:var(--bg-surface-subtle);box-shadow:0 8px 28px rgba(20,20,19,.06)}
+:root[data-theme="dark"] .h3-map-shell{border-color:var(--border-hairline)}
+.h3-map-fallback{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:36px 32px;border:1px dashed #d5d4cd;border-radius:16px;background:var(--bg-surface)}
+.h3-map-fallback .eyebrow{color:var(--accent-primary);margin:0}
+.h3-map-fallback h3{margin:0;font:700 22px/1.25 Inter,"Manrope",sans-serif}
+.h3-map-fallback p{margin:0;max-width:620px;color:var(--text-secondary);font-size:14px;line-height:1.6}
+.h3-cell-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.h3-cell-pill{padding:6px 10px;border:1px solid #e5e5e0;border-radius:999px;background:var(--bg-surface-subtle);color:var(--text-secondary);font-size:11px}
+:root[data-theme="dark"] .h3-cell-pill{border-color:var(--border-hairline)}
+.h3-cell-pill.center{border-color:var(--accent-primary);background:var(--accent-primary);color:#fff;font-weight:700}
+.h3-map-hint{font-size:12px!important;color:var(--text-muted)!important}
+.h3-status-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid #e5e5e0;border-radius:12px;background:var(--bg-surface);color:var(--text-secondary);font-size:12px}
+:root[data-theme="dark"] .h3-status-strip{border-color:var(--border-hairline)}
+.h3-status-strip strong{color:var(--accent-primary)}
+.h3-spots-list{display:grid;gap:12px;margin-top:8px}
+.h3-spots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.h3-spot-card{display:grid;gap:5px;padding:14px 16px;border:1px solid #e5e5e0;border-radius:12px;background:var(--bg-surface)}
+:root[data-theme="dark"] .h3-spot-card{border-color:var(--border-hairline)}
+.h3-spot-card span{color:var(--text-secondary);font-size:12px}
+
+/* Redesigned Visual 3-Pane Plan Workspace */
+.plan-v2{position:relative;width:100vw;margin:0 0 48px calc(50% - 50vw);padding:26px clamp(16px,3vw,42px) 40px;background:var(--bg-canvas);border-top:1px solid var(--border-hairline);display:grid;gap:16px}
+.plan-v2-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1480px;width:100%;margin:0 auto}
+.plan-v2-header .eyebrow{color:var(--accent-primary);margin-bottom:4px}
+.plan-v2-header h2{margin:0;font:700 clamp(26px,3.6vw,36px)/1.12 Inter,"Manrope",sans-serif;letter-spacing:-.03em}
+.plan-v2-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.plan-v2-input{height:40px;padding:0 12px;border:1px solid #e5e5e0;border-radius:10px;background:var(--bg-surface);color:var(--text-primary);font:500 13px Inter,"Manrope",sans-serif}
+.plan-magic-btn{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:#FF5A5F;color:#fff;font:700 13px Inter,"Manrope",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(255,90,95,.28);transition:transform .12s,background-color .15s}
+.plan-magic-btn:hover{background:#e0484d;transform:translateY(-1px)}
+.plan-icon-btn{width:40px;height:40px;border:1px solid #e5e5e0;border-radius:10px;background:var(--bg-surface);cursor:pointer;font-size:16px}
+.plan-prompt-bar{display:flex;align-items:center;gap:8px;max-width:1480px;width:100%;margin:0 auto;padding:6px 6px 6px 10px;border:1px solid #e5e5e0;border-radius:999px;background:var(--bg-surface);box-shadow:0 4px 16px rgba(20,20,19,.04)}
+.plan-mic-btn{width:36px;height:36px;border:0;border-radius:999px;background:var(--bg-surface-subtle);cursor:pointer;font-size:16px;flex:none}
+.plan-prompt-bar input{flex:1;min-width:0;border:0;background:transparent;color:var(--text-primary);font:500 13px Inter,"Manrope",sans-serif;outline:none}
+.plan-prompt-go{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--text-primary);color:var(--bg-surface);font:600 12px Inter,"Manrope",sans-serif;cursor:pointer;flex:none}
+
+.plan-v2-panes{display:grid;grid-template-columns:188px minmax(0,1.08fr) minmax(360px,.92fr);gap:18px;max-width:1480px;width:100%;margin:0 auto;align-items:start}
+.plan-day-rail,.plan-timeline-pane,.plan-map-pane{min-width:0;border:1px solid #e5e5e0;border-radius:16px;background:var(--bg-surface);box-shadow:0 2px 8px rgba(20,20,19,.04)}
+:root[data-theme="dark"] .plan-day-rail,:root[data-theme="dark"] .plan-timeline-pane,:root[data-theme="dark"] .plan-map-pane,:root[data-theme="dark"] .plan-v2-input,:root[data-theme="dark"] .plan-icon-btn,:root[data-theme="dark"] .plan-prompt-bar{border-color:var(--border-hairline)}
+
+.plan-day-rail{position:sticky;top:14px;padding:10px;display:grid;gap:6px}
+.plan-day-pill{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--text-secondary);text-align:left;cursor:pointer}
+.plan-day-pill:hover{background:var(--bg-surface-subtle)}
+.plan-day-pill.active{border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08);color:var(--text-primary)}
+.plan-day-num{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--bg-surface-subtle);font-size:11px;font-weight:700;flex:none}
+.plan-day-pill.active .plan-day-num{background:#FF5A5F;color:#fff}
+.plan-day-meta{display:grid;gap:2px;min-width:0}
+.plan-day-meta strong{font-size:13px}
+.plan-day-meta small{font-size:10px;color:var(--text-muted)}
+.plan-day-dots{display:flex;gap:4px;margin-top:2px}
+.plan-day-dots i{width:7px;height:7px;border-radius:999px;display:inline-block}
+.plan-day-dots .conflict-dot{background:#DC2626!important;box-shadow:0 0 0 2px rgba(220,38,38,.25)}
+
+.plan-timeline-pane{min-width:0;overflow:hidden;padding:20px;display:grid;gap:14px}
+.plan-day-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.plan-day-top .eyebrow{color:var(--accent-primary);margin-bottom:3px}
+.plan-day-top h3{margin:0;font:700 24px/1.15 Inter,"Manrope",sans-serif}
+.plan-day-actions{display:flex;flex-wrap:wrap;gap:8px}
+.plan-audio-btn{min-height:36px;padding:0 13px;border:1px solid #e5e5e0;border-radius:999px;background:var(--bg-surface);color:var(--text-primary);font:600 12px Inter,"Manrope",sans-serif;cursor:pointer}
+.plan-audio-btn.active{border-color:#3B82F6;background:#3B82F6;color:#fff}
+.plan-ghost-btn{min-height:36px;padding:0 12px;border:1px solid #e5e5e0;border-radius:999px;background:var(--bg-surface-subtle);color:var(--text-secondary);font:600 12px Inter,"Manrope",sans-serif;cursor:pointer}
+.plan-ghost-btn:disabled{opacity:.45;cursor:not-allowed}
+.plan-status-banner{margin:0;padding:10px 14px;border-radius:10px;background:var(--bg-surface-subtle);color:var(--text-primary);font-size:12px;font-weight:600}
+
+.plan-stay-anchor{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(59,130,246,.35);border-left:4px solid #3B82F6;border-radius:12px;background:rgba(59,130,246,.08)}
+.plan-stay-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,.16);font-size:20px;flex:none}
+.plan-stay-copy{flex:1;min-width:0;display:grid;gap:2px}
+.plan-stay-copy strong{font-size:14px}
+.plan-stay-copy small{font-size:12px;color:var(--text-secondary)}
+.plan-stay-toggle{min-height:32px;padding:0 12px;border:1px solid rgba(59,130,246,.4);border-radius:999px;background:var(--bg-surface);color:#3B82F6;font:600 12px Inter,"Manrope",sans-serif;cursor:pointer}
+.plan-stay-form{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--bg-surface-subtle)}
+.plan-stay-form input{flex:1;min-width:140px;height:36px;padding:0 10px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font-size:12px}
+
+.plan-cards-list{display:grid;gap:4px}
+.plan-travel-cue{display:flex;align-items:center;margin:4px 0 4px 26px;padding-left:14px;border-left:2px dashed #d6d3cb}
+.plan-travel-cue span{padding:3px 9px;border-radius:999px;background:var(--bg-surface-subtle);color:var(--text-secondary);font:600 11px "JetBrains Mono","IBM Plex Mono",monospace}
+.plan-travel-cue.walk span{color:#0f766e}
+.plan-stop-card{display:flex;gap:14px;padding:12px;border:1px solid #e5e5e0;border-left:4px solid #FF5A5F;border-radius:14px;background:var(--bg-surface);cursor:grab;transition:box-shadow .15s,border-color .15s}
+.plan-stop-card:hover{box-shadow:0 6px 18px rgba(20,20,19,.07)}
+.plan-stop-card.conflict{border-color:#DC2626;background:rgba(220,38,38,.05)}
+.plan-stop-thumb{position:relative;width:78px;height:78px;border-radius:12px;display:grid;place-items:center;font-size:30px;overflow:hidden;flex:none}
+.plan-stop-thumb img{width:100%;height:100%;object-fit:cover}
+.plan-stop-badge{position:absolute;top:5px;left:5px;display:grid;place-items:center;width:22px;height:22px;border-radius:999px;color:#fff;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+.plan-stop-body{flex:1;min-width:0;display:grid;gap:5px}
+.plan-stop-top-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.plan-time-chip,.plan-kind-chip,.plan-closed-chip{padding:3px 8px;border-radius:999px;font:600 10px Inter,"Manrope",sans-serif}
+.plan-time-chip{background:var(--bg-surface-subtle);color:var(--text-secondary)}
+.plan-closed-chip{background:#fee2e2;color:#b91c1c}
+.plan-stop-body h4{margin:0;font:700 16px/1.25 Inter,"Manrope",sans-serif}
+.plan-stop-sub{margin:0;font-size:12px;color:var(--text-secondary)}
+.plan-stop-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.plan-stop-actions button{min-height:28px;padding:0 9px;border:1px solid #e5e5e0;border-radius:999px;background:var(--bg-surface);color:var(--text-secondary);font:600 11px Inter,"Manrope",sans-serif;cursor:pointer}
+.plan-stop-actions button:disabled{opacity:.4;cursor:not-allowed}
+.plan-fix-btn{border-color:#16a34a!important;background:#dcfce7!important;color:#166534!important}
+
+.plan-meal-slot{display:grid;gap:8px;margin:4px 0 4px 26px;padding-left:14px;border-left:2px dashed #fcd34d}
+.plan-meal-slot-btn{justify-self:start;min-height:30px;padding:0 12px;border:1px dashed #F59E0B;border-radius:999px;background:rgba(245,158,11,.08);color:#b45309;font:600 11px Inter,"Manrope",sans-serif;cursor:pointer}
+:root[data-theme="dark"] .plan-meal-slot-btn{color:#fbbf24}
+.plan-inline-picker{display:grid;gap:8px;padding:10px;border-radius:10px;background:var(--bg-surface-subtle)}
+.plan-inline-picker.amber{background:rgba(245,158,11,.09)}
+.plan-inline-picker small{font-size:11px;color:var(--text-secondary);font-weight:600}
+.plan-picker-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.plan-picker-row button{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--border-hairline);border-radius:9px;background:var(--bg-surface);text-align:left;cursor:pointer}
+.plan-picker-row strong{font-size:12px}
+.plan-picker-row span{font-size:10px;color:var(--text-muted)}
+
+.plan-empty-box{display:grid;justify-items:center;gap:10px;padding:38px 20px;border:1px dashed #d5d4cd;border-radius:14px;text-align:center}
+.plan-empty-box>span{font-size:30px}
+.plan-empty-box h4,.plan-empty-box p{margin:0}
+.plan-empty-box p{font-size:13px;color:var(--text-secondary);max-width:340px}
+
+.plan-swipe-strip{min-width:0;padding-top:14px;border-top:1px solid var(--border-hairline);display:grid;gap:10px}
+.plan-swipe-head{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.plan-swipe-head a{color:var(--accent-primary);font-weight:600}
+.plan-swipe-row{display:flex;gap:10px;min-width:0;width:100%;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#d6d3cb transparent;scroll-snap-type:x proximity}
+.plan-swipe-row::-webkit-scrollbar{height:6px}
+.plan-swipe-row::-webkit-scrollbar-track{background:transparent}
+.plan-swipe-row::-webkit-scrollbar-thumb{background:#d6d3cb;border-radius:999px}
+.plan-swipe-row::-webkit-scrollbar-thumb:hover{background:#b5b0a6}
+.plan-swipe-card{flex:0 0 156px;scroll-snap-align:start;display:grid;grid-template-rows:84px auto auto 1fr;gap:6px;padding:9px;border:1px solid #e5e5e0;border-radius:12px;background:var(--bg-canvas)}
+.plan-swipe-thumb{height:84px;border-radius:8px;display:grid;place-items:center;font-size:28px;overflow:hidden}
+.plan-swipe-thumb img{width:100%;height:100%;object-fit:cover}
+.plan-swipe-card strong{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
+.plan-swipe-card small{font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-swipe-card button{align-self:end;min-height:30px;border:0;border-radius:999px;color:#fff;font:600 11px Inter,"Manrope",sans-serif;cursor:pointer}
+
+.plan-map-pane{position:sticky;top:16px;padding:16px;display:grid;gap:12px}
+.plan-map-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.plan-map-head .eyebrow{color:var(--accent-primary);margin-bottom:2px}
+.plan-map-head h3{margin:0;font:700 20px/1.15 Inter,"Manrope",sans-serif}
+.plan-map-controls{display:flex;align-items:center;gap:8px}
+.plan-map-type-toggle{display:inline-flex;padding:2px;border:1px solid var(--border-hairline);border-radius:999px;background:var(--bg-surface-subtle)}
+.plan-map-type-toggle button{height:26px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--text-secondary);font:600 11px Inter,"Manrope",sans-serif;cursor:pointer}
+.plan-map-type-toggle button.active{background:var(--bg-surface);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.plan-map-count{padding:5px 10px;border-radius:999px;background:var(--bg-surface-subtle);font-size:11px;font-weight:600;white-space:nowrap}
+.plan-google-map-box{height:clamp(380px,52vh,520px);width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border-hairline)}
+.plan-visual-map{position:relative;height:clamp(360px,48vh,480px);border-radius:12px;overflow:hidden;border:1px solid var(--border-hairline);background:#f7f5ef}
+:root[data-theme="dark"] .plan-visual-map{background:#23211d}
+.plan-visual-map-svg{position:absolute;inset:0;width:100%;height:100%}
+.plan-visual-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border:2.5px solid #fff;border-radius:999px;color:#fff;font:700 12px "JetBrains Mono","IBM Plex Mono",monospace;box-shadow:0 4px 12px rgba(0,0,0,.22);text-decoration:none;transition:transform .12s}
+.plan-visual-pin:hover{transform:translate(-50%,-50%) scale(1.16);z-index:5}
+.plan-visual-legend{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#141413;font:600 10px Inter,"Manrope",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.plan-visual-legend span{display:inline-flex;align-items:center;gap:4px}
+.plan-visual-legend i{width:8px;height:8px;border-radius:999px;display:inline-block}
+.plan-map-empty{display:grid;justify-items:center;gap:6px;padding:48px 18px;border-radius:12px;background:var(--bg-surface-subtle);text-align:center}
+.plan-map-empty span{font-size:28px}
+.plan-map-empty p{margin:0;font-size:12px;color:var(--text-secondary)}
+.plan-map-key-hint{margin:0;font-size:11px;color:var(--text-muted);line-height:1.45}
+.plan-map-key-hint code{padding:1px 5px;border-radius:5px;background:var(--bg-surface-subtle);font:500 10px "JetBrains Mono",monospace}
+.plan-pin-index{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:240px;overflow-y:auto;scrollbar-width:thin}
+.plan-pin-index li{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:8px;font-size:12px}
+.plan-pin-index li:hover{background:var(--bg-surface-subtle)}
+.plan-pin-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;color:#fff;font-size:11px;font-weight:700;flex:none}
+.plan-pin-index li>div{min-width:0}
+.plan-pin-index strong,.plan-pin-index small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-pin-index small{font-size:11px;color:var(--text-muted)}
+
+@media(max-width:1180px){.plan-v2-panes{grid-template-columns:168px minmax(0,1fr)}.plan-map-pane{grid-column:1/-1;position:static}.plan-google-map-box{height:400px}}
+@media(max-width:767px){.plan-v2-panes{grid-template-columns:1fr}.plan-day-rail{position:static;display:flex;overflow-x:auto}.plan-day-pill{flex:0 0 128px}.plan-stop-thumb{width:64px;height:64px}.plan-google-map-box{height:320px}}
