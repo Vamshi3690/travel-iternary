@@ -299,22 +299,64 @@ export const menuItems = pgTable("menu_items", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-export const stays = pgTable("stays", {
-  id: text("id").primaryKey(),
-  cityId: text("city_id").references(() => cities.id),
-  spotId: text("spot_id").references(() => spots.id),
-  name: text("name").notNull(),
-  type: text("type", { enum: ["hostel", "hotel", "heritage"] }).notNull(),
-  pricePerNight: numeric("price_per_night", { precision: 10, scale: 2 }),
-  currency: text("currency").notNull().default("INR"),
-  ratingAvg: real("rating_avg"),
-  address: text("address"),
-  lat: real("lat"),
-  lng: real("lng"),
-  tags: jsonb("tags").$type<string[]>(),
-  isSample: boolean("is_sample").default(false).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
+export const stays = pgTable(
+  "stays",
+  {
+    id: text("id").primaryKey(),
+    cityId: text("city_id").references(() => cities.id),
+    spotId: text("spot_id").references(() => spots.id),
+    name: text("name").notNull(),
+    type: text("type", { enum: ["hostel", "hotel", "heritage"] }).notNull(),
+    stayTier: text("stay_tier", {
+      enum: ["hostel_budget", "boutique_mid", "heritage_luxury"],
+    }),
+    propertyType: text("property_type"),
+    neighborhood: text("neighborhood"),
+    routingCluster: text("routing_cluster"),
+    pricePerNight: numeric("price_per_night", { precision: 10, scale: 2 }),
+    nightlyRateInr: integer("nightly_rate_inr"),
+    nightlyRateUsd: integer("nightly_rate_usd"),
+    currency: text("currency").notNull().default("INR"),
+    ratingAvg: real("rating_avg"),
+    address: text("address"),
+    lat: real("lat"),
+    lng: real("lng"),
+    h3Res7: varchar("h3_res7", { length: 15 }),
+    h3Res9: varchar("h3_res9", { length: 15 }),
+    nearestMetroStation: text("nearest_metro_station"),
+    metroWalkMinutes: integer("metro_walk_minutes"),
+    vibeTags: jsonb("vibe_tags").$type<string[]>().default([]),
+    tags: jsonb("tags").$type<string[]>(),
+    bookingAffiliateUrl: text("booking_affiliate_url"),
+    agodaAffiliateUrl: text("agoda_affiliate_url"),
+    hostelworldAffiliateUrl: text("hostelworld_affiliate_url"),
+    heroImageUrl: text("hero_image_url"),
+    heroCreditUsername: text("hero_credit_username"),
+    isSample: boolean("is_sample").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("idx_stays_city_h3_res7").on(table.cityId, table.h3Res7),
+    index("idx_stays_tier").on(table.stayTier),
+  ],
+);
+
+/** Track outbound affiliate clicks for SaaS revenue analytics. */
+export const affiliateClicks = pgTable(
+  "affiliate_clicks",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id"),
+    stayId: text("stay_id")
+      .notNull()
+      .references(() => stays.id, { onDelete: "cascade" }),
+    provider: text("provider", { enum: ["booking", "agoda", "hostelworld"] }).notNull(),
+    checkInDate: text("check_in_date"),
+    checkOutDate: text("check_out_date"),
+    clickedAt: timestamp("clicked_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("idx_affiliate_clicks_stay").on(table.stayId, table.clickedAt)],
+);
 
 export const offers = pgTable("offers", {
   id: text("id").primaryKey(),

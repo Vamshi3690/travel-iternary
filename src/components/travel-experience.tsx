@@ -8,8 +8,12 @@ import { PlaceExplorer } from "@/components/place-explorer";
 import { FoodExplorer } from "@/components/food-explorer";
 import { LocalTripBuilder } from "@/components/local-trip-builder";
 import { ProfileWorkspace } from "@/components/profile-workspace";
-import { PlanWorkspace } from "@/components/plan-workspace";
+import { PlanStackWizard } from "@/components/plan/PlanStackWizard";
+import { AppNavigation } from "@/components/app-navigation";
+import { AppSidebar, type ExploreFilterState } from "@/components/app-sidebar";
 import { defaultProfile, profileKey, pacingRules, itineraryPlace, readTemplate, type TravelProfile, type TripStop, type TripSnapshot, type TripStay } from "@/lib/travel-profile";
+
+const sidebarStorageKey = "wayfound-sidebar-open";
 
 const tripStorageKey = "wayfound-hyderabad-trip";
 const savedStorageKey = "wayfound-hyderabad-saved";
@@ -37,6 +41,37 @@ export function TravelExperience({ children }: { children: ReactNode }) {
   const [savedPlaces, setSavedPlaces] = useState<string[]>([]);
   const [sharedTrip, setSharedTrip] = useState<TripSnapshot | null>(null);
   const [toast, setToast] = useState("");
+  const [exploreFilter, setExploreFilter] = useState<ExploreFilterState>({
+    category: "All places",
+    area: "All areas",
+    savedOnly: false,
+  });
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(sidebarStorageKey);
+      if (saved === "0") setDesktopSidebarOpen(false);
+    } catch { /* ignore storage errors */ }
+  }, []);
+
+  function toggleSidebar() {
+    if (typeof window !== "undefined" && window.innerWidth < 1100) {
+      setMobileDrawerOpen((open) => !open);
+    } else {
+      setDesktopSidebarOpen((open) => {
+        const next = !open;
+        try { localStorage.setItem(sidebarStorageKey, next ? "1" : "0"); } catch { /* ignore */ }
+        return next;
+      });
+    }
+  }
+
+  function closeDesktopSidebar() {
+    setDesktopSidebarOpen(false);
+    try { localStorage.setItem(sidebarStorageKey, "0"); } catch { /* ignore */ }
+  }
 
   useEffect(() => {
     if (!toast) return;
@@ -73,6 +108,23 @@ export function TravelExperience({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (ready) localStorage.setItem(tripStorageKey, JSON.stringify({ stops, stays, startDate, dayCount }));
   }, [dayCount, ready, startDate, stops, stays]);
+
+  useEffect(() => {
+    const onIntake = (event: Event) => {
+      const detail = (event as CustomEvent<{
+        startDate?: string;
+        dayCount?: number;
+        stay?: { id: string; name: string; area: string } | null;
+      }>).detail;
+      if (!detail) return;
+      if (typeof detail.startDate === "string") setStartDate(detail.startDate);
+      if (typeof detail.dayCount === "number") setDayCount(detail.dayCount);
+      setStays(detail.stay ? [{ id: detail.stay.id, name: detail.stay.name, area: detail.stay.area }] : []);
+      setActiveDay(1);
+    };
+    window.addEventListener("wayfound:plan-intake", onIntake);
+    return () => window.removeEventListener("wayfound:plan-intake", onIntake);
+  }, []);
 
   useEffect(() => {
     if (!ready) return;
@@ -173,41 +225,95 @@ export function TravelExperience({ children }: { children: ReactNode }) {
     setMessage("Today’s stops are grouped by area.");
   }
 
-  if (!["/", "/plan", "/explore", "/food", "/profile"].includes(path)) return <>{children}</>;
-
-  return <main className="app-page">
-    {toast && <div className="profile-toast" role="status">{toast}</div>}
-    {!["/plan", "/explore", "/food", "/profile"].includes(path) && children}
-    {path === "/plan" && (
-      <PlanWorkspace
-        stops={stops}
-        setStops={setStops}
-        stays={stays}
-        setStays={setStays}
-        startDate={startDate}
-        setStartDate={setStartDate}
-        dayCount={dayCount}
-        setDayCount={setDayCount}
-        activeDay={activeDay}
-        setActiveDay={setActiveDay}
-        profile={profile}
-        message={message}
-        setMessage={setMessage}
-        saveTrip={() => saveTrip()}
-        addToTrip={addToTrip}
-        moveStop={moveStop}
-        removeStop={removeStop}
-        groupByArea={groupByArea}
-      />
-    )}
-    {path === "/explore" && <>
-    <div className="discovery-heading"><div><p className="eyebrow">DISCOVERY</p><h2>Choose places for Day {activeDay}.</h2></div><p>Use the guide filters or search, then add a stop to the active day.</p></div>
-    <LocalTripBuilder activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} activeDayStopCount={activeStops.length} onAddToTrip={addToTrip} />
-    <PlaceExplorer activeDay={activeDay} savedIds={savedPlaces} profileName={profile.fullName} profileAvatar={profile.avatar} onToggleSaved={togglePlace} tripStopIds={stops.map((stop) => stop.placeId)} onAddToTrip={addToTrip} />
-    </>}
-    {path === "/food" && <FoodExplorer profile={profile} toggleSaved={toggleFood} addToTrip={addToTrip} activeDay={activeDay} />}
-    {path === "/profile" &&
-    <ProfileWorkspace profile={profile} update={updateProfile} savedPlaces={savedPlaces} toggleFood={toggleFood} togglePlace={togglePlace} hasStops={stops.length > 0} addToTrip={addToTrip} activeDay={activeDay} saveTrip={() => saveTrip()} saveDraft={() => saveTrip(true)} loadTrip={loadTrip} sharedTrip={sharedTrip} currentTrip={{ id: "current", name: "Current itinerary", startDate, dayCount, stops, stays, published: false }} notify={setToast} />
+  function handleSelectExplore(next: Partial<ExploreFilterState>) {
+    const resolved: ExploreFilterState = {
+      category: next.category ?? "All places",
+      area: next.area ?? "All areas",
+      savedOnly: next.savedOnly ?? false,
+    };
+    setExploreFilter(resolved);
+    if (path !== "/explore") {
+      const params = new URLSearchParams();
+      if (resolved.savedOnly) params.set("saved", "1");
+      else if (resolved.category !== "All places") params.set("category", resolved.category);
+      else if (resolved.area !== "All areas") params.set("area", resolved.area);
+      const qs = params.toString();
+      router.push((qs ? `/explore?${qs}` : "/explore") as Route);
+    } else {
+      window.setTimeout(() => {
+        document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 0);
     }
-  </main>;
+  }
+
+  const isCoreRoute = ["/", "/plan", "/explore", "/food", "/profile"].includes(path);
+
+  return (
+    <>
+      <AppNavigation sidebarOpen={desktopSidebarOpen} onToggleSidebar={toggleSidebar} />
+      <div className={desktopSidebarOpen ? "app-shell sidebar-open" : "app-shell sidebar-closed"}>
+        <AppSidebar
+          desktopOpen={desktopSidebarOpen}
+          mobileOpen={mobileDrawerOpen}
+          onCloseDesktop={closeDesktopSidebar}
+          onCloseMobile={() => setMobileDrawerOpen(false)}
+          tripCount={stops.length}
+          savedCount={savedPlaces.length}
+          profileName={profile.fullName}
+          profileAvatar={profile.avatar}
+          exploreFilter={exploreFilter}
+          onSelectExplore={handleSelectExplore}
+        />
+        <div className="app-shell-content">
+        {!isCoreRoute ? (
+          children
+        ) : (
+          <main className="app-page">
+            {toast && <div className="profile-toast" role="status">{toast}</div>}
+            {path === "/" && children}
+            {path === "/plan" && (
+              <PlanStackWizard
+                stops={stops}
+                setStops={setStops}
+                stays={stays}
+                setStays={setStays}
+                startDate={startDate}
+                setStartDate={setStartDate}
+                dayCount={dayCount}
+                setDayCount={setDayCount}
+                activeDay={activeDay}
+                setActiveDay={setActiveDay}
+                profile={profile}
+                message={message}
+                setMessage={setMessage}
+                saveTrip={() => saveTrip()}
+                addToTrip={addToTrip}
+                moveStop={moveStop}
+                removeStop={removeStop}
+                groupByArea={groupByArea}
+              />
+            )}
+            {path === "/explore" && <>
+              <div className="discovery-heading"><div><p className="eyebrow">DISCOVERY</p><h2>Choose places for Day {activeDay}.</h2></div><p>Use the guide filters or search, then add a stop to the active day.</p></div>
+              <LocalTripBuilder activeDay={activeDay} tripStopIds={stops.map((stop) => stop.placeId)} activeDayStopCount={activeStops.length} onAddToTrip={addToTrip} />
+              <PlaceExplorer
+                activeDay={activeDay}
+                savedIds={savedPlaces}
+                onToggleSaved={togglePlace}
+                tripStopIds={stops.map((stop) => stop.placeId)}
+                onAddToTrip={addToTrip}
+                externalFilter={exploreFilter}
+                onFilterChange={setExploreFilter}
+              />
+            </>}
+            {path === "/food" && <FoodExplorer profile={profile} toggleSaved={toggleFood} addToTrip={addToTrip} activeDay={activeDay} />}
+            {path === "/profile" &&
+              <ProfileWorkspace profile={profile} update={updateProfile} savedPlaces={savedPlaces} toggleFood={toggleFood} togglePlace={togglePlace} hasStops={stops.length > 0} addToTrip={addToTrip} activeDay={activeDay} saveTrip={() => saveTrip()} saveDraft={() => saveTrip(true)} loadTrip={loadTrip} sharedTrip={sharedTrip} currentTrip={{ id: "current", name: "Current itinerary", startDate, dayCount, stops, stays, published: false }} notify={setToast} />
+            }
+          </main>
+        )}
+        </div>
+      </div>
+    </>
+  );
 }

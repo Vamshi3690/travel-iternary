@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import data from "@/data/hyderabad.json";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,8 +25,8 @@ type PlaceExplorerProps = {
   activeDay: number;
   tripStopIds: string[];
   savedIds: string[];
-  profileName: string;
-  profileAvatar: string;
+  externalFilter: { category: string; area: string; savedOnly: boolean };
+  onFilterChange: (next: { category: string; area: string; savedOnly: boolean }) => void;
   onToggleSaved: (id: string) => void;
   onAddToTrip: (placeId: string, day: number) => void;
 };
@@ -142,15 +141,14 @@ function PlacePhoto({ place, onOpen, priority, promotedCover }: { place: Place; 
   </div>;
 }
 
-export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, profileAvatar, onToggleSaved, onAddToTrip }: PlaceExplorerProps) {
+export function PlaceExplorer({ activeDay, tripStopIds, savedIds, externalFilter, onFilterChange, onToggleSaved, onAddToTrip }: PlaceExplorerProps) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All places");
-  const [area, setArea] = useState("All areas");
-  const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState("curated");
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [covers, setCovers] = useState<Record<string, PromotedCover>>({});
   const [contributeTarget, setContributeTarget] = useState<{ entityType: "place"; entityId: string; entityName: string } | null>(null);
+
+  const { category, area, savedOnly } = externalFilter;
 
   const loadCovers = () => {
     fetch("/api/contributions/covers?entityType=place")
@@ -161,11 +159,15 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
 
   useEffect(() => { loadCovers(); }, []);
 
-  const guideMenuRef = useRef<HTMLDialogElement>(null);
   const categories = useMemo(() => Array.from(new Set(data.places.map((place) => place.category))), []);
-  const areas = useMemo(() => Array.from(new Set(data.routingClusters.map((cluster) => cluster.Routing_Cluster))), []);
 
-  useEffect(() => { if (new URLSearchParams(window.location.search).get("saved") === "1") setSavedOnly(true); }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("saved") === "1") onFilterChange({ category: "All places", area: "All areas", savedOnly: true });
+    else if (params.get("category")) onFilterChange({ category: params.get("category")!, area: "All areas", savedOnly: false });
+    else if (params.get("area")) onFilterChange({ category: "All places", area: params.get("area")!, savedOnly: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const places = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
@@ -180,15 +182,7 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
   }, [area, category, query, savedIds, savedOnly, sort]);
 
   function chooseCategory(value: string) {
-    setCategory(value);
-    setArea("All areas");
-    setSavedOnly(false);
-  }
-
-  function chooseArea(value: string) {
-    setArea(value);
-    setCategory("All places");
-    setSavedOnly(false);
+    onFilterChange({ category: value, area: "All areas", savedOnly: false });
   }
 
   function toggleSaved(id: string) {
@@ -197,57 +191,13 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
 
   function clearFilters() {
     setQuery("");
-    setCategory("All places");
-    setArea("All areas");
-    setSavedOnly(false);
-  }
-
-  function showSavedPlaces() {
-    guideMenuRef.current?.close();
-    setQuery("");
-    setCategory("All places");
-    setArea("All areas");
-    setSavedOnly(true);
-
-    document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    onFilterChange({ category: "All places", area: "All areas", savedOnly: false });
   }
 
   return <>
   <section className="guide-section" id="shortlist" aria-labelledby="shortlist-title">
-    <div className="section-heading"><div><p className="eyebrow">THE HYDERABAD GUIDE</p><h2 id="shortlist-title">Find your next stop.</h2></div><span className="count-pill">{data.places.length} PLACES</span><Button variant="outline" className="guide-menu-trigger" onClick={() => guideMenuRef.current?.showModal()}>Guide menu</Button></div>
-    <dialog ref={guideMenuRef} className="guide-menu-dialog" aria-labelledby="guide-menu-title" onClick={(event) => { if (event.target === event.currentTarget) guideMenuRef.current?.close(); }}>
-      <div className="guide-menu-content"><div className="guide-menu-heading"><h2 id="guide-menu-title">Guide menu</h2><Button variant="outline" onClick={() => guideMenuRef.current?.close()}>Close</Button></div>
-        <nav aria-label="Guide shortcuts"><button type="button" onClick={() => { clearFilters(); guideMenuRef.current?.close(); document.getElementById("shortlist")?.scrollIntoView({ behavior: "smooth" }); }}>All places</button>
-          <button type="button" onClick={showSavedPlaces}>♡ Saved places <span>{savedIds.length}</span></button>
-          <Link href="/plan" onClick={() => guideMenuRef.current?.close()}>Your itinerary</Link>
-          <Link href="/profile" onClick={() => guideMenuRef.current?.close()}>My profile & saved food</Link>
-        </nav>
-      </div>
-    </dialog>
-    <div className="explorer-layout">
-      <aside className="guide-sidebar" aria-label="Guide navigation">
-        <p className="sidebar-city">HYDERABAD <span>FIELD GUIDE</span></p>
-        <SidebarHeading>Plan</SidebarHeading>
-        <nav className="sidebar-nav" aria-label="Trip planning">
-          <SidebarLink icon="▤" label="Your itinerary" count={tripStopIds.length} href="/plan" />
-        </nav>
-        <SidebarHeading>Explore</SidebarHeading>
-        <nav className="sidebar-nav" aria-label="Discover places">
-          <SidebarButton icon="⌕" label="All places" count={data.places.length} active={!savedOnly && category === "All places" && area === "All areas"} onClick={clearFilters} />
-          <SidebarButton icon="♡" label="Saved places" count={savedIds.length} active={savedOnly} onClick={showSavedPlaces} />
-        </nav>
-        <SidebarHeading>Categories</SidebarHeading>
-        <nav className="sidebar-nav" aria-label="Browse by category">
-          {categories.map((item) => <SidebarButton key={item} icon="◈" label={item} count={data.places.filter((place) => place.category === item).length} active={category === item} onClick={() => chooseCategory(item)} />)}
-        </nav>
-        <SidebarHeading>Areas</SidebarHeading>
-        <nav className="sidebar-nav area-nav" aria-label="Browse by area">
-          {areas.map((item) => <SidebarButton key={item} icon="⌖" label={item} count={data.places.filter((place) => place.cluster === item).length} active={area === item} onClick={() => chooseArea(item)} />)}
-        </nav>
-        <Link className="sidebar-about" href="/#about"><span aria-hidden="true">ⓘ</span> About this guide</Link>
-        <Link className="sidebar-profile" href="/profile"><span className="sidebar-avatar" aria-hidden="true">{profileAvatar ? <img src={profileAvatar} alt="" /> : (profileName.trim()[0] || "T").toUpperCase()}</span><span>{profileName || "Traveler"}<small>My profile</small></span></Link>
-      </aside>
-
+    <div className="section-heading"><div><p className="eyebrow">THE HYDERABAD GUIDE</p><h2 id="shortlist-title">Find your next stop.</h2></div><span className="count-pill">{data.places.length} PLACES</span></div>
+    <div className="explorer-layout explorer-layout-single">
       <div className="explorer-content">
         <div className="controls">
           <label className="search"><span aria-hidden="true">⌕</span><Input id="place-search" name="q" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, moods, neighborhoods" aria-label="Search places, neighborhoods, descriptions and tags" /></label>
@@ -265,22 +215,6 @@ export function PlaceExplorer({ activeDay, tripStopIds, savedIds, profileName, p
   <PlaceDetailsDialog place={selectedPlace} activeDay={activeDay} saved={selectedPlace ? savedIds.includes(selectedPlace.id) : false} inTrip={selectedPlace ? tripStopIds.includes(selectedPlace.id) : false} onClose={() => setSelectedPlace(null)} onToggleSaved={() => { if (selectedPlace) toggleSaved(selectedPlace.id); }} onAddToTrip={() => { if (selectedPlace) onAddToTrip(selectedPlace.id, activeDay); }} onContribute={() => { if (selectedPlace) setContributeTarget({ entityType: "place", entityId: selectedPlace.id, entityName: selectedPlace.name }); }} />
   <ContributePhotoModal target={contributeTarget} onClose={() => setContributeTarget(null)} onSubmitted={(res) => { if (res.promotedToHero) loadCovers(); }} />
   </>;
-}
-
-function SidebarHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="sidebar-heading">{children}</h3>;
-}
-
-function SidebarButton({ icon, label, count, active, onClick }: { icon: string; label: string; count: number; active: boolean; onClick: () => void }) {
-  return <Button variant={active ? "secondary" : "ghost"} className={active ? "sidebar-item active" : "sidebar-item"} aria-current={active ? "page" : undefined} onClick={onClick}>
-    <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
-  </Button>;
-}
-
-function SidebarLink({ icon, label, count, href }: { icon: string; label: string; count: number; href: "/plan" }) {
-  return <Link className="sidebar-item sidebar-link" href={href}>
-    <span className="sidebar-item-icon" aria-hidden="true">{icon}</span><span className="sidebar-item-label">{label}</span><span className="sidebar-count">{count}</span>
-  </Link>;
 }
 
 function PlaceDetailsDialog({ place, activeDay, saved, inTrip, onClose, onToggleSaved, onAddToTrip, onContribute }: {

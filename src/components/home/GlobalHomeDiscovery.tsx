@@ -7,6 +7,7 @@ import type {
   TrendingTemplate,
 } from "@/server/db/repositories/discovery-repository";
 import { GlobalHeroSearch } from "@/components/home/GlobalHeroSearch";
+import { HomePlanIntake } from "@/components/home/HomePlanIntake";
 import { CountryExplorerStrip } from "@/components/home/CountryExplorerStrip";
 import { PopularCitiesGrid } from "@/components/home/PopularCitiesGrid";
 import { TrendingTemplatesCarousel } from "@/components/home/TrendingTemplatesCarousel";
@@ -45,6 +46,8 @@ export function GlobalHomeDiscovery({
         onQueryChange={setQuery}
         onVibeChange={setActiveVibe}
       />
+
+      <HomePlanIntake />
 
       <CountryExplorerStrip countries={countries} />
 

@@ -11,6 +11,7 @@ const tabs = [
   { href: "/plan", label: "Plan", icon: "plan" },
   { href: "/explore", label: "Explore", icon: "explore" },
   { href: "/food", label: "Food", icon: "food" },
+  { href: "/stays", label: "Stays", icon: "stays" },
   { href: "/profile", label: "Profile", icon: "profile" },
 ] as const;
 
@@ -21,16 +22,57 @@ function NavIcon({ name }: { name: string }) {
     plan: <><rect x="3" y="5" width="18" height="16" rx="2" {...stroke} /><path d="M7 3v4m10-4v4M3 10h18m-13 4h7" {...stroke} /></>,
     explore: <><circle cx="10.5" cy="10.5" r="7" {...stroke} /><path d="m16 16 5 5m-10.5-14v7m-3.5-3.5h7" {...stroke} /></>,
     food: <path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M17 3v18m0-18c-2 2-3 5-3 8h3" {...stroke} />,
+    stays: <><path d="M3 18V7m0 6h18v5M21 13v-2a3 3 0 0 0-3-3h-6v5" {...stroke} /><circle cx="7.5" cy="10.5" r="1.5" {...stroke} /></>,
     profile: <><circle cx="12" cy="8" r="4" {...stroke} /><path d="M4 21v-2a8 8 0 0 1 16 0v2" {...stroke} /></>,
   };
   return <svg className="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">{icons[name]}</svg>;
 }
 
-export function AppNavigation() {
+function SidebarToggleIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M9 4v16" />
+      {open ? (
+        <path d="m15.5 10-2.5 2 2.5 2" />
+      ) : (
+        <path d="m13.5 10 2.5 2-2.5 2" />
+      )}
+    </svg>
+  );
+}
+
+export function AppNavigation({
+  sidebarOpen = true,
+  onToggleSidebar,
+}: {
+  sidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
+}) {
   const path = usePathname();
   return <>
     <header className="site-header">
-      <Link className="brand-lockup" href="/" aria-label={`${BRAND} home`}><span className="brand-mark" aria-hidden="true">W</span><span><strong>{BRAND}</strong><small>FIELD NOTES FOR EVERYWHERE</small></span></Link>
+      <div className="header-left-group">
+        {onToggleSidebar && (
+          <button
+            type="button"
+            className={sidebarOpen ? "sidebar-toggle-btn active" : "sidebar-toggle-btn"}
+            onClick={onToggleSidebar}
+            aria-label={sidebarOpen ? "Toggle navigation sidebar" : "Open navigation sidebar"}
+            aria-expanded={sidebarOpen}
+            title="Toggle sidebar"
+          >
+            <SidebarToggleIcon open={sidebarOpen} />
+          </button>
+        )}
+        <Link className="brand-lockup" href="/" aria-label={`${BRAND} home`}>
+          <span className="brand-mark" aria-hidden="true">W</span>
+          <span>
+            <strong>{BRAND}</strong>
+            <small>FIELD NOTES FOR EVERYWHERE</small>
+          </span>
+        </Link>
+      </div>
       <nav aria-label="Main navigation">{tabs.map((tab) => <Link key={tab.href} href={tab.href} aria-current={path === tab.href ? "page" : undefined}>{tab.label}</Link>)}</nav>
       <div className="auth-controls">
         <Show when="signed-out">

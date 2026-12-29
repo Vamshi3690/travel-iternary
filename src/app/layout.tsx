@@ -3,7 +3,6 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { wayfoundClerkAppearance } from "@/lib/clerk-appearance";
-import { AppNavigation } from "@/components/app-navigation";
 import { TravelExperience } from "@/components/travel-experience";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <ClerkProvider appearance={wayfoundClerkAppearance}>
-          <AppNavigation />
           <TravelExperience>{children}</TravelExperience>
         </ClerkProvider>
       </body>

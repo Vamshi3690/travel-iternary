@@ -20,12 +20,16 @@ import {
   weekdayForTripDay,
 } from "@/lib/plan-visuals";
 import { PlanRouteMap, type RouteMapPin } from "@/components/plan-route-map";
+import { recommendStaysForCentroid, stayRedirectUrl } from "@/lib/stays-catalog";
+import { addDaysIso } from "@/lib/plan-stack-data";
 
 type Props = {
   stops: TripStop[];
   setStops: React.Dispatch<React.SetStateAction<TripStop[]>>;
   stays: TripStay[];
   setStays: React.Dispatch<React.SetStateAction<TripStay[]>>;
+  stayCoords?: { lat: number; lng: number } | null;
+  cityLabel?: string;
   startDate: string;
   setStartDate: (val: string) => void;
   dayCount: number;
@@ -49,6 +53,8 @@ export function PlanWorkspace({
   setStops,
   stays,
   setStays,
+  stayCoords,
+  cityLabel,
   startDate,
   setStartDate,
   dayCount,
@@ -106,8 +112,8 @@ export function PlanWorkspace({
         id: primaryStay.id,
         label: primaryStay.name,
         kind: "stay",
-        lat: 17.4156,
-        lng: 78.448,
+        lat: stayCoords?.lat ?? 17.4156,
+        lng: stayCoords?.lng ?? 78.448,
         order: 0,
         subtitle: primaryStay.area || "Hotel anchor",
       });
@@ -127,7 +133,7 @@ export function PlanWorkspace({
       });
     });
     return pins;
-  }, [activeStops, primaryStay]);
+  }, [activeStops, primaryStay, stayCoords?.lat, stayCoords?.lng]);
 
   function handleAutoPlan() {
     const fullDayNames = new Set([
@@ -281,12 +287,36 @@ export function PlanWorkspace({
 
   const quickSwipeItems = useMemo(() => swipeCatalogItems(usedIds, 8), [usedIds]);
 
+  const stayEndDate = addDaysIso(startDate, Math.max(0, dayCount - 1));
+  const morningCue = useMemo(() => {
+    if (!primaryStay || !activeStops.length) return null;
+    const stayCoord = { lat: stayCoords?.lat ?? 17.4156, lng: stayCoords?.lng ?? 78.448 };
+    const firstCoord = coordsForStop(activeStops[0].placeId, 0);
+    const dLat = ((firstCoord.lat - stayCoord.lat) * Math.PI) / 180;
+    const dLng = ((firstCoord.lng - stayCoord.lng) * Math.PI) / 180;
+    const h =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((stayCoord.lat * Math.PI) / 180) *
+        Math.cos((firstCoord.lat * Math.PI) / 180) *
+        Math.sin(dLng / 2) ** 2;
+    const km = 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, h))));
+    return km <= 1.4
+      ? { icon: "🚶", label: `${Math.max(3, Math.round((km / 4.5) * 60))} min walk to Stop 1` }
+      : { icon: "🚕", label: `${Math.max(8, Math.round((km / 22) * 60))} min cab to Stop 1` };
+  }, [activeStops, primaryStay, stayCoords?.lat, stayCoords?.lng]);
+
+  const recommendedStays = useMemo(() => {
+    if (primaryStay) return null;
+    const coords = activeStops.map((stop, index) => coordsForStop(stop.placeId, index));
+    return recommendStaysForCentroid(coords, { limit: 3 });
+  }, [activeStops, primaryStay]);
+
   return (
     <section className="plan-v2" id="itinerary" aria-labelledby="trip-title">
       {/* Simplified Top Toolbar */}
       <header className="plan-v2-header">
         <div>
-          <p className="eyebrow">🗺️ HYDERABAD TRIP PLANNER</p>
+          <p className="eyebrow">🗺️ {(cityLabel ?? "Hyderabad").toUpperCase()} TRIP PLANNER</p>
           <h2 id="trip-title">Your days, at a glance.</h2>
         </div>
 
@@ -419,12 +449,33 @@ export function PlanWorkspace({
           <div className="plan-stay-anchor">
             <div className="plan-stay-icon" aria-hidden="true">🛏️</div>
             <div className="plan-stay-copy">
-              <strong>{primaryStay ? `Start & End: ${primaryStay.name}` : "Start & End at Your Hotel"}</strong>
-              <small>{primaryStay?.area || "Pin where you sleep so routes minimize zig-zagging."}</small>
+              <strong>{primaryStay ? `Leave: ${primaryStay.name}` : "Start & End at Your Hotel"}</strong>
+              <small>
+                {primaryStay
+                  ? `${primaryStay.area || "Pinned hotel"}${morningCue ? ` · ${morningCue.icon} ${morningCue.label}` : ""}`
+                  : "Pin where you sleep so routes minimize zig-zagging."}
+              </small>
             </div>
-            <button type="button" className="plan-stay-toggle" onClick={() => setStayOpen(!stayOpen)}>
-              {primaryStay ? "Edit" : "+ Add Stay"}
-            </button>
+            <div className="plan-stay-right">
+              {primaryStay && (
+                <a
+                  href={stayRedirectUrl({
+                    stayId: primaryStay.id.startsWith("STY-") ? primaryStay.id : "STY-HYD-005",
+                    provider: "booking",
+                    checkIn: startDate,
+                    checkOut: stayEndDate,
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="plan-stay-rate-link"
+                >
+                  Check Rates ↗
+                </a>
+              )}
+              <button type="button" className="plan-stay-toggle" onClick={() => setStayOpen(!stayOpen)}>
+                {primaryStay ? "Edit" : "+ Add Stay"}
+              </button>
+            </div>
           </div>
 
           {stayOpen && (
@@ -607,6 +658,15 @@ export function PlanWorkspace({
                   </div>
                 );
               })}
+              {primaryStay && (
+                <div className="plan-stay-return">
+                  <span aria-hidden="true">🌙</span>
+                  <div>
+                    <strong>Return to {primaryStay.name}</strong>
+                    <small>{primaryStay.area || "End your evening back at your stay"}</small>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="plan-empty-box">
@@ -657,8 +717,57 @@ export function PlanWorkspace({
           )}
         </section>
 
-        {/* Right Pane: Real Interactive Google Map / Visual Dotted Route Preview */}
-        <PlanRouteMap pins={routePins} dayLabel={`Day ${activeDay}`} />
+        {/* Right Pane: Real Interactive Google Map + Reverse Stay Recommender */}
+        <div className="plan-map-col">
+          <PlanRouteMap pins={routePins} dayLabel={`Day ${activeDay}`} />
+
+          {!primaryStay && recommendedStays && (
+            <aside className="plan-rec-stays" aria-label="Recommended stays near your route">
+              <div className="plan-rec-head">
+                <div>
+                  <p className="eyebrow">H3 REVERSE RECOMMENDER</p>
+                  <h4>Best stays inside your Day {activeDay} zone</h4>
+                </div>
+                <span className="mono-metric stay-h3-chip">{recommendedStays.centroidCellRes7.slice(0, 7)}…</span>
+              </div>
+              <div className="plan-rec-list">
+                {recommendedStays.stays.map((stay) => (
+                  <div key={stay.id} className="plan-rec-item">
+                    <div>
+                      <strong>{stay.name}</strong>
+                      <small>
+                        <b className="mono-metric">₹{stay.nightlyRateInr.toLocaleString("en-IN")}/nt</b> · {stay.walkToFirstMin}m walk est. · {stay.neighborhood}
+                      </small>
+                    </div>
+                    <div className="plan-rec-actions">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStays([{ id: stay.id, name: stay.name, area: stay.neighborhood }]);
+                          setMessage(`🛏️ Pinned ${stay.name} as your Stay anchor.`);
+                        }}
+                      >
+                        Pin
+                      </button>
+                      <a
+                        href={stayRedirectUrl({
+                          stayId: stay.id,
+                          provider: stay.hostelworldAffiliateUrl ? "hostelworld" : "booking",
+                          checkIn: startDate,
+                          checkOut: stayEndDate,
+                        })}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Rates ↗
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          )}
+        </div>
       </div>
     </section>
   );
