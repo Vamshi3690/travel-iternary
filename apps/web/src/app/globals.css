@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-@font-face{font-family:"IBM Plex Mono";src:url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../../node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../../node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff") format("woff");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../../node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff") format("woff");font-style:normal;font-weight:600;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url("../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url("../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff") format("woff");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../../../node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../../../node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff") format("woff");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../../../node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff") format("woff");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../../../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../../../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff") format("woff");font-style:italic;font-weight:500;font-display:swap}
 
 :root{color-scheme:light;--paper:#faf6ef;--card:#fffdf9;--ink:#2a2118;--muted:#7a6f62;--brown:#6b4423;--red:#b3382c;--green:#2f7d4f;--border:#e9e1d3;--shadow:0 12px 34px #46321b0b;--focus:#a64d31}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#191612;--card:#211d18;--ink:#f4ecdf;--muted:#b8aa98;--brown:#d5a978;--red:#ef8779;--green:#8cd3a7;--border:#40372d;--shadow:0 12px 34px #0005;--focus:#f4ad8e}

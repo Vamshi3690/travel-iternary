@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next-build",
   poweredByHeader: false,
   typedRoutes: true,
+  transpilePackages: ["@wayfound/shared"],
+  serverExternalPackages: ["@electric-sql/pglite"],
 };
 
 export default nextConfig;
